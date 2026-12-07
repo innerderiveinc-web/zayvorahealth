@@ -2186,3 +2186,165 @@
       `).join('');
     };
 
+    // =========================================================================
+    // 60-SECOND INTERACTIVE MIZAJ & HEALTH QUIZ (TRAYA-STYLE 1-TAP WIZARD)
+    // =========================================================================
+    window.fastMizajState = { step: 0, concern: '', scores: { safrawi: 0, balghami: 0, saudawi: 0, damawi: 0 } };
+
+    window.openFastMizajQuizModal = function() {
+      window.fastMizajState = { step: 0, concern: '', scores: { safrawi: 0, balghami: 0, saudawi: 0, damawi: 0 } };
+      let modal = document.getElementById('fast-mizaj-quiz-modal');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'fast-mizaj-quiz-modal';
+        modal.className = 'fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-md flex items-center justify-center p-4';
+        modal.innerHTML = `
+          <div class="bg-[#0D1527] border border-emerald-500/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl text-slate-100 space-y-6 relative">
+            <button onclick="document.getElementById('fast-mizaj-quiz-modal').classList.add('hidden')" class="absolute top-5 right-5 text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-800 transition">✕</button>
+            <div id="fast-mizaj-quiz-body"></div>
+          </div>
+        `;
+        document.body.appendChild(modal);
+      }
+      modal.classList.remove('hidden');
+      window.renderFastMizajStep();
+    };
+
+    window.selectFastMizajOption = function(type, val, concernLabel) {
+      if (concernLabel) window.fastMizajState.concern = concernLabel;
+      if (val && window.fastMizajState.scores[val] !== undefined) {
+        window.fastMizajState.scores[val] += 1;
+      }
+      window.fastMizajState.step += 1;
+      window.renderFastMizajStep();
+    };
+
+    window.renderFastMizajStep = function() {
+      const body = document.getElementById('fast-mizaj-quiz-body');
+      if (!body) return;
+      const s = window.fastMizajState.step;
+
+      const steps = [
+        {
+          title: 'What is your primary health goal today?',
+          sub: 'Step 1 of 4 • Takes 60 seconds',
+          opts: [
+            { label: '🩸 Blood Sugar / Diabetes / Cholesterol', val: 'balghami', concern: 'Pancreatic' },
+            { label: '⚡ Male Vitality, Stamina & Fertility', val: 'saudawi', concern: 'Andrological' },
+            { label: '🦴 Joint Pain, Arthritis & Stiffness', val: 'balghami', concern: 'Musculoskeletal' },
+            { label: '🌿 Liver, Digestion & Gut Health', val: 'safrawi', concern: 'Hepatobiliary' },
+            { label: '🌸 PCOS, Thyroid & Women’s Wellness', val: 'balghami', concern: 'Gynecological' },
+            { label: '🧠 Stress, Anxiety & Deep Sleep', val: 'safrawi', concern: 'Neuropsychiatric' }
+          ]
+        },
+        {
+          title: 'How does your body react to temperature?',
+          sub: 'Step 2 of 4 • Thermal Tendency',
+          opts: [
+            { label: '🔥 I feel hot easily, sweat quickly & prefer cool weather', val: 'safrawi' },
+            { label: '❄️ I feel cold easily, hands/feet get chilly & prefer warmth', val: 'balghami' },
+            { label: '💨 My skin feels dry, rough & I dislike cold dry winds', val: 'saudawi' },
+            { label: '☀️ Mostly balanced, warm & comfortable energy', val: 'damawi' }
+          ]
+        },
+        {
+          title: 'How is your digestion after a normal meal?',
+          sub: 'Step 3 of 4 • Hazm (Metabolism)',
+          opts: [
+            { label: '🔥 Fast digestion, occasional acidity or burning', val: 'safrawi' },
+            { label: '😴 Heavy, sluggish, sleepy after eating', val: 'balghami' },
+            { label: '💨 Gas, bloating, or dry constipation', val: 'saudawi' },
+            { label: '✅ Strong, comfortable & regular', val: 'damawi' }
+          ]
+        },
+        {
+          title: 'How is your sleep & stress pattern?',
+          sub: 'Step 4 of 4 • Sleep & Nervous System',
+          opts: [
+            { label: '⚡ Light sleep, wake up easily, quick to feel irritable', val: 'safrawi' },
+            { label: '🛌 Deep heavy sleep (8+ hrs) yet still wake up tired', val: 'balghami' },
+            { label: '🌙 Overthinking at night, trouble falling asleep', val: 'saudawi' },
+            { label: '😌 Refreshing 7-hour sleep with calm focus', val: 'damawi' }
+          ]
+        }
+      ];
+
+      if (s < steps.length) {
+        const cur = steps[s];
+        const pct = Math.round(((s + 1) / steps.length) * 100);
+        body.innerHTML = `
+          <div class="space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between text-xs font-mono text-emerald-400">
+                <span>${cur.sub}</span>
+                <span>${pct}%</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width:${pct}%"></div>
+              </div>
+            </div>
+            <h3 class="text-xl font-extrabold text-white pt-1">${cur.title}</h3>
+            <div class="grid grid-cols-1 gap-2.5 pt-2">
+              ${cur.opts.map(o => `
+                <button onclick="selectFastMizajOption(${s}, '${o.val}', '${o.concern || ''}')" class="w-full text-left px-4 py-3.5 rounded-2xl bg-slate-900/90 hover:bg-emerald-950/60 border border-slate-700 hover:border-emerald-400 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white transition flex items-center justify-between group">
+                  <span>${o.label}</span>
+                  <span class="text-emerald-400 opacity-0 group-hover:opacity-100 transition">→</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const sc = window.fastMizajState.scores;
+        const dominant = Object.keys(sc).reduce((a, b) => sc[a] >= sc[b] ? a : b);
+        const mizajMeta = {
+          safrawi: { name: 'Safrawi (Hot & Dry / گرم خشک)', tip: 'Focus on cooling hydration, barley water, and avoiding fried spicy triggers.' },
+          balghami: { name: 'Balghami (Cold & Moist / سرد تر)', tip: 'Focus on warming metabolism boosters, lukewarm water, and light evening meals.' },
+          saudawi: { name: 'Saudawi (Cold & Dry / سرد خشک)', tip: 'Focus on nourishing healthy fats (almond milk), restorative sleep, and stress calming.' },
+          damawi: { name: 'Damawi (Hot & Moist / گرم تر)', tip: 'Maintain humoral equilibrium with balanced seasonal greens and moderate exercise.' }
+        }[dominant];
+
+        const recMap = {
+          Pancreatic: ['ZAYVORA Glucovora™', 'ZAYVORA GlucoBalance™'],
+          Andrological: ['ZAYVORA SpermoPro™', 'ZAYVORA ManiVital Pro™'],
+          Musculoskeletal: ['ZAYVORA SynovoFlex™', 'ZAYVORA TensioCalm™'],
+          Hepatobiliary: ['ZAYVORA LiverPrime™', 'ZAYVORA GastroVora™'],
+          Gynecological: ['ZAYVORA OvaSync-PCOS™', 'ZAYVORA ConceiveVora™'],
+          Neuropsychiatric: ['ZAYVORA NeuroVora™', 'ZAYVORA SomnoVora™']
+        };
+        const recs = recMap[window.fastMizajState.concern] || ['ZAYVORA LiverPrime™', 'ZAYVORA NeuroVora™'];
+
+        body.innerHTML = `
+          <div class="space-y-5 text-center">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-mono font-bold">
+              ✓ 60-SECOND MIZAJ RESULT
+            </div>
+            <h3 class="text-2xl font-extrabold text-white">${mizajMeta.name}</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+              ${mizajMeta.tip}
+            </p>
+            <div class="text-left space-y-2">
+              <div class="text-xs font-bold text-amber-400 uppercase tracking-wider">Recommended ZAYVORA Protocols:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${recs.map(r => `
+                  <div class="p-3 rounded-xl bg-slate-900 border border-emerald-500/30 text-xs font-bold text-white flex items-center justify-between">
+                    <span>🌿 ${r}</span>
+                    <button onclick="document.getElementById('fast-mizaj-quiz-modal').classList.add('hidden'); viewWebsitePage('products');" class="text-emerald-400 hover:underline text-[11px]">View →</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 pt-2">
+              <button onclick="document.getElementById('fast-mizaj-quiz-modal').classList.add('hidden'); scrollToOpdBooking();" class="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-lg transition">
+                🩺 Book Consultation with Hakeem Sahab
+              </button>
+              <button onclick="openFastMizajQuizModal()" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition">
+                Retake Quiz
+              </button>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+

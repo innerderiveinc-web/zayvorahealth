@@ -3767,32 +3767,56 @@ function toggleDemoCredentials() {
     const txt = (diagText || '').toLowerCase().trim();
     if (!txt) return;
 
-    let protocolId = null;
+    // Detect Active Functional Organ Axes
+    const hasGastro = (txt.includes('gas') || txt.includes('nafakh') || txt.includes('bloat') || txt.includes('acid') || txt.includes('hazm') || txt.includes('pet kharab') || txt.includes('pait') || txt.includes('qabz') || txt.includes('gerd') || txt.includes('heartburn') || txt.includes('dakar') || txt.includes('tabkheer') || txt.includes('qulanj') || txt.includes('dyspep'));
+    const hasMetabolic = (txt.includes('overweight') || txt.includes('motapa') || txt.includes('wazan') || txt.includes('belly') || txt.includes('pait bada') || txt.includes('pet bada') || txt.includes('89') || txt.includes('94') || txt.includes('80kg') || txt.includes('85kg') || txt.includes('90kg') || txt.includes('fat') || txt.includes('obese') || txt.includes('obesity') || txt.includes('lipid') || txt.includes('cholesterol') || txt.includes('fatty liver') || txt.includes('jigar') || txt.includes('sujan') || txt.includes('puff') || txt.includes('sugar') || txt.includes('diabet') || txt.includes('ziabetus'));
+    const hasAndrology = (txt.includes('timing') || txt.includes('farig') || txt.includes('farigh') || txt.includes('surat') || txt.includes('inzal') || txt.includes('riqqat') || txt.includes('mani') || txt.includes('sex') || txt.includes('tik') || txt.includes('erect') || txt.includes('ed') || txt.includes('zof-e-bah') || txt.includes('bah') || txt.includes('namardi') || txt.includes('sperm') || txt.includes('oligo') || txt.includes('azoosperm') || txt.includes('mardana') || txt.includes('shighra'));
+    const hasNeuro = (txt.includes('thakan') || txt.includes('susti') || txt.includes('kamzori') || txt.includes('fatigue') || txt.includes('letharg') || txt.includes('stress') || txt.includes('tensio') || txt.includes('depress') || txt.includes('anxi') || txt.includes('insomnia') || txt.includes('neend') || txt.includes('sahar') || txt.includes('headache') || txt.includes('sar dard') || txt.includes('sir dard') || txt.includes('migraine') || txt.includes('shaqeeqa') || txt.includes('ghabrahat'));
+    const hasRenal = (txt.includes('peshab') || txt.includes('urine') || txt.includes('mutr') || txt.includes('jalan') || txt.includes('stone') || txt.includes('pathri') || txt.includes('hisat') || txt.includes('kidney') || txt.includes('gurda') || txt.includes('blood') || txt.includes('khoon') || txt.includes('brown') || txt.includes('hematuria') || txt.includes('prostate') || txt.includes('bph'));
+    const hasMusculo = (txt.includes('jod') || txt.includes('joint') || txt.includes('knee') || txt.includes('ghutn') || txt.includes('waja') || txt.includes('mafasil') || txt.includes('kamar') || txt.includes('back pain') || txt.includes('backache') || txt.includes('lumbago') || txt.includes('lumbar') || txt.includes('sciatica') || txt.includes('disc') || txt.includes('bazu') || txt.includes('shoulder') || txt.includes('cervical') || txt.includes('stiff') || txt.includes('gout') || txt.includes('niqras'));
+    const hasGynec = (txt.includes('pcos') || txt.includes('period') || txt.includes('menses') || txt.includes('haiz') || txt.includes('tams') || txt.includes('sailan') || txt.includes('likoria') || txt.includes('safed pani') || txt.includes('uterus') || txt.includes('reham') || txt.includes('bleeding') || txt.includes('istihaza'));
+    const hasRespiratory = (txt.includes('khansi') || txt.includes('cough') || txt.includes('dama') || txt.includes('asthma') || txt.includes('zeeq') || txt.includes('balgham') || txt.includes('saans') || txt.includes('breath') || txt.includes('wheez') || txt.includes('cold') || txt.includes('nazla') || txt.includes('zukam'));
+    const hasSkin = (txt.includes('skin') || txt.includes('jild') || txt.includes('khujli') || txt.includes('rash') || txt.includes('itch') || txt.includes('eczema') || txt.includes('psoriasis') || txt.includes('quba') || txt.includes('allergy') || txt.includes('daag') || txt.includes('baras') || txt.includes('vitiligo') || txt.includes('acne') || txt.includes('pimple'));
+    const hasCardio = (txt.includes('bp') || txt.includes('high bp') || txt.includes('blood pressure') || txt.includes('zaght') || txt.includes('hypertens') || txt.includes('palpitat') || txt.includes('dhadkan') || txt.includes('qalb'));
 
-    // 1. Check matching canonical protocols
-    if (txt.includes('waja') || txt.includes('joint') || txt.includes('knee') || txt.includes('osteo') || txt.includes('mafasil') || txt.includes('gout') || txt.includes('niqras') || txt.includes('arthritis')) {
+    const axisCount = [hasGastro, hasMetabolic, hasAndrology, hasNeuro, hasRenal, hasMusculo, hasGynec, hasRespiratory, hasSkin, hasCardio].filter(Boolean).length;
+
+    // RULE 1: If 2 or more organ systems are involved, run Autonomous Multi-Axis Synthesis!
+    if (axisCount >= 2) {
+      synthesizeDynamicNuskha(txt);
+      const banner = document.getElementById('ai-nuskha-proposal-banner');
+      if (banner) banner.classList.remove('hidden');
+      if (typeof showNotification === 'function') {
+        showNotification('⚡ Multi-Axis Nuskha Synthesized: Harmonized multi-system prescription generated across affected organ axes.', 'info');
+      }
+      return;
+    }
+
+    // RULE 2: If single isolated condition, trigger focused canonical protocol
+    let protocolId = null;
+    if (txt.includes('oligo') || txt.includes('azoosperm') || txt.includes('sperm') || txt.includes('qillat-e-mani')) {
+      protocolId = 'poshida_oligospermia';
+    } else if (txt.includes('waja-') || txt.includes('waja ul') || txt.includes('wajaul') || txt.includes('joint') || txt.includes('knee') || txt.includes('osteo') || txt.includes('mafasil') || txt.includes('gout')) {
       protocolId = 'arthri';
-    } else if (txt.includes('hazm') || txt.includes('gas') || txt.includes('dyspep') || txt.includes('pet') || txt.includes('kamuni') || txt.includes('stomach') || txt.includes('acid') || txt.includes('gerd') || txt.includes('qulanj')) {
+    } else if (txt.includes('hazm') || txt.includes('gas') || txt.includes('dyspep') || txt.includes('acid') || txt.includes('gerd') || txt.includes('qulanj')) {
       protocolId = 'gastro';
     } else if (txt.includes('suda') || txt.includes('migraine') || txt.includes('head') || txt.includes('sir') || txt.includes('shaqeeqa') || txt.includes('tensio')) {
       protocolId = 'ceph';
     } else if (txt.includes('sugar') || txt.includes('diabet') || txt.includes('ziabetus') || txt.includes('gluco') || txt.includes('metabol')) {
       protocolId = 'metabolic';
-    } else if (txt.includes('bah') || txt.includes('vitality') || txt.includes('asab') || txt.includes('neuro') || txt.includes('weak') || txt.includes('mardana') || txt.includes('jiryan')) {
-      protocolId = 'vitality';
-    } else if (txt.includes('nazla') || txt.includes('cold') || txt.includes('cough') || txt.includes('khansi') || txt.includes('sadr') || txt.includes('respir') || txt.includes('banafsha') || txt.includes('dama') || txt.includes('asthma') || txt.includes('ziq')) {
+    } else if (txt.includes('nazla') || txt.includes('cold') || txt.includes('cough') || txt.includes('khansi') || txt.includes('sadr') || txt.includes('respir') || txt.includes('banafsha') || txt.includes('dama') || txt.includes('asthma')) {
       protocolId = 'respiratory';
     } else if (txt.includes('jigar') || txt.includes('liver') || txt.includes('kabid') || txt.includes('kasni') || txt.includes('mako') || txt.includes('jaundice') || txt.includes('yarqan')) {
       protocolId = 'liver';
-    } else if (txt.includes('skin') || txt.includes('jild') || txt.includes('khujli') || txt.includes('rash') || txt.includes('ushba') || txt.includes('detox') || txt.includes('psoriasis') || txt.includes('eczema') || txt.includes('quba')) {
+    } else if (txt.includes('skin') || txt.includes('jild') || txt.includes('khujli') || txt.includes('rash') || txt.includes('ushba') || txt.includes('psoriasis') || txt.includes('eczema') || txt.includes('quba')) {
       protocolId = 'skin';
-    } else if (txt.includes('stone') || txt.includes('pathri') || txt.includes('hisat') || txt.includes('kidney') || txt.includes('gurda') || txt.includes('renal') || txt.includes('peshab') || txt.includes('mutr') || txt.includes('kulliya')) {
+    } else if (txt.includes('stone') || txt.includes('pathri') || txt.includes('hisat') || txt.includes('kidney') || txt.includes('gurda') || txt.includes('renal') || txt.includes('peshab') || txt.includes('mutr')) {
       protocolId = 'renal';
     } else if (txt.includes('bp') || txt.includes('hypertens') || txt.includes('pressure') || txt.includes('zaght') || txt.includes('qalb') || txt.includes('heart')) {
       protocolId = 'hypertension';
     } else if (txt.includes('piles') || txt.includes('bawaseer') || txt.includes('hemorrhoid') || txt.includes('masse') || txt.includes('maqad')) {
       protocolId = 'piles';
-    } else if (txt.includes('insomnia') || txt.includes('sahar') || txt.includes('neend') || txt.includes('sleep') || txt.includes('banafsheh')) {
+    } else if (txt.includes('insomnia') || txt.includes('sahar') || txt.includes('neend') || txt.includes('sleep')) {
       protocolId = 'insomnia';
     } else if (txt.includes('sciatica') || txt.includes('irq') || txt.includes('disc') || txt.includes('lumbago')) {
       protocolId = 'sciatica';
@@ -3800,103 +3824,316 @@ function toggleDemoCredentials() {
       protocolId = 'pcos';
     } else if (txt.includes('sailan') || txt.includes('leucorrh') || txt.includes('likoria') || txt.includes('safed pani') || txt.includes('white discharge') || txt.includes('vaginitis')) {
       protocolId = 'poshida_sailan';
-    } else if (txt.includes('istihaza') || txt.includes('kasrat-e-tams') || txt.includes('heavy bleeding') || txt.includes('menorrhagia') || txt.includes('zyada haiz')) {
+    } else if (txt.includes('istihaza') || txt.includes('heavy bleeding') || txt.includes('menorrhagia')) {
       protocolId = 'poshida_bleeding';
-    } else if (txt.includes('uqr') || txt.includes('infertility') || txt.includes('be auladi') || txt.includes('hamal') || txt.includes('ovulat') || txt.includes('conception')) {
+    } else if (txt.includes('uqr') || txt.includes('infertility') || txt.includes('be auladi') || txt.includes('hamal')) {
       protocolId = 'poshida_infertility';
-    } else if (txt.includes('sozak') || txt.includes('suzak') || txt.includes('urethritis') || txt.includes('gonorr') || txt.includes('peep')) {
+    } else if (txt.includes('sozak') || txt.includes('suzak') || txt.includes('urethritis') || txt.includes('gonorr')) {
       protocolId = 'poshida_sozak';
-    } else if (txt.includes('surat') || txt.includes('inzal') || txt.includes('shighra') || txt.includes('jariyan') || txt.includes('jiryan') || txt.includes('mani') || txt.includes('riqqat') || txt.includes('sperm') || txt.includes('erectile') || txt.includes('namardi') || txt.includes('poshida') || txt.includes('mardana') || txt.includes('impoten')) {
+    } else if (txt.includes('laqwa') || txt.includes('falij') || txt.includes('palsy') || txt.includes('paralysis') || txt.includes('stroke') || txt.includes('hemiplegia') || txt.includes('facial')) {
+      protocolId = 'neuro_paralysis';
+    } else if (txt.includes('baras') || txt.includes('vitiligo') || txt.includes('leukoderma') || txt.includes('safed daag')) {
+      protocolId = 'skin_vitiligo';
+    } else if (txt.includes('sara') || txt.includes('epilepsy') || txt.includes('seizure') || txt.includes('mirgi')) {
+      protocolId = 'neuro_epilepsy';
+    } else if (txt.includes('prostate') || txt.includes('bph') || txt.includes('ghudda mazi') || txt.includes('taqteer')) {
+      protocolId = 'renal_prostate';
+    } else if (txt.includes('surat') || txt.includes('inzal') || txt.includes('shighra') || txt.includes('jariyan') || txt.includes('jiryan') || txt.includes('mani') || txt.includes('riqqat') || txt.includes('sperm') || txt.includes('erectile') || txt.includes('namardi') || txt.includes('poshida') || txt.includes('mardana') || txt.includes('impoten') || txt.includes('timing') || txt.includes('farig') || txt.includes('farigh') || txt.includes('jaldi') || txt.includes('tik')) {
       protocolId = 'poshida_male';
     }
 
     if (protocolId) {
       applyFastProtocol(protocolId);
     } else {
-      // 2. Intelligent Dynamic Semantic Formulation Search across Catalogs
       synthesizeDynamicNuskha(txt);
     }
 
-    // Update banner visibility and status
     const banner = document.getElementById('ai-nuskha-proposal-banner');
-    if (banner) {
-      banner.classList.remove('hidden');
-    }
-    
+    if (banner) banner.classList.remove('hidden');
     if (typeof showNotification === 'function') {
-      showNotification(`✨ Hakeem Sahab™ formulated prescription for "${diagText}". Review and sign.`, 'info');
+      showNotification('🌿 Hakeem Sahab™ AI: Clinical protocol and treatment regimen loaded successfully.', 'info');
     }
   }
+
+  // =========================================================================
+  // AUTONOMOUS MULTI-AXIS CLINICAL COMPOSITION ENGINE (UPI / NFUM SYNTHESIS)
+  // =========================================================================
 
   function synthesizeDynamicNuskha(keyword) {
     const rx = state.prescriptions[0];
     if (!rx.medicines) rx.medicines = [];
     const parhezInput = document.getElementById('fast-parhez-text');
 
-    const matchedMeds = [];
-    const k = keyword.toLowerCase();
+    const t = (keyword || '').toLowerCase();
 
-    // Search Qarabadeen
-    if (typeof QARABADEEN_CATALOG !== 'undefined') {
-      QARABADEEN_CATALOG.forEach(item => {
-        const text = `${item.name} ${item.urdu_name || ''} ${item.notes || ''} ${item.axis || ''} ${item.category || ''}`.toLowerCase();
-        if (text.includes(k)) {
-          matchedMeds.push({
-            name: `${item.name} (${item.urdu_name || ''})`,
-            form: item.form || item.category || 'Compound',
-            strength: item.strength || '5g Twice Daily',
-            frequency: item.frequency || 'BD',
-            morning: '5g / 1 dose',
-            noon: '—',
-            night: '5g / 1 dose',
-            anupan: item.anupan || 'Neem garam paani (Lukewarm water)',
-            axis: item.axis || 'Integrative',
-            track: 'QARABADEEN'
-          });
-        }
+    // 1. Detect discrete functional organ pathologies
+    const hasGastro = (t.includes('gas') || t.includes('nafakh') || t.includes('bloat') || t.includes('acid') || t.includes('hazm') || t.includes('pet kharab') || t.includes('pait') || t.includes('qabz') || t.includes('gerd') || t.includes('heartburn') || t.includes('dakar') || t.includes('tabkheer') || t.includes('qulanj') || t.includes('dyspep'));
+    const hasMetabolic = (t.includes('overweight') || t.includes('motapa') || t.includes('wazan') || t.includes('belly') || t.includes('pait bada') || t.includes('pet bada') || t.includes('89') || t.includes('94') || t.includes('80kg') || t.includes('85kg') || t.includes('90kg') || t.includes('fat') || t.includes('obese') || t.includes('obesity') || t.includes('lipid') || t.includes('cholesterol') || t.includes('fatty liver') || t.includes('jigar') || t.includes('sujan') || t.includes('puff') || t.includes('sugar') || t.includes('diabet') || t.includes('ziabetus'));
+    const hasAndrology = (t.includes('timing') || t.includes('farig') || t.includes('farigh') || t.includes('surat') || t.includes('inzal') || t.includes('riqqat') || t.includes('mani') || t.includes('sex') || t.includes('tik') || t.includes('erect') || t.includes('ed') || t.includes('zof-e-bah') || t.includes('bah') || t.includes('namardi') || t.includes('sperm') || t.includes('oligo') || t.includes('azoosperm') || t.includes('mardana') || t.includes('shighra'));
+    const hasNeuro = (t.includes('thakan') || t.includes('susti') || t.includes('kamzori') || t.includes('fatigue') || t.includes('letharg') || t.includes('stress') || t.includes('tensio') || t.includes('depress') || t.includes('anxi') || t.includes('insomnia') || t.includes('neend') || t.includes('sahar') || t.includes('headache') || t.includes('sar dard') || t.includes('sir dard') || t.includes('migraine') || t.includes('shaqeeqa') || t.includes('ghabrahat'));
+    const hasRenal = (t.includes('peshab') || t.includes('urine') || t.includes('mutr') || t.includes('jalan') || t.includes('stone') || t.includes('pathri') || t.includes('hisat') || t.includes('kidney') || t.includes('gurda') || t.includes('blood') || t.includes('khoon') || t.includes('brown') || t.includes('hematuria') || t.includes('prostate') || t.includes('bph'));
+    const hasMusculo = (t.includes('jod') || t.includes('joint') || t.includes('knee') || t.includes('ghutn') || t.includes('waja') || t.includes('mafasil') || t.includes('kamar') || t.includes('back pain') || t.includes('backache') || t.includes('lumbago') || t.includes('lumbar') || t.includes('sciatica') || t.includes('disc') || t.includes('bazu') || t.includes('shoulder') || t.includes('cervical') || t.includes('stiff') || t.includes('gout') || t.includes('niqras'));
+    const hasGynec = (t.includes('pcos') || t.includes('period') || t.includes('menses') || t.includes('haiz') || t.includes('tams') || t.includes('sailan') || t.includes('likoria') || t.includes('safed pani') || t.includes('uterus') || t.includes('reham') || t.includes('bleeding') || t.includes('istihaza'));
+    const hasRespiratory = (t.includes('khansi') || t.includes('cough') || t.includes('dama') || t.includes('asthma') || t.includes('zeeq') || t.includes('balgham') || t.includes('saans') || t.includes('breath') || t.includes('wheez') || t.includes('cold') || t.includes('nazla') || t.includes('zukam'));
+    const hasSkin = (t.includes('skin') || t.includes('jild') || t.includes('khujli') || t.includes('rash') || t.includes('itch') || t.includes('eczema') || t.includes('psoriasis') || t.includes('quba') || t.includes('allergy') || t.includes('daag') || t.includes('baras') || t.includes('vitiligo') || t.includes('acne') || t.includes('pimple'));
+    const hasCardio = (t.includes('bp') || t.includes('high bp') || t.includes('blood pressure') || t.includes('zaght') || t.includes('hypertens') || t.includes('palpitat') || t.includes('dhadkan') || t.includes('qalb'));
+
+    const composedMeds = [];
+    const parhezList = [];
+
+    // --- SLOT 1: MORNING NAHAR (Khali Pet 6:30 AM) ---
+    if (hasMetabolic) {
+      composedMeds.push({
+        name: 'Arq Zeera + Arq Kasni + Safoof Muhazzil (عرق زیرہ + عرق کاسنی + سفوف مہزل)',
+        form: 'Arqiat + Safoof',
+        strength: '50ml + 50ml + 3g',
+        frequency: 'OD (Morning Nahar 6:30 AM)',
+        morning: '50ml + 50ml + 3g',
+        noon: '—',
+        night: '—',
+        anupan: 'In 1/2 cup warm water (نیم گرم پانی میں)',
+        axis: 'Metabolic & Hepatic (Belly Fat Reduction)',
+        track: 'SELF_NUSKHA',
+        notes: 'Visceral fat burn, aromatase inhibition, restores liver insulin sensitivity'
+      });
+      parhezList.push('Cheeni, bakery, cold drinks, sweets, maida aur taley hue pakwaan bilkul band.');
+    } else if (hasRenal && (t.includes('blood') || t.includes('khoon') || t.includes('stone') || t.includes('pathri') || t.includes('brown'))) {
+      composedMeds.push({
+        name: 'Sharbat Anjabar + Kushta Hajr-ul-Yahood (شربت انجبار + کشتہ حجر الیہود)',
+        form: 'Sharbat + Kushta',
+        strength: '25ml + 250mg',
+        frequency: 'OD (Morning Nahar)',
+        morning: '25ml + 250mg',
+        noon: '—',
+        night: '—',
+        anupan: 'In 1/2 glass lukewarm water',
+        axis: 'Renal Lithotriptic & Styptic Axis',
+        track: 'QARABADEEN',
+        notes: 'Habis-ud-Dam wa Mufattit-e-Hisat (Micro-calculi fragmentation & capillary seal)'
+      });
+      parhezList.push('Tamatar, palak, chaulai, gosht aur beej wali cheezon se parhez. 3-4L paani.');
+    } else if (hasSkin) {
+      composedMeds.push({
+        name: 'Sharbat Unnab + Arq Shahtarra (شربت عناب + عرق شاہترہ)',
+        form: 'Sharbat + Arq',
+        strength: '20ml + 50ml',
+        frequency: 'OD (Morning Nahar)',
+        morning: '20ml + 50ml',
+        noon: '—',
+        night: '—',
+        anupan: 'Fresh water',
+        axis: 'Dermatologic & Blood Purification Axis',
+        track: 'QARABADEEN',
+        notes: 'Musaffi-e-Dam (Cools heated blood, stops pruritus & cleanses skin humors)'
+      });
+      parhezList.push('Anda, machli, garam masale, gud aur baasi khane se parhez.');
+    }
+
+    // --- SLOT 2: POST-BREAKFAST (Nashte Ke 30 Min Baad 8:30 AM) ---
+    if (hasNeuro || hasAndrology) {
+      composedMeds.push({
+        name: 'Hab-e-Jadwar (1 Goli) + Kushta Nuqra (60mg) (حب جدوار + کشتہ نقرہ)',
+        form: 'Habb + Kushta',
+        strength: '1 Goli + 60mg',
+        frequency: 'OD (Post-Breakfast 30m)',
+        morning: '1 Goli + 60mg',
+        noon: '—',
+        night: '—',
+        anupan: 'With lukewarm water or skimmed milk',
+        axis: 'Neuro-cardiac Vitality (Quwwat-e-Qalb o Asab)',
+        track: 'QARABADEEN',
+        notes: 'Neuro-cardiac vitality, dopaminergic drive, eradicates chronic fatigue & weakness'
+      });
+      parhezList.push('Raat der tak jagna band karein, subah taza hawa me 30 min brisk walk.');
+    } else if (hasMusculo) {
+      composedMeds.push({
+        name: 'Habbe Asgand (حب اسگند / हब्बे असगंद)',
+        form: 'Habb (Tablet)',
+        strength: '2 Tabs Morning',
+        frequency: 'OD (Post-Breakfast)',
+        morning: '2 Tablets',
+        noon: '—',
+        night: '—',
+        anupan: 'Neem garam doodh ya paani',
+        axis: 'Musculoskeletal Axis',
+        track: 'QARABADEEN',
+        notes: 'Musakkin-e-Waja wa Muhallil-e-Warm (Reduces joint stiffness & chronic inflammatory pain)'
+      });
+      parhezList.push('Chawal, dahi, thanda paani aur baasi khane se sakht parhez.');
+    } else if (hasCardio) {
+      composedMeds.push({
+        name: 'Habbe Asrol / Asrafee (حب اسرول)',
+        form: 'Habb',
+        strength: '1 Tab Morning',
+        frequency: 'OD (Morning)',
+        morning: '1 Tab',
+        noon: '—',
+        night: '—',
+        anupan: 'Fresh water',
+        axis: 'Cardiovascular Tone Axis',
+        track: 'QARABADEEN',
+        notes: 'Tadeel-e-Zaght-ud-Dam (Soothes vascular tension & normalizes arterial blood pressure)'
+      });
+      parhezList.push('Namak (salt) kam karein, tez mirch masale aur tanaav se bachein.');
+    }
+
+    // --- SLOT 3: POST-LUNCH (Dopahar Khane Baad 1:30 PM) ---
+    if (hasGastro || hasMetabolic) {
+      composedMeds.push({
+        name: 'Jawarish Jalinoos (Sugar-Controlled Gastro-Tonic) (جوارش جالینوس)',
+        form: 'Jawarish',
+        strength: '3g Post-Lunch',
+        frequency: 'OD (Dopahar khane baad)',
+        morning: '—',
+        noon: '3g',
+        night: '—',
+        anupan: 'With fresh water (تازہ پانی)',
+        axis: 'Gastrointestinal & Pelvic Autonomic Axis',
+        track: 'QARABADEEN',
+        notes: 'Relieves gastric bloating, gas distension, tones pelvic and bladder autonomic nerves'
+      });
+      parhezList.push('Khane ke foran baad paani peena mana hai; kam se kam 45 minute baad piyein.');
+    }
+
+    // --- SLOT 4: EVENING (Asr 5:00 PM) ---
+    if (hasAndrology) {
+      composedMeds.push({
+        name: 'Safoof Mughalliz Khas (Zero Added Sugar Formula) (سفوف مغلظ خاص)',
+        form: 'Safoof',
+        strength: '5g Evening (5:00 PM)',
+        frequency: 'OD (Asr - Empty Stomach)',
+        morning: '—',
+        noon: '—',
+        night: '5g (at 5:00 PM)',
+        anupan: 'With 1/2 glass skimmed milk/water',
+        axis: 'Neuro-Andrological (Seminal Density Axis)',
+        track: 'SELF_NUSKHA',
+        notes: 'Taghleez-e-Mani, desensitizes dorsal penile hypersensitivity, boosts duration & control'
+      });
+      parhezList.push('Kegel exercise rozana 15 min subah/shaam karein taake inzal par qaboo ho.');
+    } else if (hasNeuro || hasCardio) {
+      composedMeds.push({
+        name: 'Khamira Gaozaban Ambari Jawaharwala (خمیرہ گاوزبان عنبری جواہر والا)',
+        form: 'Khamira',
+        strength: '3g Evening',
+        frequency: 'OD (Evening 5 PM)',
+        morning: '—',
+        noon: '—',
+        night: '3g',
+        anupan: 'Arq-e-Gaozaban / Fresh water',
+        axis: 'Cerebro-Cardiovascular & Mental Stamina Axis',
+        track: 'QARABADEEN',
+        notes: 'Mufarreh Qalb-o-Dimagh (Destroys persistent fatigue, elevates energy, removes performance anxiety)'
       });
     }
 
-    // Search ZAYVORA Sovereign
-    if (typeof ZAYVORA_PRODUCTS_32 !== 'undefined') {
-      ZAYVORA_PRODUCTS_32.forEach(item => {
-        const text = `${item.name} ${item.indication || ''} ${item.category || ''}`.toLowerCase();
-        if (text.includes(k)) {
-          matchedMeds.push({
-            name: item.name,
-            form: item.form || 'Phytopharmaceutical',
-            strength: '1 Unit Daily',
-            frequency: 'OD',
-            morning: '1 Unit',
-            noon: '—',
-            night: '—',
-            anupan: 'Fresh water',
-            axis: item.category || 'Integrative',
-            track: 'ZAYVORA_PRODUCT'
-          });
-        }
+    // --- SLOT 5: BEDTIME (Raat Sote Waqt 9:30-10:00 PM) ---
+    if (hasAndrology) {
+      composedMeds.push({
+        name: "Qurs Kushta Qala'i (1 Tab) + Hab-e-Mumsik Sur'at (1 Goli) (قرص کشتہ قلعی + حب ممسک سرعت)",
+        form: 'Tablet + Habb',
+        strength: '1 Tab + 1 Goli',
+        frequency: 'OD (Bedtime 9:30 PM)',
+        morning: '—',
+        noon: '—',
+        night: '1 Tab + 1 Goli (Khane ke 2 hr baad)',
+        anupan: 'With lukewarm water (نیم گرم پانی کے ساتھ)',
+        axis: 'Andrological Ejaculatory Control Axis',
+        track: 'QARABADEEN',
+        notes: 'Quwwat-e-Mamsika (ejaculatory control reflex), firm rigidity & long lasting performance'
+      });
+    } else if (hasMusculo) {
+      composedMeds.push({
+        name: 'Majun Suranjan (معجون سرنجان / माजून सुरंजान)',
+        form: 'Majun',
+        strength: '5g at Bedtime',
+        frequency: 'OD (Night)',
+        morning: '—',
+        noon: '—',
+        night: '5g',
+        anupan: 'Lukewarm water / Arq Gaozaban',
+        axis: 'Musculoskeletal Neural Axis',
+        track: 'QARABADEEN',
+        notes: 'Tanqiya-e-Mawad-e-Mafasil (Expels morbid cold humors from lumbosacral & joint cavities)'
+      });
+    } else if (t.includes('insomnia') || t.includes('sahar') || t.includes('neend')) {
+      composedMeds.push({
+        name: 'Itrifal Kishneezi (اطریفل کشنیزی)',
+        form: 'Itrifal',
+        strength: '7g at Bedtime',
+        frequency: 'OD (Night)',
+        morning: '—',
+        noon: '—',
+        night: '7g',
+        anupan: 'Lukewarm water',
+        axis: 'Cephalic & Sleep Axis',
+        track: 'QARABADEEN',
+        notes: 'Mano-e-Bukharaat (Prevents gastric vapors from ascending to brain, ensures deep sleep)'
       });
     }
 
-    if (matchedMeds.length > 0) {
-      rx.medicines = matchedMeds.slice(0, 4);
-      if (parhezInput) {
-        parhezInput.value = "Tez mirch masale, tali hui cheezein, baasi khana aur thandi ashiya se parhez karein. Taza aur subuk ghiza istemal karein.";
-      }
-    } else {
-      // General Classical Adaptogenic & Detox Formula
-      rx.medicines = [
-        { name: 'Khamira Gaozaban Ambari (خمیرہ گاؤزبان عنبری)', form: 'Khamira', strength: '5g Morning', frequency: 'OD', morning: '5g', noon: '—', night: '—', anupan: 'Neem garam doodh ya paani', axis: 'Cardio-Neuro', track: 'QARABADEEN' },
-        { name: 'Sharbat Bazoori Motadil (شربت بزوری معتدل)', form: 'Sharbat', strength: '20ml BD', frequency: 'BD', morning: '20ml in water', noon: '—', night: '20ml in water', anupan: 'Lukewarm water', axis: 'Renal/Hepatic', track: 'QARABADEEN' },
-        { name: 'Itrifal Ustukhuddus (اطریفل اسطخودوس)', form: 'Itrifal', strength: '5g at Bedtime', frequency: 'OD', morning: '—', noon: '—', night: '5g', anupan: 'Lukewarm water', axis: 'Neuro-Digestive', track: 'QARABADEEN' }
-      ];
-      if (parhezInput) {
-        parhezInput.value = "Sakht aur der-hazm khane, tez khatti cheezein aur thande paani se parhez karein. Motadil ghiza lein.";
-      }
+    // --- SLOT 6: EXTERNAL APPLICATION (Topical Dalk / Liniment) ---
+    if (hasAndrology) {
+      composedMeds.push({
+        name: 'Tila Muqawwi Khas (Local Vascular Oil Blend) (طلاء مقوی خاص)',
+        form: 'Tila (Topical Oil)',
+        strength: '5-6 Drops',
+        frequency: 'OD (Bedtime Local Application)',
+        morning: '—',
+        noon: '—',
+        night: '5-6 Drops (Local External Application)',
+        anupan: 'Gentle massage on penile shaft (exclude glans)',
+        axis: 'Cavernous Vascular & Micro-circulation Axis',
+        track: 'QARABADEEN',
+        notes: 'Stimulates cavernous micro-circulation, nitric oxide release & erection firmness'
+      });
+    } else if (hasMusculo) {
+      composedMeds.push({
+        name: 'Roghan-e-Suranjan wa Babuna (روغن سرنجان و بابونہ)',
+        form: 'Roghan (Oil)',
+        strength: 'Hasb-e-Zaroorat',
+        frequency: 'BD (Morning & Night)',
+        morning: 'Local application',
+        noon: '—',
+        night: 'Warm gentle friction',
+        anupan: 'External Dalk / Warm fomentation',
+        axis: 'Musculoskeletal Local Liniment Axis',
+        track: 'QARABADEEN',
+        notes: 'Musakkin-e-Waja (Rapidly penetrates fascia to relieve muscle spasm and nerve compression)'
+      });
+    } else if (hasSkin) {
+      composedMeds.push({
+        name: 'Marham-e-Kafoori / Roghan Neem (مرہم کافوری)',
+        form: 'Marham / Roghan',
+        strength: 'Hasb-e-Zaroorat',
+        frequency: 'BD',
+        morning: 'Apply gently',
+        noon: '—',
+        night: 'Apply after wash',
+        anupan: 'External use only',
+        axis: 'Dermatological Barrier Axis',
+        track: 'QARABADEEN',
+        notes: 'Anti-inflammatory, cools cutaneous burning & seals micro-fissures'
+      });
+    }
+
+    // Guarantee minimum 3-4 target-rich medicines, maximum 6
+    if (composedMeds.length === 0) {
+      composedMeds.push(
+        { name: 'Khamira Gaozaban Ambari Jawaharwala', form: 'Khamira', strength: '5g Morning', frequency: 'OD', morning: '5g', noon: '—', night: '—', anupan: 'Neem garam doodh ya paani', axis: 'Cardio-Neuro Axis', track: 'QARABADEEN', notes: 'Vital adaptogen & constitutional strengthener' },
+        { name: 'Jawarish Jalinoos', form: 'Jawarish', strength: '5g BD', frequency: 'BD', morning: '—', noon: '5g', night: '5g', anupan: 'Fresh water', axis: 'Gastro-Hepatic Axis', track: 'QARABADEEN', notes: 'Tones visceral digestion & clears metabolic stagnation' },
+        { name: 'Itrifal Ustukhuddus', form: 'Itrifal', strength: '5g at Bedtime', frequency: 'OD', morning: '—', noon: '—', night: '5g', anupan: 'Lukewarm water', axis: 'Cephalic-Digestive Axis', track: 'QARABADEEN', notes: 'Clears intracranial & gastrointestinal phlegmatic vapors' }
+      );
+    }
+
+    rx.medicines = composedMeds.slice(0, 6);
+
+    if (parhezInput) {
+      parhezInput.value = (parhezList.length > 0) ? parhezList.join(' | ') : 'Sakht aur der-hazm khane, tez khatti cheezein, cold drinks aur thande paani se parhez karein. Motadil taza ghiza lein.';
     }
 
     // Compute Unani principles: Mizaj, 10-Ajnas Pulse, 12-Organ Axis, ICD-11 & Af'aal Cascade
-    const unaniData = calculateAutonomousUnaniPrinciples(narrative, detectedDiag);
+    const unaniData = calculateAutonomousUnaniPrinciples(t, t);
     renderUnaniPrinciplesSynthesis(unaniData);
 
     renderFastMatabPrescriptionList();
@@ -4001,6 +4238,191 @@ function toggleDemoCredentials() {
       ];
       if (parhezInput) parhezInput.value = "Anda, Machli, Khatti aur garam cheezein, Gud aur baasi khane se mukammal parhez karein.";
       showNotification('Applied Musaffi-e-Dam Skin Detox Protocol (Majun Ushba + Unnab)', 'success');
+    } else if (protocolId === 'poshida_obesity_vitality') {
+      rx.medicines = [
+        { 
+          name: 'Arq Zeera + Arq Kasni + Safoof Muhazzil (عرق زیرہ + عرق کاسنی + سفوف مہزل)', 
+          form: 'Arqiat + Safoof', 
+          strength: '50ml + 50ml + 3g', 
+          frequency: 'OD (Morning Nahar-Munh 6:30 AM)', 
+          morning: '50ml + 50ml + 3g', 
+          noon: '—', 
+          night: '—', 
+          anupan: 'In 1/2 cup warm water (خالی پیٹ نیم گرم پانی میں)', 
+          axis: 'Metabolic & Hepatic (Belly Fat Reduction)', 
+          track: 'SELF_NUSKHA',
+          notes: 'Visceral fat burn, aromatase inhibition, restores liver insulin sensitivity & shrinks belly girth'
+        },
+        { 
+          name: 'Hab-e-Jadwar (1 Goli) + Kushta Nuqra (60mg) (حب جدوار + کشتہ نقرہ)', 
+          form: 'Habb + Kushta', 
+          strength: '1 Goli + 60mg', 
+          frequency: 'OD (Post-Breakfast 30m)', 
+          morning: '1 Goli + 60mg', 
+          noon: '—', 
+          night: '—', 
+          anupan: 'With lukewarm water or skimmed milk (نیم گرم پانی یا بغیر ملائی دودھ)', 
+          axis: 'Neuro-cardiac Vitality (Quwwat-e-Qalb o Asab)', 
+          track: 'QARABADEEN',
+          notes: 'Neuro-cardiac vitality, dopaminergic drive, eradicates chronic fatigue & weakness'
+        },
+        { 
+          name: 'Jawarish Jalinoos (Sugar-Controlled Gastro-Tonic) (جوارش جالینوس)', 
+          form: 'Jawarish', 
+          strength: '3g Post-Lunch', 
+          frequency: 'OD (Dopahar khane baad)', 
+          morning: '—', 
+          noon: '3g', 
+          night: '—', 
+          anupan: 'With fresh water (تازہ پانی)', 
+          axis: 'Gastrointestinal & Pelvic Autonomic Axis', 
+          track: 'QARABADEEN',
+          notes: 'Relieves gastric bloating, gas distension, tones pelvic and bladder autonomic nerves'
+        },
+        { 
+          name: 'Safoof Mughalliz Khas (Zero Added Sugar Formula) (سفوف مغلظ خاص)', 
+          form: 'Safoof', 
+          strength: '5g Evening (5:00 PM)', 
+          frequency: 'OD (Asr - Empty Stomach)', 
+          morning: '—', 
+          noon: '—', 
+          night: '5g (at 5:00 PM)', 
+          anupan: 'With 1/2 glass skimmed milk/water (نیم گرم دودھ یا پانی)', 
+          axis: 'Neuro-Andrological (Seminal Density Axis)', 
+          track: 'SELF_NUSKHA',
+          notes: 'Taghleez-e-Mani, desensitizes dorsal penile hypersensitivity, boosts duration & control'
+        },
+        { 
+          name: "Qurs Kushta Qala'i (1 Tab) + Hab-e-Mumsik Sur'at (1 Goli) (قرص کشتہ قلعی + حب ممسک سرعت)", 
+          form: 'Tablet + Habb', 
+          strength: '1 Tab + 1 Goli', 
+          frequency: 'OD (Bedtime 9:30 PM)', 
+          morning: '—', 
+          noon: '—', 
+          night: '1 Tab + 1 Goli (Khane ke 2 hr baad)', 
+          anupan: 'With lukewarm water (نیم گرم پانی کے ساتھ)', 
+          axis: 'Andrological Ejaculatory Control Axis', 
+          track: 'QARABADEEN',
+          notes: 'Quwwat-e-Mamsika (ejaculatory control reflex), firm rigidity & long lasting performance'
+        },
+        { 
+          name: 'Tila Muqawwi Khas (Local Vascular Oil Blend) (طلاء مقوی خاص)', 
+          form: 'Tila (Topical Oil)', 
+          strength: '5-6 Drops', 
+          frequency: 'OD (Bedtime Local Application)', 
+          morning: '—', 
+          noon: '—', 
+          night: '5-6 Drops (Local External Application)', 
+          anupan: 'Gentle massage on penile shaft (exclude glans)', 
+          axis: 'Cavernous Vascular & Micro-circulation Axis', 
+          track: 'QARABADEEN',
+          notes: 'Stimulates cavernous micro-circulation, nitric oxide release & erection firmness'
+        }
+      ];
+      if (parhezInput) {
+        parhezInput.value = "Cheeni, bakery, cold drinks, sweets, maida aur taley hue pakwaan bilkul band. Raat 8:00 PM ke baad heavy khana na khayein. Khane ke foran baad thanda paani peena ya letna mana. Tobacco, smoking aur raat der tak jagna band karein. | Kegel Exercise: Rozana 15 min subah/shaam pelvic floor nason ko contract & relax karein. Rozana 35-40 min tez dhoop/evening brisk walk. Khane se pehle bada bowl salad lein. Subah bhigoy hue 5 badaam + 2 akhrot.";
+      }
+      showNotification('Applied Male Reproductive & Metabolic Protocol (Mr. Tariq A. Regimen)', 'success');
+    } else if (protocolId === 'hematuria_metabolic') {
+      rx.medicines = [
+        { 
+          name: 'Sharbat Anjabar (شربت انجبار / शरबत अंजबार)', 
+          form: 'Sharbat (Syrup)', 
+          strength: '25ml with Kushta Hajr-ul-Yahood', 
+          frequency: 'OD (Nahar / Subah Khali Pet)', 
+          morning: '25ml + Kushta', 
+          noon: '—', 
+          night: '—', 
+          anupan: 'Arq-e-Gulab (50ml) / Neem garam taza paani (Habis-ud-Dam wa Dafe Riyah)', 
+          axis: 'Renal/Hematuria (Urinary Axis)', 
+          track: 'QARABADEEN',
+          notes: 'Habis-ud-Dam (Anti-hemorrhagic) for hematuria, micro-calculi bleeding & capillary seal'
+        },
+        { 
+          name: 'Kushta Hajr-ul-Yahood (کشتہ حجر الیہود / कुश्ता हजरुल यहूद)', 
+          form: 'Kushta (Calcined Ash)', 
+          strength: '250mg (1 Ratti)', 
+          frequency: 'OD (Nahar)', 
+          morning: '250mg with Sharbat Anjabar', 
+          noon: '—', 
+          night: '—', 
+          anupan: 'Sharbat Anjabar (25ml)', 
+          axis: 'Renal Lithotriptic (Urinary Axis)', 
+          track: 'QARABADEEN',
+          notes: 'Mufattit-e-Hisat (Micro-calculi dissolve & sediment expeller)'
+        },
+        { 
+          name: 'Bespoke Murakkab Arq Bazoori wa Arq Kasni (عرق بزوری و عرق کاسنی - Zero Sugar)', 
+          form: 'Arq (Double Distillate)', 
+          strength: '50ml (Equal parts 25ml + 25ml)', 
+          frequency: 'BD (Post-Breakfast & 4:00 PM)', 
+          morning: '50ml', 
+          noon: '—', 
+          night: '50ml', 
+          anupan: 'Direct Sip (Bila Meetha / Sugar-Free)', 
+          axis: 'Hepato-Renal Badraqa & Metabolic Drainage', 
+          track: 'SELF_NUSKHA',
+          ingredients: 'Arq-e-Bazoori 25ml, Arq-e-Kasni 25ml (Zero-sugar fluid mobilization)',
+          notes: 'Mudirr-e-Baul & Tadeel-e-Hararat; clears facial puffiness, flushing visceral heat & metabolic fluid overload'
+        },
+        { 
+          name: 'Jawarish Kamuni Kabir (جوارش کمونی کبیر / जवारिश कमूनी कबीर)', 
+          form: 'Jawarish', 
+          strength: '5g After Meals', 
+          frequency: 'BD (After Lunch & Dinner)', 
+          morning: '—', 
+          noon: '5g (1 tsp)', 
+          night: '5g (1 tsp)', 
+          anupan: 'Taza Paani (Fresh water)', 
+          axis: 'Gastrointestinal (Gastric Axis)', 
+          track: 'QARABADEEN',
+          notes: 'Kasir-e-Riyah & Dafe Nafakh (Decompresses tight abdomen, stops gas pressure radiating to interscapular back)'
+        },
+        { 
+          name: 'Khamira Gaozaban Ambari (خمیرہ گاؤزبان عنبری / ख़मीरा गाओज़बान)', 
+          form: 'Khamira', 
+          strength: '5g Evening (5:00 PM)', 
+          frequency: 'OD (Evening)', 
+          morning: '—', 
+          noon: '—', 
+          night: '5g (at 5:00 PM)', 
+          anupan: 'Arq-e-Gaozaban ya Taza Paani', 
+          axis: 'Neuro-Cardiovascular (Psychiatric Axis)', 
+          track: 'QARABADEEN',
+          notes: 'Mufarreh Qalb-o-Dimagh (Lowers cortisol, relieves high stress, mental agitation & visceral sympathetic tone)'
+        },
+        { 
+          name: 'Bespoke Safoof Mughalliz Khas wa Majoon Suranjan (سفوف مغلظ خاص و معجون سرنجان)', 
+          form: 'Safoof + Majoon', 
+          strength: '5g Safoof + 3g Majun at Bedtime', 
+          frequency: 'OD (Night / Sote Waqt)', 
+          morning: '—', 
+          noon: '—', 
+          night: '8g Total with Luke milk', 
+          anupan: 'Neem Garam Doodh (Warm cow milk - 1 glass)', 
+          axis: 'Neuro-Andrological & Lumbosacral Axis', 
+          track: 'SELF_NUSKHA',
+          ingredients: 'Tukhm Konch 2g, Salab Misri 1g, Maghz Pambadana 1g, Asgand 1g + Majun Suranjan 3g',
+          notes: 'Mumsik wa Mughalliz-e-Mani for Premature Ejaculation; Musakkin-e-Asab for lower lumbar & radicular pain'
+        },
+        { 
+          name: 'Roghan-e-Babuna wa Roghan-e-Suranjan (روغن بابونہ و روغن سرنجان)', 
+          form: 'Roghan (Herbal Liniment)', 
+          strength: 'Hasb-e-Zaroorat (External Friction)', 
+          frequency: 'BD (Morning & Bedtime)', 
+          morning: 'Light Dalk (Interscapular)', 
+          noon: '—', 
+          night: 'Gentle Warm Massage (Lumbar & Back)', 
+          anupan: 'External Dalk / Warm Towel Fomentation', 
+          axis: 'Musculoskeletal & Neuralgia Axis', 
+          track: 'QARABADEEN',
+          notes: 'Musakkin-e-Waja for interscapular back muscle spasm and lumbar radicular tension'
+        }
+      ];
+      if (parhezInput) {
+        parhezInput.value = "Sakht Parhez: Tamatar, Palak, Chaulai, Beef/Bada Gosht, Chawal, Cold drinks, bakery, fast food aur beej wali ashya bilkul band karein. Namak aur cheeni kam karein. Khane ke foran baad paani na piyein. Rozana 30-40 minute subuk qadam walk karein.";
+      }
+      showNotification('Applied Multi-System Master Protocol (Hematuria + Metabolic + Gas + Poshida)', 'success');
     } else if (protocolId === 'renal') {
       rx.medicines = [
         { name: 'Sharbat Bazoori Motadil (شربت بزوری معتدل)', form: 'Sharbat (Syrup)', strength: '25ml with water', frequency: 'BD', morning: '25ml in water', noon: '—', night: '25ml in water', anupan: 'Lukewarm water', axis: 'Renal/Urinary', track: 'QARABADEEN' },
@@ -4048,6 +4470,17 @@ function toggleDemoCredentials() {
       ];
       if (parhezInput) parhezInput.value = "Meetha, Chawal, Fast food aur Dairy ki zyadati se bachein. Rozana 30 minute brisk walk ya kasrat karein.";
       showNotification('Applied Endocrine & Hormonal Protocol (Supari Pak + Sharbat Mudir)', 'success');
+    } else if (protocolId === 'poshida_oligospermia') {
+      rx.medicines = [
+        { name: 'Majun Salab (معجون ثعلب / माजून सालब)', form: 'Majun', strength: '5g Twice Daily (Morning & Evening)', frequency: 'BD', morning: '5g', noon: '—', night: '5g', anupan: 'Lukewarm cow milk + 2 dates (Muwallid-e-Mani / Spermatogenesis)', axis: 'Neuro-Andrological', track: 'QARABADEEN' },
+        { name: 'Majoon Arad Khurma (معجون آرد خرما / माजून आरद ख़ुरमा)', form: 'Majun', strength: '5g at Bedtime', frequency: 'OD (Night)', morning: '—', noon: '—', night: '5g', anupan: 'Lukewarm cow milk (Mughalliz-e-Mani / Seminal Density)', axis: 'Neuro-Andrological', track: 'QARABADEEN' },
+        { name: 'Sharbat Bazoori Motadil (شربت بزوری معتدل)', form: 'Sharbat (Syrup)', strength: '20ml Twice Daily', frequency: 'BD', morning: '20ml', noon: '—', night: '20ml', anupan: 'Fresh water (Tadeel-e-Hararat / Quell Burning Feet & Internal Heat)', axis: 'Hepato-Renal Badraqa', track: 'QARABADEEN' },
+        { name: 'Khamira Gaozaban Ambari (خمیرہ گاوزبان عنبری)', form: 'Khamira', strength: '3g Morning', frequency: 'OD (Morning)', morning: '3g', noon: '—', night: '—', anupan: 'Arq Gaozaban / Fresh water (Taqwiyat-e-Dimagh, Stress & Insomnia Relief)', axis: 'Neuro-Psychiatric', track: 'QARABADEEN' },
+        { name: 'Jawarish Kamuni (جوارش کمونی)', form: 'Jawarish', strength: '3g After Meals', frequency: 'BD', morning: '—', noon: '3g', night: '3g', anupan: 'Water (Correct Gastric Dyspepsia & Gas)', axis: 'Gastrointestinal', track: 'QARABADEEN' },
+        { name: 'ManiVital Pro™ Herbal Extract', form: 'Stick Sachet', strength: '1 Sachet Daily', frequency: 'OD (Morning)', morning: '1 Sachet', noon: '—', night: '—', anupan: 'Warm milk', axis: 'Neuro-Andrological', track: 'ZAYVORA_PRODUCT' }
+      ];
+      if (parhezInput) parhezInput.value = "Tez mirch masale, garm taseer aashia (beef, egg yolk, tili hui cheezein), smoking aur late night jagna mana hai. Nahaar-munh cow milk, badam, kheer, gond kateera aur tarbooz lein. Zehni tanaav (stress) kam karein.";
+      showNotification('Applied Oligospermia & Male Infertility Protocol (Salab + Arad Khurma + Bazoori + Gaozaban + Kamuni)', 'success');
     } else if (protocolId === 'poshida_male') {
       rx.medicines = [
         { name: 'Majoon Arad Khurma (معجون آرد خرما / माजून आरद ख़ुरما)', form: 'Majun', strength: '5g with Warm Milk', frequency: 'BD', morning: '5g', noon: '—', night: '5g', anupan: 'Lukewarm cow milk', axis: 'Neuro-Andrological', track: 'QARABADEEN' },
@@ -4090,6 +4523,40 @@ function toggleDemoCredentials() {
       ];
       if (parhezInput) parhezInput.value = "Rozana 3.5 se 4 litre paani, jau ka paani (Ma-ul-Shaeer), aur nariyal paani piyein. Mirch masale aur smoking se sakht parhez karein.";
       showNotification('Applied Urethral Soothing Protocol (Bazoori + Kushta Qalai)', 'success');
+    } else if (protocolId === 'neuro_paralysis') {
+      rx.medicines = [
+        { name: 'Majun Falasfa (معجون فلاسفہ)', form: 'Majun', strength: '5g Twice Daily', frequency: 'BD', morning: '5g with warm milk', noon: '—', night: '5g', anupan: 'Lukewarm milk (Taqwiyat-e-Aasab)', axis: 'Neuro-Muscular', track: 'QARABADEEN' },
+        { name: 'Habbe Ayarij (حب ایارج)', form: 'Habb (Tablet)', strength: '2 Tabs Bedtime', frequency: 'OD (Night)', morning: '—', noon: '—', night: '2 Tabs', anupan: 'Warm water (Tanqia-e-Balgham-e-Dimaghi)', axis: 'Neurological', track: 'QARABADEEN' },
+        { name: 'Roghan Malkangni (روغن مالکنکنی)', form: 'Roghan (Oil)', strength: 'Local Massage', frequency: 'BD', morning: 'Gentle massage', noon: '—', night: 'Gentle massage', anupan: 'Warm external massage', axis: 'Neuro-Muscular', track: 'QARABADEEN' },
+        { name: 'Khamira Gaozaban Ambari (خمیرہ گاوزبان عنبری)', form: 'Khamira', strength: '3g Morning', frequency: 'OD (Morning)', morning: '3g', noon: '—', night: '—', anupan: 'Arq Gaozaban / fresh water', axis: 'Neuro-Psychiatric', track: 'QARABADEEN' }
+      ];
+      if (parhezInput) parhezInput.value = "Thandi, baadi aur balgham badhane wali ghizayein (chawal, dahi, thanda paani) sakht mana hain. Garam taseer, subuk ghizayein aur roghan badam istemal karein.";
+      showNotification('Applied Neuro-Paralysis Protocol (Falasfa + Ayarij + Roghan Malkangni)', 'success');
+    } else if (protocolId === 'skin_vitiligo') {
+      rx.medicines = [
+        { name: 'Safoof Bars (سفوف برص / Babchi Complex)', form: 'Safoof', strength: '3g Twice Daily', frequency: 'BD', morning: '3g', noon: '—', night: '3g', anupan: 'Fresh water (Tadeel-e-Safra wa Sawda)', axis: 'Dermatological', track: 'QARABADEEN' },
+        { name: 'Roghan Babchi (روغن بابچی)', form: 'Roghan (Oil)', strength: 'Topical Application', frequency: 'OD (Morning)', morning: 'Apply on white spots + 10 min mild sunlight', noon: '—', night: '—', anupan: 'Topical external', axis: 'Dermatological', track: 'QARABADEEN' },
+        { name: 'Sharbat Unnab (شربت عناب)', form: 'Sharbat', strength: '20ml BD', frequency: 'BD', morning: '20ml', noon: '—', night: '20ml', anupan: 'Water (Musaffi-e-Dam)', axis: 'Hematologic-Dermatological', track: 'QARABADEEN' },
+        { name: 'Majun Ushba (معجون عشبہ)', form: 'Majun', strength: '5g Bedtime', frequency: 'OD (Night)', morning: '—', noon: '—', night: '5g', anupan: 'Fresh water', axis: 'Dermatological', track: 'QARABADEEN' }
+      ];
+      if (parhezInput) parhezInput.value = "Machli, doodh ke sath namkeen khana, khatti aashia (tamatar, imli, nimbu) aur baasi khane se mukammal parhez karein.";
+      showNotification('Applied Vitiligo Protocol (Safoof Bars + Roghan Babchi + Sharbat Unnab)', 'success');
+    } else if (protocolId === 'neuro_epilepsy') {
+      rx.medicines = [
+        { name: 'Majun Najah (معجون نجاح)', form: 'Majun', strength: '5g BD', frequency: 'BD', morning: '5g', noon: '—', night: '5g', anupan: 'Arq Gaozaban (Tanqia-e-Sawda-e-Dimaghi)', axis: 'Neurological', track: 'QARABADEEN' },
+        { name: 'Khamira Gaozaban Ambari Jadwar Wala', form: 'Khamira', strength: '3g Morning', frequency: 'OD', morning: '3g', noon: '—', night: '—', anupan: 'Water (Muqawwi-e-Dimagh)', axis: 'Neuro-Cardiac', track: 'QARABADEEN' },
+        { name: 'Joshanda Ustukhuddus (جوشاندہ اسطخودوس)', form: 'Joshanda', strength: '50ml Morning', frequency: 'OD', morning: '50ml', noon: '—', night: '—', anupan: 'Warm herbal decoction', axis: 'Neurological', track: 'QARABADEEN' }
+      ];
+      if (parhezInput) parhezInput.value = "Zehni tanaav, tez roshni, be-khwabi (neend ki kami) aur qabz se bachein. Subuk aur jald hazm hone wali ghiza lein.";
+      showNotification('Applied Epilepsy / Anti-Convulsive Protocol (Najah + Gaozaban Jadwar)', 'success');
+    } else if (protocolId === 'renal_prostate') {
+      rx.medicines = [
+        { name: 'Majun Kundur (معجون کندر)', form: 'Majun', strength: '5g BD', frequency: 'BD', morning: '5g', noon: '—', night: '5g', anupan: 'Fresh water (Taqwiyat-e-Masana wa Prostate)', axis: 'Renal-Urological', track: 'QARABADEEN' },
+        { name: 'Sharbat Bazoori Motadil (شربت بزوری معتدل)', form: 'Sharbat', strength: '25ml BD', frequency: 'BD', morning: '25ml', noon: '—', night: '25ml', anupan: 'Fresh water (Mudirr-e-Bawl & Quell Heat)', axis: 'Renal-Urological', track: 'QARABADEEN' },
+        { name: 'Kushta Baiza Murgh (کشتہ بیضہ مرغ)', form: 'Kushta', strength: '125mg BD', frequency: 'BD', morning: '125mg with malai', noon: '—', night: '125mg', anupan: 'Milk malai or butter (Habis-e-Bawl)', axis: 'Renal-Urological', track: 'QARABADEEN' }
+      ];
+      if (parhezInput) parhezInput.value = "Shaam ke baad zyada pani peene se bachein. Chai, coffee aur mirch masale kam karein. Qabz na hone dein.";
+      showNotification('Applied BPH & Prostate Protocol (Kundur + Bazoori + Baiza Murgh)', 'success');
     }
 
     // Compute Unani principles: Mizaj, 10-Ajnas Pulse, 12-Organ Axis, ICD-11 & Af'aal Cascade
@@ -4285,8 +4752,8 @@ function toggleDemoCredentials() {
     let baselineMizaj = 'Balghami (Phlegmatic)';
     let percentages = { damawi: 20, balghami: 55, safrawi: 15, sawdawi: 10 };
 
-    if (text.includes('saree') || text.includes('yellow') || text.includes('safra') || text.includes('burning') || text.includes('fever') || text.includes('acid') || text.includes('bile') || text.includes('piles') || text.includes('sozak')) {
-      mizajDeviation = 'Su-e-Mizaj Haar Safrawi (Hot-Bilious / سوء مزاج حار صفراوی)';
+    if (text.includes('saree') || text.includes('yellow') || text.includes('safra') || text.includes('burning') || text.includes('fever') || text.includes('acid') || text.includes('bile') || text.includes('piles') || text.includes('sozak') || text.includes('garmi') || text.includes('overheating')) {
+      mizajDeviation = 'Su-e-Mizaj Haar Safrawi (Hot-Bilious with Ihtiraq / سوء مزاج حار صفراوی)';
       baselineMizaj = 'Safrawi (Bilious / Choleric)';
       percentages = { damawi: 20, balghami: 10, safrawi: 60, sawdawi: 10 };
     } else if (text.includes('bp') || text.includes('hypertens') || text.includes('pressure') || text.includes('zaght') || text.includes('headache') || text.includes('shaqeeqa') || text.includes('damawi')) {
@@ -4347,7 +4814,7 @@ function toggleDemoCredentials() {
     } else if (text.includes('pcos') || text.includes('period') || text.includes('menses') || text.includes('sailan') || text.includes('reham')) {
       organAxis = 'Axis 7: Tams-Reham (Gynecological / رحم و طمث)';
       axisCode = 'REHAM';
-    } else if (text.includes('bah') || text.includes('surat') || text.includes('inzal') || text.includes('mani') || text.includes('jariyan') || text.includes('sperm')) {
+    } else if (text.includes('bah') || text.includes('surat') || text.includes('inzal') || text.includes('mani') || text.includes('jariyan') || text.includes('sperm') || text.includes('timing') || text.includes('farig') || text.includes('farigh') || text.includes('sex') || text.includes('tik')) {
       organAxis = 'Axis 8: Bah-Mani (Andrological & Vitality / باہ و منی)';
       axisCode = 'BAH';
     } else if (text.includes('skin') || text.includes('jild') || text.includes('eczema') || text.includes('rash') || text.includes('khujli') || text.includes('alopecia')) {
@@ -4384,8 +4851,16 @@ function toggleDemoCredentials() {
       dualDiag.biomedical = 'Polycystic Ovarian Syndrome (PCOS) / Pelvic Congestion';
       dualDiag.icd11 = '5A80.1';
     } else if (axisCode === 'BAH') {
-      dualDiag.biomedical = 'Male Sexual Dysfunction & Seminal Debility';
-      dualDiag.icd11 = 'GA10';
+      if (text.includes('oligo') || text.includes('sperm') || text.includes('azoosperm') || text.includes('infertility') || text.includes('qillat')) {
+        dualDiag.biomedical = 'Severe Oligospermia & Primary Male Infertility';
+        dualDiag.icd11 = 'GB04';
+      } else if (text.includes('89') || text.includes('overweight') || text.includes('pait') || text.includes('motapa') || text.includes('fat') || text.includes('wazan')) {
+        dualDiag.biomedical = 'Premature Ejaculation, Visceral Adiposity & Chronic Asthenia';
+        dualDiag.icd11 = 'HA20 / 5B81';
+      } else {
+        dualDiag.biomedical = 'Male Sexual Dysfunction & Seminal Debility (Surat-e-Inzal)';
+        dualDiag.icd11 = 'GA10';
+      }
     } else if (axisCode === 'JILD') {
       dualDiag.biomedical = 'Chronic Atopic Dermatitis / Eczematous Prurigo';
       dualDiag.icd11 = 'EA80';
@@ -4478,7 +4953,370 @@ function toggleDemoCredentials() {
     `;
   }
 
-  function hakeemSynthesizeFromClinicalNarrative(narrativeText) {
+  // =========================================================================
+  // ENTERPRISE WEIGHTED MULTI-VECTOR CLINICAL SCORER (WITH NEGATION FILTER)
+  // =========================================================================
+
+  const CLINICAL_DISEASE_VECTORS = [
+    {
+      id: 'poshida_obesity_vitality',
+      label: 'Sumn-e-Mufrit, Surat-e-Inzal & Zof-e-Bah (Metabolic Adiposity & Premature Ejaculation / سمن مفرط و سرعة الانزال)',
+      highWeightRegex: /\b(89\s*kg|9[0-9]\s*kg|overweight|sumn\s*mufrit|motapa|pait\s*bada|belly\s*fat|visceral\s*fat|pait\s*kam|jaldi\s*farig|jaldi\s*farigh|timing\s*sahi\s*nahi|timing\s*kam|sex\s*mein\s*tik|surat\s*inzal|premature\s*ejaculat\w*|shighra\s*patan)\b/i,
+      secWeightRegex: /\b(thakan|jismani\s*kamzori|kamzori|fatigue|lethargy|erectile|zof\s*bah|mardana\s*kamzori|erection|stamina)\b/i
+    },
+    {
+      id: 'poshida_oligospermia',
+      label: 'Qillat-e-Mani & Usr-e-Injaab (Severe Oligospermia & Male Infertility / قلة المنی و عسر الانجاب)',
+      highWeightRegex: /\b(oligo(?:spermia)?|azoospermia|sperm\s*count|less\s*than\s*\d+\s*million|\d+\s*million\s*sperm|low\s*sperm|bacha\s*nahi|aulad\s*(?:nahi|chah\w*)|be[-\s]*auladi|qillat[-\s]*e[-\s]*mani|usr[-\s]*e[-\s]*injaab|mani\s*kam|low\s*count)\b/i,
+      secWeightRegex: /\b(infertilit\w*|motilit\w*|semen\s*analysis|mani\s*patli|riqqat\s*mani)\b/i
+    },
+    {
+      id: 'poshida_male',
+      label: 'Surat-e-Inzal & Zof-e-Bah (Andrological Vitality Debility / ضعف باہ)',
+      highWeightRegex: /\b(surat[-\s]*e[-\s]*inzal|premature\s*ejaculat\w*|erectile\s*dysfunction|zof[-\s]*e[-\s]*bah|namardi|na[-\s]*mardi|impoten\w*|jaldi\s*farig|jaldi\s*farigh|timing\s*sahi\s*nahi|timing\s*kam|sex\s*mein\s*(?:nahi|kam)\s*tik|farigh|timing)\b/i,
+      secWeightRegex: /\b(jaryaan|jiryan|dhat|ehtelam|mardana\s*kamzori|jismani\s*kamzori|vitality|thakan|stamina)\b/i
+    },
+    {
+      id: 'poshida_pcos',
+      label: 'Usr-e-Tams & PCOS (Polycystic Ovarian Syndrome / عسر الطمث)',
+      highWeightRegex: /\b(pcos|polycystic|ovarian\s*cyst|usr[-\s]*e[-\s]*tams|irregular\s*periods|haiz\s*band|amenorrh\w*|hirsutism)\b/i,
+      secWeightRegex: /\b(period\s*delay|facial\s*hair|reham|uterus|ovary)\b/i
+    },
+    {
+      id: 'poshida_sailan',
+      label: 'Sailan-ur-Rahm (Chronic Leucorrhea / سیلان الرحم)',
+      highWeightRegex: /\b(sailan[-\s]*ur[-\s]*rahm|leucorrh\w*|likoria|safed\s*pani|white\s*discharge|vaginit\w*)\b/i,
+      secWeightRegex: /\b(vaginal\s*itching|khujli\s*reham)\b/i
+    },
+    {
+      id: 'poshida_bleeding',
+      label: 'Kasrat-e-Tams & Istihaza (Menorrhagia & Dysfunctional Uterine Bleeding / کثرت الطمث)',
+      highWeightRegex: /\b(istihaza|kasrat[-\s]*e[-\s]*tams|heavy\s*bleeding|menorrhagia|zyada\s*haiz)\b/i,
+      secWeightRegex: /\b(clots\s*bleeding|khoon\s*zyada)\b/i
+    },
+    {
+      id: 'arthri',
+      label: 'Waja-ul-Mafasil (Bilateral Knee Osteoarthritis / وجع المفاصل بلغمی)',
+      highWeightRegex: /\b(waja[-\s]*ul[-\s]*mafasil|waja[-\s]*mafasil|osteoarthrit\w*|knee\s*pain|ghutn\w*\s*(?:dard|pain|sozish)|bilateral\s*knee|joint\s*stiffness|jod\w*\s*mein\s*dard|uric\s*acid|gout|niqras|niqris|synovit\w*)\b/i,
+      secWeightRegex: /\b(cartilage|crepitus|joint\s*swelling|morning\s*stiffness)\b/i
+    },
+    {
+      id: 'gastro',
+      label: 'Su-e-Hazm & Nafkh (Gastric Dyspepsia & Colitis / سوء ہضم)',
+      highWeightRegex: /\b(su[-\s]*e[-\s]*hazm|dyspepsia|gastritis|gerd|acid\s*reflux|heartburn|bloating|nafkh|pait\s*gadbad|pet\s*kharab|gas\s*banti|pet\s*mein\s*gas|indigestion|tabkheer|qulanj)\b/i,
+      secWeightRegex: /\b(pait\s*dard|stomach\s*upset|acidity|khatti\s*dakar|flatulen\w*)\b/i
+    },
+    {
+      id: 'liver',
+      label: 'Su-e-Qinya & Warm-e-Jigar (Non-Alcoholic Fatty Liver / سوء القنیہ)',
+      highWeightRegex: /\b(fatty\s*liver|steatosis|warm[-\s]*e[-\s]*jigar|su[-\s]*e[-\s]*qinya|jaundice|yarqan|sgpt\s*high|hepatomegaly)\b/i,
+      secWeightRegex: /\b(liver\s*enzymes|alt|ast|bilirubin|jigar\s*ki\s*garmi)\b/i
+    },
+    {
+      id: 'renal',
+      label: 'Hisat-e-Kulya (Renal Nephrolithiasis / حصاة الکلیہ)',
+      highWeightRegex: /\b(renal\s*calcul\w*|kidney\s*stone|hisat[-\s]*e[-\s]*kulya|gurde\s*ki\s*pathri|nephrolithiasis)\b/i,
+      secWeightRegex: /\b(flank\s*pain|burning\s*urin\w*|peshab\s*jalan|dysuria|hydronephrosis)\b/i
+    },
+    {
+      id: 'metabolic',
+      label: 'Ziabetus Shakari Type 2 (Metabolic Syndrome / ذیابیطس شکری)',
+      highWeightRegex: /\b(diabetes|type\s*2\s*diabet\w*|ziabetus|ziabetus\s*shakari|hba1c\s*(?:high|\>|\d+)|fasting\s*sugar|high\s*blood\s*sugar)\b/i,
+      secWeightRegex: /\b(hyperglycemia|polyuria|frequent\s*urination)\b/i
+    },
+    {
+      id: 'hypertension',
+      label: 'Zaght-ud-Dam Qawi (Essential Hypertension / ضغط الدم قوی)',
+      highWeightRegex: /\b(hypertension|high\s*bp|high\s*blood\s*pressure|zaght[-\s]*ud[-\s]*dam|bp\s*(?:high|\>|1[4-9]\d))\b/i,
+      secWeightRegex: /\b(systolic|diastolic|palpitation\w*|dil\s*ki\s*dhadkan)\b/i
+    },
+    {
+      id: 'respiratory',
+      label: 'Zeequn-Nafs Shuabi (Bronchial Asthma / ضیق النفس شعبی)',
+      highWeightRegex: /\b(bronchial\s*asthma|dama|zeeq[-\s]*un[-\s]*nafs|wheezing|chronic\s*bronchitis|saans\s*phoolna)\b/i,
+      secWeightRegex: /\b(chronic\s*cough|khansi\s*balghami|chest\s*congestion)\b/i
+    },
+    {
+      id: 'insomnia',
+      label: 'Sahar & Malikhuliya (Chronic Insomnia & Neurosis / سہر مزمن)',
+      highWeightRegex: /\b(chronic\s*insomnia|sahar|sleepless\w*|neend\s*nahi\s*(?:aati|ati)|be[-\s]*khwabi|severe\s*stress|chiddapan|depression|anxiety|malikhuliya|restlessness)\b/i,
+      secWeightRegex: /\b(stress\s*zyada|tanaav|dimaghi\s*kamzori)\b/i
+    },
+    {
+      id: 'sciatica',
+      label: 'Irq-un-Nasa (Lumbar Sciatica & Spondylosis / عرق النساء)',
+      highWeightRegex: /\b(irq[-\s]*un[-\s]*nasa|sciatica|lumbago|disc\s*bulge|disc\s*slip|kamr\s*dard\s*pair\s*tak|shooting\s*leg\s*pain)\b/i,
+      secWeightRegex: /\b(lumbar\s*spondylosis|tingling\s*leg|numbness\s*foot)\b/i
+    },
+    {
+      id: 'skin',
+      label: 'Amraz-e-Jild & Quba (Chronic Dermatosis & Eczema / امراض جلد)',
+      highWeightRegex: /\b(eczema|psoriasis|amraz[-\s]*e[-\s]*jild|quba|dermatitis|severe\s*itching|khujli\s*(?:zyada|severe)|chamdi\s*ki\s*jalan)\b/i,
+      secWeightRegex: /\b(pruritus|skin\s*rash|erythema)\b/i
+    },
+    {
+      id: 'piles',
+      label: 'Bawaseer Damiya & Riyah (Hemorrhoidal Disease / بواسیر)',
+      highWeightRegex: /\b(bawaseer|hemorrhoid\w*|piles|masse\s*maqad|bleeding\s*per\s*rectum)\b/i,
+      secWeightRegex: /\b(anal\s*pain|rectal\s*swelling|constipation\s*bleeding)\b/i
+    }
+  ];
+
+  function autonomousClinicalNarrativeScorer(narrative) {
+    if (!narrative || typeof narrative !== 'string') return null;
+
+    // 1. Split narrative into discrete clinical clauses
+    const rawClauses = narrative.split(/[,;.\n]|\b(?:lekin|magar|aur|but|and)\b/i);
+    const negPattern = /\b(nahi|nahin|na|no|not|denies|denied|without|free\s*of|baghair|bina)\b/i;
+
+    // Idiomatic clinical complaints containing negation words that represent positive symptoms
+    const idiomExceptions = [
+      /\b(bacha\s+nahi|aulad\s+nahi|hamal\s+nahi)\b/i,
+      /\b(neend\s+nahi|so\s+nahi\s+pata)\b/i,
+      /\b(hazm\s+nahi|pachti\s+nahi)\b/i
+    ];
+
+    const positiveClauses = [];
+    for (let c of rawClauses) {
+      const cStr = c.trim();
+      if (!cStr) continue;
+      const isIdiom = idiomExceptions.some(pat => pat.test(cStr));
+      if (isIdiom) {
+        positiveClauses.push(cStr);
+      } else if (!negPattern.test(cStr)) {
+        positiveClauses.push(cStr);
+      }
+    }
+
+    const nonNegatedText = positiveClauses.join(' ');
+
+    // 2. Multi-Vector Scoring
+    const scoredVectors = [];
+    for (let v of CLINICAL_DISEASE_VECTORS) {
+      let score = 0;
+      const highMatches = nonNegatedText.match(new RegExp(v.highWeightRegex.source, 'gi')) || [];
+      const secMatches = nonNegatedText.match(new RegExp(v.secWeightRegex.source, 'gi')) || [];
+      score += (highMatches.length * 10);
+      score += (secMatches.length * 4);
+
+      if (score > 0) {
+        scoredVectors.push({
+          id: v.id,
+          label: v.label,
+          score: score,
+          matchedKeywords: [...highMatches, ...secMatches]
+        });
+      }
+    }
+
+    // 3. Sort descending by score
+    scoredVectors.sort((a, b) => b.score - a.score);
+
+    if (scoredVectors.length === 0) {
+      return {
+        primary: {
+          id: null,
+          label: narrative.split('.')[0].slice(0, 70),
+          score: 1,
+          matchedKeywords: []
+        },
+        differentials: []
+      };
+    }
+
+    return {
+      primary: scoredVectors[0],
+      differentials: scoredVectors.slice(1, 4)
+    };
+  }
+
+  function renderFastDifferentialsBar(differentials, activeLabel) {
+    const container = document.getElementById('fast-differentials-container');
+    const pillsBox = document.getElementById('fast-differentials-pills');
+    if (!container || !pillsBox) return;
+
+    if (!differentials || differentials.length === 0) {
+      container.classList.add('hidden');
+      pillsBox.innerHTML = '';
+      return;
+    }
+
+    container.classList.remove('hidden');
+    let html = '';
+    differentials.forEach((diff, idx) => {
+      const isCurrent = (diff.label === activeLabel);
+      const shortName = diff.label.split('(')[0].trim();
+      html += `
+        <button type="button" onclick="selectDifferentialDiagnosis('${diff.id}', '${diff.label.replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-md text-[10px] font-bold transition flex items-center gap-1 ${isCurrent ? 'bg-emerald-600 text-white shadow-sm ring-1 ring-emerald-400' : 'bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700'}">
+          <span>${idx + 1}.</span>
+          <span>${shortName}</span>
+          <span class="text-[9px] opacity-75">(${diff.score} pts)</span>
+          ${isCurrent ? '<span class="text-emerald-200">✓ Active</span>' : ''}
+        </button>
+      `;
+    });
+    pillsBox.innerHTML = html;
+  }
+
+  function selectDifferentialDiagnosis(protocolId, label) {
+    const diagInput = document.getElementById('fast-diagnosis-input');
+    if (diagInput) diagInput.value = label;
+    if (protocolId && typeof applyFastProtocol === 'function') {
+      applyFastProtocol(protocolId);
+    } else if (typeof generateAiNuskhaFromDiagnosis === 'function') {
+      generateAiNuskhaFromDiagnosis(label);
+    }
+    const noteEl = document.getElementById('input-comprehensive-clinical-note') || document.getElementById('fast-clinical-narrative');
+    const narrative = noteEl ? noteEl.value : '';
+    if (typeof calculateAutonomousUnaniPrinciples === 'function') {
+      const uData = calculateAutonomousUnaniPrinciples(narrative, label);
+      if (typeof renderUnaniPrinciplesSynthesis === 'function') {
+        renderUnaniPrinciplesSynthesis(uData);
+      }
+    }
+    if (window.lastHakeemDifferentials) {
+      renderFastDifferentialsBar(window.lastHakeemDifferentials, label);
+    }
+    if (typeof showNotification === 'function') {
+      showNotification(`Switched primary protocol to: ${label.split('(')[0]}`, 'info');
+    }
+  }
+  window.selectDifferentialDiagnosis = selectDifferentialDiagnosis;
+  window.autonomousClinicalNarrativeScorer = autonomousClinicalNarrativeScorer;
+  window.renderFastDifferentialsBar = renderFastDifferentialsBar;
+
+  // =========================================================================
+  // 1,593 STANDARD CCRUM UNANI DISEASES LIVE AUTOCOMPLETE CONTROLLER
+  // =========================================================================
+
+  let fastDiagDebounceTimer = null;
+  function handleFastDiagnosisInput(val) {
+    clearTimeout(fastDiagDebounceTimer);
+    const q = (val || '').trim().toLowerCase();
+    const listEl = document.getElementById('fast-diagnosis-autocomplete-list');
+    if (!listEl) return;
+
+    if (!q || q.length < 2) {
+      listEl.classList.add('hidden');
+      listEl.innerHTML = '';
+      return;
+    }
+
+    fastDiagDebounceTimer = setTimeout(async () => {
+      let matches = [];
+
+      // 1. Check local ZAYVORA_UNANI_STANDARD_TERMS if available
+      if (typeof window.ZAYVORA_UNANI_STANDARD_TERMS !== 'undefined' && Array.isArray(window.ZAYVORA_UNANI_STANDARD_TERMS)) {
+        matches = window.ZAYVORA_UNANI_STANDARD_TERMS.filter(item => {
+          const u = (item.unani || '').toLowerCase();
+          const e = (item.english || '').toLowerCase();
+          const d = (item.definition || '').toLowerCase();
+          return u.includes(q) || e.includes(q) || d.includes(q);
+        }).slice(0, 15);
+      }
+
+      // 2. Query live server API if local yielded fewer than 5 results
+      if (matches.length < 5) {
+        try {
+          const res = await fetch(`/api/v1/clinical/terms?q=${encodeURIComponent(q)}&limit=15`);
+          if (res.ok) {
+            const data = await res.json();
+            if (data && data.ok && Array.isArray(data.terms) && data.terms.length > 0) {
+              const existingCodes = new Set(matches.map(m => m.code));
+              data.terms.forEach(t => {
+                if (!existingCodes.has(t.code)) {
+                  matches.push(t);
+                }
+              });
+            }
+          }
+        } catch (err) {}
+      }
+
+      if (matches.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-3 text-[11px] text-slate-400 text-center">
+            No exact CCRUM match for "<strong>${q}</strong>". Press Enter to formulate for custom clinical condition.
+          </div>
+        `;
+        listEl.classList.remove('hidden');
+        return;
+      }
+
+      let html = '';
+      matches.slice(0, 15).forEach((item) => {
+        const title = `${item.unani || ''} ${item.english ? '(' + item.english + ')' : ''}`;
+        const code = item.code || 'CCRUM';
+        const def = (item.definition || '').slice(0, 85);
+        const safeTitle = title.replace(/'/g, "\\'");
+        html += `
+          <div onclick="selectFastDiagnosisItem('${safeTitle}', '${item.code || ''}')" class="p-2 hover:bg-emerald-950/60 cursor-pointer transition flex items-start justify-between gap-2 group border-b border-slate-800/60 last:border-b-0">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-bold text-white text-xs group-hover:text-emerald-300 transition">${item.unani || ''}</span>
+                ${item.english ? `<span class="text-teal-400 text-[11px] font-medium">• ${item.english}</span>` : ''}
+              </div>
+              ${def ? `<p class="text-[10px] text-slate-400 truncate mt-0.5 leading-tight">${def}...</p>` : ''}
+            </div>
+            <span class="px-1.5 py-0.5 rounded bg-slate-800 text-[9px] font-mono text-slate-400 group-hover:text-emerald-400 whitespace-nowrap">${code}</span>
+          </div>
+        `;
+      });
+      listEl.innerHTML = html;
+      listEl.classList.remove('hidden');
+    }, 150);
+  }
+
+  function selectFastDiagnosisItem(title, code) {
+    const input = document.getElementById('fast-diagnosis-input');
+    const listEl = document.getElementById('fast-diagnosis-autocomplete-list');
+    if (input) input.value = title;
+    if (listEl) {
+      listEl.classList.add('hidden');
+      listEl.innerHTML = '';
+    }
+    generateAiNuskhaFromDiagnosis(title);
+    const noteEl = document.getElementById('input-comprehensive-clinical-note') || document.getElementById('fast-clinical-narrative');
+    const narrative = noteEl ? noteEl.value : '';
+    if (typeof calculateAutonomousUnaniPrinciples === 'function') {
+      const uData = calculateAutonomousUnaniPrinciples(narrative, title);
+      if (typeof renderUnaniPrinciplesSynthesis === 'function') {
+        renderUnaniPrinciplesSynthesis(uData);
+      }
+    }
+    if (typeof showNotification === 'function') {
+      showNotification(`Selected Standard Diagnosis: "${title.split('(')[0].trim()}" (${code})`, 'success');
+    }
+  }
+
+  function handleFastDiagnosisKeydown(event) {
+    const listEl = document.getElementById('fast-diagnosis-autocomplete-list');
+    if (event.key === 'Escape') {
+      if (listEl) listEl.classList.add('hidden');
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      if (listEl) listEl.classList.add('hidden');
+      const val = event.target ? event.target.value : '';
+      generateAiNuskhaFromDiagnosis(val);
+    }
+  }
+
+  // Dismiss autocomplete on click outside
+  if (typeof document !== 'undefined') {
+    document.addEventListener('click', (e) => {
+      const listEl = document.getElementById('fast-diagnosis-autocomplete-list');
+      const input = document.getElementById('fast-diagnosis-input');
+      if (listEl && !listEl.contains(e.target) && e.target !== input) {
+        listEl.classList.add('hidden');
+      }
+    });
+  }
+
+  window.handleFastDiagnosisInput = handleFastDiagnosisInput;
+  window.selectFastDiagnosisItem = selectFastDiagnosisItem;
+  window.handleFastDiagnosisKeydown = handleFastDiagnosisKeydown;
+
+  async function hakeemSynthesizeFromClinicalNarrative(narrativeText) {
     const textEl = document.getElementById('input-comprehensive-clinical-note') || document.getElementById('fast-clinical-narrative');
     const rawText = (typeof narrativeText === 'string') ? narrativeText : (textEl ? textEl.value : '');
     const narrative = (rawText || '').trim();
@@ -4492,104 +5330,170 @@ function toggleDemoCredentials() {
       return;
     }
 
-    const lower = narrative.toLowerCase();
+    const btn = document.getElementById('btn-hakeem-generate-nuskha');
+    const origBtnHtml = btn ? btn.innerHTML : '';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerHTML = `<span class="animate-spin inline-block">⏳</span> <span>Analyzing with Hakeem Sahab™ Clinical AI...</span>`;
+    }
 
-    // 1. Detect Chief Diagnosis from narrative
     let detectedDiag = '';
-    if (lower.includes('knee') || lower.includes('joint') || lower.includes('waja') || lower.includes('osteo') || lower.includes('arthritis') || lower.includes('gout') || lower.includes('uric acid') || lower.includes('niqris')) {
-      detectedDiag = 'Waja-ul-Mafasil (Bilateral Knee Osteoarthritis / وجع المفاصل بلغمی)';
-    } else if (lower.includes('fatty liver') || lower.includes('jigar') || lower.includes('liver') || lower.includes('sgpt') || lower.includes('steatosis') || lower.includes('jaundice') || lower.includes('yarqan')) {
-      detectedDiag = 'Su-e-Qinya & Warm-e-Jigar (Non-Alcoholic Fatty Liver / سوء القنیہ)';
-    } else if (lower.includes('stone') || lower.includes('calculi') || lower.includes('kidney') || lower.includes('hisat') || lower.includes('pathri') || lower.includes('renal')) {
-      detectedDiag = 'Hisat-e-Kulya (Renal Nephrolithiasis / حصاة الکلیہ)';
-    } else if (lower.includes('asthma') || lower.includes('dama') || lower.includes('zeeq') || lower.includes('cough') || lower.includes('bronch') || lower.includes('respir')) {
-      detectedDiag = 'Zeequn-Nafs Shuabi (Bronchial Asthma / ضیق النفس شعبی)';
-    } else if (lower.includes('piles') || lower.includes('bawaseer') || lower.includes('hemorrhoid') || lower.includes('bleeding')) {
-      detectedDiag = 'Bawaseer Damiya & Riyah (Hemorrhoidal Disease / بواسیر)';
-    } else if (lower.includes('sciatica') || lower.includes('irq') || lower.includes('disc') || lower.includes('lumbago')) {
-      detectedDiag = 'Irq-un-Nasa (Lumbar Sciatica & Spondylosis / عرق النساء)';
-    } else if (lower.includes('sugar') || lower.includes('diabet') || lower.includes('hba1c') || lower.includes('glucose') || lower.includes('ziabetus')) {
-      detectedDiag = 'Ziabetus Shakari Type 2 (Metabolic Syndrome / ذیابیطس شکری)';
-    } else if (lower.includes('bp') || lower.includes('hypertens') || lower.includes('pressure') || lower.includes('zaght')) {
-      detectedDiag = 'Zaght-ud-Dam Qawi (Essential Hypertension / ضغط الدم قوی)';
-    } else if (lower.includes('pcos') || lower.includes('period') || lower.includes('menses') || lower.includes('haiz') || lower.includes('tams') || lower.includes('uterus')) {
-      detectedDiag = 'Usr-e-Tams & PCOS (Polycystic Ovarian Syndrome / عسر الطمث)';
-    } else if (lower.includes('sailan') || lower.includes('leucorrh') || lower.includes('safed pani') || lower.includes('white discharge')) {
-      detectedDiag = 'Sailan-ur-Rahm (Chronic Leucorrhea / سیلان الرحم)';
-    } else if (lower.includes('surat') || lower.includes('inzal') || lower.includes('mani') || lower.includes('jariyan') || lower.includes('vitality') || lower.includes('bah')) {
-      detectedDiag = 'Surat-e-Inzal & Zof-e-Bah (Andrological Vitality Debility / ضعف باہ)';
-    } else if (lower.includes('insomnia') || lower.includes('sahar') || lower.includes('sleep') || lower.includes('neend')) {
-      detectedDiag = 'Sahar & Malikhuliya (Chronic Insomnia / سہر مزمن)';
-    } else if (lower.includes('eczema') || lower.includes('skin') || lower.includes('rash') || lower.includes('jild') || lower.includes('khujli') || lower.includes('alopecia') || lower.includes('hair fall')) {
-      detectedDiag = 'Amraz-e-Jild & Quba (Chronic Dermatosis / امراض جلد)';
-    } else if (lower.includes('gas') || lower.includes('hazm') || lower.includes('dyspep') || lower.includes('pet') || lower.includes('gerd') || lower.includes('colitis')) {
-      detectedDiag = 'Su-e-Hazm & Nafkh (Gastric Dyspepsia & Colitis / سوء ہضم)';
-    } else {
-      detectedDiag = narrative.split('.')[0].slice(0, 70);
-    }
+    let liveAiSuccess = false;
+    let aiRegimenLoaded = false;
 
-    // Update diagnosis field
-    const diagInput = document.getElementById('fast-diagnosis-input');
-    if (diagInput) diagInput.value = detectedDiag;
+    try {
+      // 1. Try Live Backend Gemini / Hakeem AI Consult if available (with strict 2000ms timeout for ultra responsiveness)
+      try {
+        const token = (state && state.currentUser && state.currentUser.token) ? state.currentUser.token : (localStorage.getItem('zayvora_auth_token') || '');
+        const activePat = (state && state.patients && state.patients.length > 0) ? state.patients[0] : {};
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
 
-    // 2. Synthesize formulations
-    generateAiNuskhaFromDiagnosis(detectedDiag || narrative);
+        const res = await fetch('/api/v1/ai/consult', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': token ? `Bearer ${token}` : ''
+          },
+          body: JSON.stringify({
+            chiefComplaint: narrative,
+            mrn: activePat.mrn || 'PAT-001',
+            patientName: activePat.name || activePat.first_name || 'Patient',
+            mizaj: activePat.mizaj || 'Motadil',
+            organAxis: 'Integrative Clinical Axis'
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
 
-    const rx = state.prescriptions[0];
-    if (!rx || !rx.medicines) return;
-
-    // 3. Check physical examination findings from text
-    let isRapidHot = lower.includes('saree') || lower.includes('rapid') || lower.includes('tachy') || lower.includes('yellow') || lower.includes('safra');
-    let isSlowCold = lower.includes('batee') || lower.includes('slow') || lower.includes('brady') || lower.includes('white') || lower.includes('balgham');
-
-    if (isRapidHot) {
-      rx.medicines.forEach(m => {
-        if (!m.anupan || m.anupan.includes('Lukewarm water')) {
-          m.anupan = 'Fresh water / Arq Shahtarra (Cooling Badraqa)';
+        if (res.ok) {
+          const aiData = await res.json();
+          if (aiData && aiData.ok) {
+            liveAiSuccess = true;
+            if (aiData.chief_complaint) {
+              detectedDiag = aiData.chief_complaint;
+            }
+            if (aiData.proposed_regimen && Array.isArray(aiData.proposed_regimen) && aiData.proposed_regimen.length > 0) {
+              state.prescriptions[0].medicines = aiData.proposed_regimen;
+              aiRegimenLoaded = true;
+            }
+            const pInput = document.getElementById('fast-parhez-text');
+            if (pInput && aiData.dynamic_parhez) {
+              pInput.value = aiData.dynamic_parhez;
+            }
+          }
         }
-      });
-    } else if (isSlowCold) {
-      rx.medicines.forEach(m => {
-        if (m.anupan && m.anupan.includes('Fresh water')) {
-          m.anupan = 'Neem garam paani / Joshanda Zanjabeel (Warm Badraqa)';
+      } catch (e) {
+        // Network timeout or offline -> fallback seamlessly
+      }
+
+      // 2. High-Precision Multi-Vector Deterministic Scoring (Fallback & Validation)
+      const scorerRes = autonomousClinicalNarrativeScorer(narrative);
+      if (!liveAiSuccess || !detectedDiag) {
+        detectedDiag = (scorerRes && scorerRes.primary && scorerRes.primary.label) ? scorerRes.primary.label : 'Sumn-e-Mufrit, Surat-e-Inzal & Zof-e-Bah (Metabolic Adiposity & Premature Ejaculation)';
+      }
+
+      // Combine primary + differentials for UI pill selection
+      const allVectors = (scorerRes && scorerRes.primary) ? [scorerRes.primary, ...(scorerRes.differentials || [])] : [];
+      window.lastHakeemDifferentials = allVectors;
+
+      // 3. Update Diagnosis Input
+      const diagInput = document.getElementById('fast-diagnosis-input');
+      if (diagInput) diagInput.value = detectedDiag;
+
+      // 4. Render Differential Pills Bar
+      if (typeof renderFastDifferentialsBar === 'function') {
+        renderFastDifferentialsBar(allVectors, detectedDiag);
+      }
+
+      // 5. Synthesize formulations if not already provided by Live AI
+      if (!aiRegimenLoaded) {
+        generateAiNuskhaFromDiagnosis(detectedDiag || narrative);
+      }
+
+      const rx = state.prescriptions[0];
+      if (rx && rx.medicines) {
+        const lower = narrative.toLowerCase();
+        // Physical examination findings from text
+        let isRapidHot = lower.includes('saree') || lower.includes('rapid') || lower.includes('tachy') || lower.includes('yellow') || lower.includes('safra') || lower.includes('garmi') || lower.includes('overheating');
+        let isSlowCold = lower.includes('batee') || lower.includes('slow') || lower.includes('brady') || lower.includes('white') || lower.includes('balgham');
+
+        if (isRapidHot) {
+          rx.medicines.forEach(m => {
+            if (!m.anupan || m.anupan.includes('Lukewarm water')) {
+              m.anupan = 'Fresh water / Arq Shahtarra (Cooling Badraqa)';
+            }
+          });
+        } else if (isSlowCold) {
+          rx.medicines.forEach(m => {
+            if (m.anupan && m.anupan.includes('Fresh water')) {
+              m.anupan = 'Neem garam paani / Joshanda Zanjabeel (Warm Badraqa)';
+            }
+          });
         }
-      });
-    }
 
-    // 4. Incorporate Lab & Radiology findings into Parhez & Tadbir
-    const parhezInput = document.getElementById('fast-parhez-text');
-    let parhezAdditions = [];
+        // Parhez & Tadbir
+        const parhezInput = document.getElementById('fast-parhez-text');
+        let parhezAdditions = [];
+        if (lower.includes('uric acid') || lower.includes('gout')) {
+          parhezAdditions.push('Purine rich ghizayein (gosht, daalein, tamatar, palak) se sakht parhez. Rozana 3L paani.');
+        }
+        if (lower.includes('hba1c') || (lower.includes('sugar') && !lower.includes('sugar nahi'))) {
+          parhezAdditions.push('Meethi aashia, chawal, aalo aur refined sugar band karein.');
+        }
+        if (lower.includes('crp') || lower.includes('esr') || lower.includes('inflammation')) {
+          parhezAdditions.push('Warm fomentation (Takmeed) karein, shadeed dhoop aur tili cheezon se parhez.');
+        }
+        if (lower.includes('ultrasound') || lower.includes('fatty liver') || lower.includes('sgpt')) {
+          parhezAdditions.push('Oily/fried khano se mukammal parhez, anar ka ras aur subah 30 min brisk walk.');
+        }
+        if (lower.includes('x-ray') || lower.includes('osteoarthritis') || lower.includes('disc')) {
+          parhezAdditions.push('Chokri mar kar na bethein, western commode istemal karein, Roghan Suranjan se halka massage karein.');
+        }
 
-    if (lower.includes('uric acid') || lower.includes('gout')) {
-      parhezAdditions.push('Purine rich ghizayein (gosht, daalein, tamatar, palak) se sakht parhez. Rozana 3L paani.');
-    }
-    if (lower.includes('hba1c') || lower.includes('sugar') || lower.includes('glucose')) {
-      parhezAdditions.push('Meethi aashia, chawal, aalo aur refined sugar band karein.');
-    }
-    if (lower.includes('crp') || lower.includes('esr') || lower.includes('inflammation')) {
-      parhezAdditions.push('Warm fomentation (Takmeed) karein, shadeed dhoop aur tili cheezon se parhez.');
-    }
-    if (lower.includes('ultrasound') || lower.includes('fatty liver') || lower.includes('sgpt')) {
-      parhezAdditions.push('Oily/fried khano se mukammal parhez, anar ka ras aur subah 30 min brisk walk.');
-    }
-    if (lower.includes('x-ray') || lower.includes('osteoarthritis') || lower.includes('disc')) {
-      parhezAdditions.push('Chokri mar kar na bethein, western commode istemal karein, Roghan Suranjan se halka massage karein.');
-    }
+        if (parhezInput && parhezAdditions.length > 0) {
+          parhezInput.value = (parhezInput.value ? parhezInput.value + ' | ' : '') + parhezAdditions.join(' | ');
+        }
+      }
 
-    if (parhezInput && parhezAdditions.length > 0) {
-      parhezInput.value = (parhezInput.value ? parhezInput.value + ' | ' : '') + parhezAdditions.join(' | ');
-    }
+      // 6. Compute Unani principles
+      if (typeof calculateAutonomousUnaniPrinciples === 'function') {
+        const unaniData = calculateAutonomousUnaniPrinciples(narrative, detectedDiag);
+        if (typeof renderUnaniPrinciplesSynthesis === 'function') {
+          renderUnaniPrinciplesSynthesis(unaniData);
+        }
+      }
 
-    // Compute Unani principles: Mizaj, 10-Ajnas Pulse, 12-Organ Axis, ICD-11 & Af'aal Cascade
-    const unaniData = calculateAutonomousUnaniPrinciples(narrative, detectedDiag);
-    renderUnaniPrinciplesSynthesis(unaniData);
+      if (typeof renderFastMatabPrescriptionList === 'function') {
+        renderFastMatabPrescriptionList();
+      }
+      if (typeof calculateIlajBilZidd === 'function') {
+        calculateIlajBilZidd();
+      }
+      if (typeof autoSaveConsultationDraft === 'function') {
+        autoSaveConsultationDraft();
+      }
 
-    renderFastMatabPrescriptionList();
-    calculateIlajBilZidd();
-    autoSaveConsultationDraft();
-
-    if (typeof showNotification === 'function') {
-      showNotification(`✨ Hakeem Sahab™ analyzed history, physical exam & diagnostics. Generated Nuskha for "${detectedDiag}". Review active.`, 'success');
+      if (typeof showNotification === 'function') {
+        const mode = liveAiSuccess ? 'Live Cloud AI' : 'Deterministic Multi-Vector Clinical Engine';
+        const cleanName = (detectedDiag || '').split('(')[0].trim();
+        showNotification(`✨ Hakeem Sahab™ [${mode}]: Formulated Nuskha for "${cleanName}". Differentials active.`, 'success');
+      }
+    } catch (err) {
+      console.error('Error in hakeemSynthesizeFromClinicalNarrative:', err);
+      if (typeof showNotification === 'function') {
+        showNotification('Nuskha formulated via classical offline fallback.', 'info');
+      }
+      generateAiNuskhaFromDiagnosis(narrative);
+      if (typeof renderFastMatabPrescriptionList === 'function') {
+        renderFastMatabPrescriptionList();
+      }
+    } finally {
+      // 7. ALWAYS Reset button so it never gets stuck!
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = origBtnHtml;
+      }
     }
   }
 
@@ -5360,7 +6264,7 @@ function toggleDemoCredentials() {
                 <label class="block text-[10px] font-bold text-slate-400 mb-1">
                   History, Symptoms, Physical Exam (Nabz/Tongue), Labs &amp; Radiology:
                 </label>
-                <textarea id="input-comprehensive-clinical-note" name="fast-clinical-narrative" rows="5" onkeydown="if((event.ctrlKey||event.metaKey) && event.key==='Enter'){ event.preventDefault(); hakeemSynthesizeFromClinicalNarrative(this.value); }" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-emerald-500 font-sans leading-relaxed transition" placeholder="Write or dictate everything the patient reports, physical exam (Nabz, Tongue), lab findings (Blood sugar, CRP, Uric Acid), and radiology reports (Ultrasound, X-ray)... Press Enter or click button below to compile Nuskha.">52M presenting with chronic bilateral knee pain with morning stiffness for 6 months. High uric acid 8.4 mg/dL and hs-CRP 4.8 mg/L. Knee X-ray shows Grade 2 Osteoarthritis. Pulse slow (Batee / بارد), tongue white-coated (Balghami).</textarea>
+                <textarea id="input-comprehensive-clinical-note" name="fast-clinical-narrative" rows="5" onkeydown="if((event.ctrlKey||event.metaKey) && event.key==='Enter'){ event.preventDefault(); hakeemSynthesizeFromClinicalNarrative(this.value); }" class="w-full p-3 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs outline-none focus:border-emerald-500 font-sans leading-relaxed transition" placeholder="Write or dictate everything the patient reports, physical exam (Nabz, Tongue), lab findings (Blood sugar, CRP, Semen Analysis, Uric Acid), and radiology reports (Ultrasound, X-ray)... Press Enter or click button below to compile Nuskha."></textarea>
               </div>
 
               <!-- Main Synthesis Button -->
@@ -5369,10 +6273,25 @@ function toggleDemoCredentials() {
                 <span>⚡ Hakeem Sahab™: Comprehensive Nuskha Formulation (Ctrl+Enter)</span>
               </button>
 
-              <!-- Extracted Diagnosis Preview -->
-              <div class="pt-1 flex items-center gap-2">
-                <span class="text-[10px] text-slate-400 font-bold whitespace-nowrap">Diagnosis:</span>
-                <input id="fast-diagnosis-input" type="text" onchange="generateAiNuskhaFromDiagnosis(this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();generateAiNuskhaFromDiagnosis(this.value);}" class="flex-1 px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 text-xs font-semibold outline-none focus:border-emerald-500" value="Waja-ul-Mafasil (Bilateral Knee Osteoarthritis / وجع المفاصل بلغمی)">
+              <!-- Extracted Diagnosis Preview with Live 1,593 CCRUM Autocomplete -->
+              <div class="pt-1 relative">
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-slate-400 font-bold whitespace-nowrap">Diagnosis:</span>
+                  <div class="relative flex-1">
+                    <input id="fast-diagnosis-input" type="text" autocomplete="off" oninput="handleFastDiagnosisInput(this.value)" onfocus="handleFastDiagnosisInput(this.value)" onkeydown="handleFastDiagnosisKeydown(event)" class="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-emerald-300 text-xs font-semibold outline-none focus:border-emerald-500" placeholder="Type or search 1,593 CCRUM diseases (e.g. Shaqiqa, Falij, Laqwa, Baras, Qillat-e-Mani)..." value="">
+                    
+                    <!-- Autocomplete Dropdown Menu -->
+                    <div id="fast-diagnosis-autocomplete-list" class="hidden absolute z-50 w-full left-0 mt-1 bg-slate-900 border border-slate-700 rounded-xl shadow-2xl max-h-64 overflow-y-auto divide-y divide-slate-800 backdrop-blur-xl"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Top-3 Differential Diagnoses & AI Clinical Scoring Pills -->
+              <div id="fast-differentials-container" class="hidden pt-1.5 flex items-center gap-2 flex-wrap">
+                <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider flex items-center gap-1">
+                  <span>🔬</span> Differentials:
+                </span>
+                <div id="fast-differentials-pills" class="flex items-center gap-1.5 flex-wrap"></div>
               </div>
             </div>
 
@@ -14314,7 +15233,7 @@ function generateInstantOpdToken() {
         { key: "research_knowledge_intelligence", path: "/research/knowledge-intelligence", title: "Unani Knowledge Graph (ZKB)", desc: "1,280+ canonical botanical monographs, 4,600 cross-system affinities, and Badal/Musleh" },
         { key: "philosophy", path: "/philosophy", title: "Clinical Philosophy & Mizaj", desc: "Four Humors (Akhlat), 6 Essentials (Asbab-e-Sittah), and Afaal Cascade" },
         { key: "care_journey", path: "/care-journey", title: "12-Step Care Continuum", desc: "From KNOW & ASSESS through 21 CFR Lock, IoT tracking, and Relapse Guard" },
-        { key: "clinics", path: "/clinics", title: "Clinics & Matab Network", desc: "Multi-facility locations in Delhi, Hyderabad, Bengaluru, Srinagar" },
+        { key: "clinics", path: "/clinics", title: "Clinics & Matab Network", desc: "Virtual Matab & Tele-Care Hub + Scheduled Clinical Consultation Chamber" },
         { key: "doctors", path: "/doctors", title: "Clinicians & Faculty", desc: "Board-certified Senior Tabeebs and integrative MDs with verified credentials" },
         { key: "knowledge", path: "/knowledge", title: "Knowledge & Pharmacopoeia", desc: "UPI monographs, temperament matrices, and classical Unani literature" },
         { key: "faqs", path: "/faq", title: "Patient & Clinical FAQs", desc: "Answers on Unani medicine, consulting, dosage safety, and ABHA linkage" },
@@ -16246,73 +17165,66 @@ function generateInstantOpdToken() {
           <div class="relative overflow-hidden p-8 md:p-14 rounded-3xl bg-gradient-to-b from-[#0F172A] via-[#0D1526] to-[#0A0F1D] border border-emerald-500/30 text-center space-y-6 shadow-2xl">
             <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-semibold">
               <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span>Proprietary Greco-Arab Medicine OS™ • Conceived &amp; Architected by Hakeem Dr. Irfan Ashraf</span>
+              <span>ZAYVORA Clinical Matab &amp; Tele-Care • Led by Hakeem Dr. Irfan Ashraf (B.U.M.S.)</span>
             </div>
 
-            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-5xl mx-auto leading-tight tracking-tight">
-              Evidence-Grounded Clinical Intelligence for Integrative Healthcare <br class="hidden sm:inline" />
-              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] via-emerald-300 to-teal-200 text-xl sm:text-2xl md:text-3xl block mt-2 font-black">
-                Assess &bull; Understand &bull; Verify &bull; Treat &bull; Monitor &bull; Learn
+            <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white max-w-4xl mx-auto leading-tight tracking-tight">
+              Personalized Unani &amp; Integrative Care — <br class="hidden sm:inline" />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#2DD4BF] via-emerald-300 to-teal-200 text-2xl sm:text-3xl md:text-4xl block mt-2 font-black">
+                Tailored to Your Body&rsquo;s Mizaj
               </span>
             </h1>
 
-            <p class="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-3xl mx-auto leading-relaxed">
-              ZAYVORA Health OS™ unites codified Greco-Arab (Unani) clinical wisdom with modern biomedical evidence.
-              <span class="block mt-1 font-bold text-emerald-300">Evidence informs. Guidelines assist. Clinicians decide.</span>
+            <p class="text-xs sm:text-sm md:text-base text-[#94A3B8] max-w-2xl mx-auto leading-relaxed">
+              Discover your root-cause body temperament in 60 seconds, consult Hakeem Dr. Irfan Ashraf online or in-Matab, and receive standardized botanical formulations with personalized diet &amp; Anupan guidance.
             </p>
 
-            <!-- 3 Core Architecture Pillars: Clinical Care, Medical Intelligence, Continuous Learning -->
+            <!-- 3 Simple Patient Journey Steps -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-4xl mx-auto text-left pt-2 pb-1">
-              <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/30 hover:border-emerald-400 transition cursor-pointer group" onclick="switchRole('doctor')">
+              <div class="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/30 hover:border-emerald-400 transition cursor-pointer group" onclick="openFastMizajQuizModal()">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class="text-xl">✨</span>
+                  <h4 class="font-bold text-white text-sm group-hover:text-emerald-300 transition">1. 60-Sec Mizaj Check</h4>
+                </div>
+                <p class="text-[11px] text-slate-300 leading-relaxed">
+                  Answer 4 simple questions to uncover your temperament (Har, Barid, Ratab, Yabis) and primary health triggers.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-slate-900/80 border border-teal-500/30 hover:border-teal-400 transition cursor-pointer group" onclick="scrollToOpdBooking()">
                 <div class="flex items-center gap-2 mb-1.5">
                   <span class="text-xl">🩺</span>
-                  <h4 class="font-bold text-white text-sm group-hover:text-emerald-300 transition">Clinical Care</h4>
+                  <h4 class="font-bold text-white text-sm group-hover:text-teal-300 transition">2. Doctor Consultation</h4>
                 </div>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
-                  Patient 360, OPD consultation, Clinical Decision Advisory, posology adjustments, and signed electronic prescription workflows.
+                  Direct video or in-Matab evaluation with Hakeem Dr. Irfan Ashraf for signed Rx, Nabz review &amp; diet plan.
                 </p>
               </div>
 
-              <div class="p-4 rounded-2xl bg-slate-900/80 border border-teal-500/30 hover:border-teal-400 transition cursor-pointer group" onclick="navigateToV2Hub('zmie')">
+              <div class="p-4 rounded-2xl bg-slate-900/80 border border-amber-500/30 hover:border-amber-400 transition cursor-pointer group" onclick="viewWebsitePage('products')">
                 <div class="flex items-center gap-2 mb-1.5">
-                  <span class="text-xl">🧠</span>
-                  <h4 class="font-bold text-white text-sm group-hover:text-teal-300 transition">Medical Intelligence</h4>
+                  <span class="text-xl">🌿</span>
+                  <h4 class="font-bold text-white text-sm group-hover:text-amber-300 transition">3. Targeted Formulations</h4>
                 </div>
                 <p class="text-[11px] text-slate-300 leading-relaxed">
-                  ZMIE 7-tier evidence provenance (E0–E6), tripartite knowledge separation, and fail-closed Clinical Truth Firewall.
-                </p>
-              </div>
-
-              <div class="p-4 rounded-2xl bg-slate-900/80 border border-amber-500/30 hover:border-amber-400 transition cursor-pointer group" onclick="navigateToV2Hub('outcomes')">
-                <div class="flex items-center gap-2 mb-1.5">
-                  <span class="text-xl">📈</span>
-                  <h4 class="font-bold text-white text-sm group-hover:text-amber-300 transition">Continuous Learning</h4>
-                </div>
-                <p class="text-[11px] text-slate-300 leading-relaxed">
-                  Longitudinal clinical timelines, RWE observational registries, standardized Mizaj research cohorts, and closed-loop outcomes.
+                  32 standardized Unani &amp; hybrid clinical formulas delivered with exact Anupan (milk/water/Arq) instructions.
                 </p>
               </div>
             </div>
 
-            <!-- Action Matrix: Unified Clinical Self-Assessment & Patient Admission Gateway -->
+            <!-- Focused Action CTAs -->
             <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-              <button onclick="toggleMizajAssessmentModal(true);" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-xl shadow-emerald-950/50 transition flex items-center gap-2 cursor-pointer ring-2 ring-emerald-500/40" title="Al-Ajnas Al-Ashrah: Discover constitutional humoral archetype">
-                <span>🩺</span> Mizaj (Temperament) Audit
+              <button onclick="openFastMizajQuizModal();" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs shadow-xl shadow-emerald-950/50 transition flex items-center gap-2 cursor-pointer ring-2 ring-emerald-500/40">
+                <span>✨</span> Start 60-Second Mizaj Quiz
               </button>
-              <button onclick="toggleOrganAxisModal(true);" class="px-5 py-3.5 rounded-xl border-2 border-teal-500/50 bg-teal-500/15 hover:bg-teal-500/25 text-teal-300 font-bold text-xs transition flex items-center gap-2 cursor-pointer ring-2 ring-teal-500/30" title="Systems Biology: Screen humoral stasis across 12 organ networks">
-                <span>🔬</span> 12-Organ-Axis Screener
+              <button onclick="scrollToOpdBooking()" class="px-6 py-3.5 rounded-xl border border-slate-600 bg-slate-800/90 hover:bg-slate-700 text-white font-bold text-xs transition flex items-center gap-2 cursor-pointer">
+                <span>🩺</span> Book Consultation / OPD Token
               </button>
-              <button onclick="openHealthAssessmentModal();" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 hover:from-emerald-500 text-white font-bold text-xs shadow-xl shadow-emerald-950/50 transition flex items-center gap-2 cursor-pointer ring-2 ring-emerald-400/40">
-                <span>🧠</span> 8-Pillar Health Audit
+              <button onclick="viewWebsitePage('products');" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow-xl shadow-amber-950/40 transition flex items-center gap-2 cursor-pointer">
+                <span>🛍️</span> Explore 32 Formulations
               </button>
-              <button onclick="viewWebsitePage('products');" class="px-5 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-black text-xs shadow-xl shadow-amber-950/40 transition flex items-center gap-2 cursor-pointer">
-                <span>🛍️</span> Order 32 Formulations
-              </button>
-              <button onclick="scrollToOpdBooking()" class="px-5 py-3.5 rounded-xl border border-slate-700 bg-slate-800/80 hover:bg-slate-800 text-slate-200 font-semibold text-xs transition flex items-center gap-2 cursor-pointer">
-                <span>🎟️</span> Generate OPD Token
-              </button>
-              <a href="https://wa.me/919773882657?text=Salam%20Hakeem%20Dr.%20Irfan%20Ashraf,%20I%20would%20like%20to%20consult%20with%20you%20on%20ZAYVORA%20Health%20OS." target="_blank" class="px-4 py-3.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 font-semibold text-xs transition flex items-center gap-1.5">
-                <span>💬</span> WhatsApp Hakeem Dr. Irfan Ashraf
+              <a href="https://wa.me/919773882657?text=Salam%20Hakeem%20Dr.%20Irfan%20Ashraf,%20I%20would%20like%20to%20consult%20with%20you%20on%20ZAYVORA%20Health%20OS." target="_blank" class="px-5 py-3.5 rounded-xl border border-emerald-500/40 bg-emerald-950/40 hover:bg-emerald-900/60 text-emerald-300 font-semibold text-xs transition flex items-center gap-1.5">
+                <span>💬</span> WhatsApp Hakeem Sahab
               </a>
             </div>
 
@@ -16918,11 +17830,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Tansiyat-ud-Dam",
             "category": "Cerebrovascular",
             "price": 1850,
-            "desc": "Essential Hypertension (Stage 1 & 2), Stress-induced systolic spikes, Zayt-e-Dam (blood tension). Safoof-e-Tansiyat-ud-Dam.",
+            "desc": "Essential Hypertension (Stage 1 & 2), Stress-induced systolic spikes, Zayt-e-Dam (blood tension). Safoof-e-Tansiyat-ud-Dam. [v3.0 Hybrid: Arjuna Phytosome + KSM-66® + Liposomal CoQ10 + Mg L-Threonate]",
             "dosage": "1 to 2 capsules twice daily with lukewarm water or Arq Gaozaban 30 mins after meals",
             "indications": "Essential Hypertension (Stage 1 & 2), Stress-induced systolic spikes, Zayt-e-Dam (blood tension)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Arjuna Phytosome + KSM-66® + Liposomal CoQ10 + Mg L-Threonate"
       },
       {
             "id": "zay-002",
@@ -16931,11 +17844,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Qawi-e-Banas",
             "category": "Pancreatic",
             "price": 1450,
-            "desc": "Ziabetus Shakari (Type 2 Diabetes Mellitus), Impaired Fasting Glucose, Peripheral Insulin Resistance. Safoof-e-Qawi-e-Banas.",
+            "desc": "Ziabetus Shakari (Type 2 Diabetes Mellitus), Impaired Fasting Glucose, Peripheral Insulin Resistance. Safoof-e-Qawi-e-Banas. [v3.0 Hybrid: Gurmar + Berberine Phytosome + R-Alpha Lipoic Acid + Chromium (Zero-Sugar Prebiotic)]",
             "dosage": "1 stick sachet (5g) twice daily dissolved in 100ml warm water 20 minutes before breakfast and dinner",
             "indications": "Ziabetus Shakari (Type 2 Diabetes Mellitus), Impaired Fasting Glucose, Peripheral Insulin Resistance",
             "is_hero_launch": true,
-            "form": "Micro-Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Gurmar + Berberine Phytosome + R-Alpha Lipoic Acid + Chromium (Zero-Sugar Prebiotic)"
       },
       {
             "id": "zay-003",
@@ -16944,11 +17858,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Majoon-e-Muqawwi-e-Qalb",
             "category": "Cardiovascular",
             "price": 2200,
-            "desc": "Zof-e-Qalb (Cardiac weakness), Khafqan (Palpitations), Post-cardiac rehabilitation, Endothelial dysfunction. Majoon-e-Muqawwi-e-Qalb.",
+            "desc": "Zof-e-Qalb (Cardiac weakness), Khafqan (Palpitations), Post-cardiac rehabilitation, Endothelial dysfunction. Majoon-e-Muqawwi-e-Qalb. [v3.0 Hybrid: Arjuna Phytosome + Saffron + Liposomal CoQ10 + L-Taurine + Mg Bisglycinate]",
             "dosage": "1 stick sachet (5g) in the morning on empty stomach with warm milk or Arq Gulab",
             "indications": "Zof-e-Qalb (Cardiac weakness), Khafqan (Palpitations), Post-cardiac rehabilitation, Endothelial dysfunction",
             "is_hero_launch": false,
-            "form": "Majoon Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Arjuna Phytosome + Saffron + Liposomal CoQ10 + L-Taurine + Mg Bisglycinate"
       },
       {
             "id": "zay-004",
@@ -16957,11 +17872,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Muqawwi-e-Jigar",
             "category": "Hepatobiliary",
             "price": 1350,
-            "desc": "Zof-e-Jigar, Non-Alcoholic Fatty Liver Disease (NAFLD/MASLD), Sluggish bile clearance, Elevated transaminases. Safoof-e-Muqawwi-e-Jigar.",
+            "desc": "Zof-e-Jigar, Non-Alcoholic Fatty Liver Disease (NAFLD/MASLD), Sluggish bile clearance, Elevated transaminases. Safoof-e-Muqawwi-e-Jigar. [v3.0 Hybrid: Silymarin 80% Phytosome + Bhumi Amla + Kutki + NAC + Choline Bitartrate]",
             "dosage": "1 to 2 capsules twice daily 30 minutes after meals with warm water or Arq Kasni",
             "indications": "Zof-e-Jigar, Non-Alcoholic Fatty Liver Disease (NAFLD/MASLD), Sluggish bile clearance, Elevated transaminases",
             "is_hero_launch": true,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Silymarin 80% Phytosome + Bhumi Amla + Kutki + NAC + Choline Bitartrate"
       },
       {
             "id": "zay-005",
@@ -16970,11 +17886,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Islah-e-Dam",
             "category": "Metabolic",
             "price": 1250,
-            "desc": "Dasaumat-ud-Dam (Hyperlipidemia, Dyslipidemia, elevated LDL/Triglycerides, low HDL). Safoof-e-Islah-e-Dam.",
+            "desc": "Dasaumat-ud-Dam (Hyperlipidemia, Dyslipidemia, elevated LDL/Triglycerides, low HDL). Safoof-e-Islah-e-Dam. [v3.0 Hybrid: Liposomal Guggul + Aged Garlic + Policosanol + Plant Sterols]",
             "dosage": "1 to 2 capsules twice daily after heavy meals with warm water",
             "indications": "Dasaumat-ud-Dam (Hyperlipidemia, Dyslipidemia, elevated LDL/Triglycerides, low HDL)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Liposomal Guggul + Aged Garlic + Policosanol + Plant Sterols"
       },
       {
             "id": "zay-006",
@@ -16983,11 +17900,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Lauq-e-Muqawwi-e-Sadr",
             "category": "Pulmonary",
             "price": 950,
-            "desc": "Zeequn-Nafs (Bronchial Asthma, Chronic Bronchitis, Spasmodic Cough, Post-viral mucosal congestion). Lauq-e-Muqawwi-e-Sadr.",
+            "desc": "Zeequn-Nafs (Bronchial Asthma, Chronic Bronchitis, Spasmodic Cough, Post-viral mucosal congestion). Lauq-e-Muqawwi-e-Sadr. [v3.0 Hybrid: Vasaka + Licorice + N-Acetyl Cysteine (NAC) + Quercetin Phytosome]",
             "dosage": "1 sachet dissolved in 100ml warm water, sip slowly twice daily, followed by warm water or fennel tea",
             "indications": "Zeequn-Nafs (Bronchial Asthma, Chronic Bronchitis, Spasmodic Cough, Post-viral mucosal congestion)",
             "is_hero_launch": false,
-            "form": "Effervescent Micro-Granules (30 Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Vasaka + Licorice + N-Acetyl Cysteine (NAC) + Quercetin Phytosome"
       },
       {
             "id": "zay-007",
@@ -16996,11 +17914,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Muhallil-e-Mafasil",
             "category": "Musculoskeletal",
             "price": 1650,
-            "desc": "Waja-ul-Mafasil (Osteoarthritis, Rheumatoid stiffness, Joint inflammation, Cartilage degradation). Safoof-e-Muhallil-e-Mafasil.",
+            "desc": "Waja-ul-Mafasil (Osteoarthritis, Rheumatoid stiffness, Joint inflammation, Cartilage degradation). Safoof-e-Muhallil-e-Mafasil. [v3.0 Hybrid: ApresFlex® Boswellia + Liposomal Curcumin C3® + UC-II® Collagen + Hyaluronic Acid]",
             "dosage": "1 stick sachet (5g) twice daily with warm milk or lukewarm water after breakfast and dinner",
             "indications": "Waja-ul-Mafasil (Osteoarthritis, Rheumatoid stiffness, Joint inflammation, Cartilage degradation)",
             "is_hero_launch": true,
-            "form": "Micro-Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "ApresFlex® Boswellia + Liposomal Curcumin C3® + UC-II® Collagen + Hyaluronic Acid"
       },
       {
             "id": "zay-008",
@@ -17009,11 +17928,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Majoon-e-Mufarrih-e-Arwah",
             "category": "Neuropsychiatric",
             "price": 1750,
-            "desc": "Malikhuliya (Anxiety, Neurosis, Chronic Cortisol Dysregulation, Mental Burnout, Cognitive Fatigue). Majoon-e-Mufarrih-e-Arwah.",
+            "desc": "Malikhuliya (Anxiety, Neurosis, Chronic Cortisol Dysregulation, Mental Burnout, Cognitive Fatigue). Majoon-e-Mufarrih-e-Arwah. [v3.0 Hybrid: Brahmi + Affron® Saffron + L-Theanine + Cognizin® Citicoline + Mg Bisglycinate]",
             "dosage": "1 to 2 capsules twice daily (in the morning and 1 hour before sleep) with warm milk",
             "indications": "Malikhuliya (Anxiety, Neurosis, Chronic Cortisol Dysregulation, Mental Burnout, Cognitive Fatigue)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Brahmi + Affron® Saffron + L-Theanine + Cognizin® Citicoline + Mg Bisglycinate"
       },
       {
             "id": "zay-009",
@@ -17022,11 +17942,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Qurs-e-Taqwiyat-e-Quwwat-e-Baah",
             "category": "Andrological",
             "price": 3400,
-            "desc": "Severe Neuro-Vascular Erectile Dysfunction (Zof-e-Baah Shadeed), Loss of Penile Tumescence. Qurs-e-Taqwiyat-e-Quwwat-e-Baah.",
+            "desc": "Severe Neuro-Vascular Erectile Dysfunction (Zof-e-Baah Shadeed), Loss of Penile Tumescence. Qurs-e-Taqwiyat-e-Quwwat-e-Baah. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 tablet at night with 250ml warm saffron milk 2 hours after meal (Maximum 3 tablets per week; Rx restricted)",
             "indications": "Severe Neuro-Vascular Erectile Dysfunction (Zof-e-Baah Shadeed), Loss of Penile Tumescence",
             "is_hero_launch": false,
-            "form": "Habb / Coated Micro-Tablets (60 Tabs)"
+            "form": "Habb / Coated Micro-Tablets (60 Tabs)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-010",
@@ -17035,11 +17956,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Majoon-e-Taqwiyat-e-Mani-Shadeed",
             "category": "Andrological",
             "price": 3800,
-            "desc": "Severe Oligospermia (<10 million/ml), Asthenozoospermia, Teratozoospermia, Semen Viscosity & Volume Deficit. Majoon-e-Taqwiyat-e-Mani-Shadeed.",
+            "desc": "Severe Oligospermia (<10 million/ml), Asthenozoospermia, Teratozoospermia, Semen Viscosity & Volume Deficit. Majoon-e-Taqwiyat-e-Mani-Shadeed. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 sachet (10g) in the morning on empty stomach with 250ml full-fat lukewarm milk for 90 days minimum",
             "indications": "Severe Oligospermia (<10 million/ml), Asthenozoospermia, Teratozoospermia, Semen Viscosity & Volume Deficit",
             "is_hero_launch": false,
-            "form": "Majoon / Oral Paste (30 x 10g Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-011",
@@ -17048,11 +17970,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Taqwiyat-e-Umumi-Lil-Rijal",
             "category": "Andrological",
             "price": 1150,
-            "desc": "General male vitality, everyday physical endurance, mild fatigue, micronutrient repletion. Safoof-e-Taqwiyat-e-Umumi-Lil-Rijal.",
+            "desc": "General male vitality, everyday physical endurance, mild fatigue, micronutrient repletion. Safoof-e-Taqwiyat-e-Umumi-Lil-Rijal. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 sachet (3g) daily in the morning with warm water or milk",
             "indications": "General male vitality, everyday physical endurance, mild fatigue, micronutrient repletion",
             "is_hero_launch": false,
-            "form": "Standardized Micro-Granules (30 x 3g Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-012",
@@ -17061,11 +17984,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Taskeen-e-Dimagh",
             "category": "Neuropsychiatric",
             "price": 1250,
-            "desc": "Sahar (Insomnia), Disrupted sleep architecture, Elevated evening cortisol, Nocturnal restlessness. Safoof-e-Taskeen-e-Dimagh.",
+            "desc": "Sahar (Insomnia), Disrupted sleep architecture, Elevated evening cortisol, Nocturnal restlessness. Safoof-e-Taskeen-e-Dimagh. [v3.0 Hybrid: Brahmi + Affron® Saffron + L-Theanine + Cognizin® Citicoline + Mg Bisglycinate]",
             "dosage": "10ml to 15ml with warm milk or chamomile infusion 45 minutes before bedtime",
             "indications": "Sahar (Insomnia), Disrupted sleep architecture, Elevated evening cortisol, Nocturnal restlessness",
             "is_hero_launch": false,
-            "form": "Herbal Infusion / Decoction Elixir (200ml Bottle)"
+            "form": "Herbal Infusion / Decoction Elixir (200ml Bottle)",
+            "hybrid_formula": "Brahmi + Affron® Saffron + L-Theanine + Cognizin® Citicoline + Mg Bisglycinate"
       },
       {
             "id": "zay-013",
@@ -17074,11 +17998,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Muwalid-e-Mani-Mutawassit",
             "category": "Andrological",
             "price": 1850,
-            "desc": "Moderate Oligospermia (10-15 million/ml), Decreased seminal volume, Semen liquefaction delay. Safoof-e-Muwalid-e-Mani-Mutawassit.",
+            "desc": "Moderate Oligospermia (10-15 million/ml), Decreased seminal volume, Semen liquefaction delay. Safoof-e-Muwalid-e-Mani-Mutawassit. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 to 2 capsules twice daily with warm milk",
             "indications": "Moderate Oligospermia (10-15 million/ml), Decreased seminal volume, Semen liquefaction delay",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-014",
@@ -17087,11 +18012,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Munbit-e-Sha'r",
             "category": "Dermatological",
             "price": 1100,
-            "desc": "Intisaar-ush-Sha'r (Hair thinning, Telogen Effluvium, Early Greying, Scalp follicular weakness). Safoof-e-Munbit-e-Sha'r.",
+            "desc": "Intisaar-ush-Sha'r (Hair thinning, Telogen Effluvium, Early Greying, Scalp follicular weakness). Safoof-e-Munbit-e-Sha'r. [v3.0 Hybrid: Bhringraj + Amla + Hydrolyzed Collagen Peptides + D-Biotin 5000mcg + L-Cysteine + Zinc]",
             "dosage": "1 stick sachet (5g) daily in the morning with water; optionally paired with topical Roghan Baiza-e-Murgh",
             "indications": "Intisaar-ush-Sha'r (Hair thinning, Telogen Effluvium, Early Greying, Scalp follicular weakness)",
             "is_hero_launch": false,
-            "form": "Micro-Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Bhringraj + Amla + Hydrolyzed Collagen Peptides + D-Biotin 5000mcg + L-Cysteine + Zinc"
       },
       {
             "id": "zay-015",
@@ -17100,11 +18026,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Mufattit-e-Hisat",
             "category": "Urological",
             "price": 1350,
-            "desc": "Hisat-e-Kulya wa Masana (Kidney and bladder calculi <8mm), Crystalluria, Burning micturition (Sozish-e-Baul). Safoof-e-Mufattit-e-Hisat.",
+            "desc": "Hisat-e-Kulya wa Masana (Kidney and bladder calculi <8mm), Crystalluria, Burning micturition (Sozish-e-Baul). Safoof-e-Mufattit-e-Hisat. [v3.0 Hybrid: Varuna + Liposomal Saw Palmetto + Potassium Mg Citrate + Lycopene + Zinc]",
             "dosage": "1 stick sachet (5g) twice daily dissolved in a full glass of water (maintain minimum 3 liters daily fluid intake)",
             "indications": "Hisat-e-Kulya wa Masana (Kidney and bladder calculi <8mm), Crystalluria, Burning micturition (Sozish-e-Baul)",
             "is_hero_launch": false,
-            "form": "Targeted Micro-Granules (30 x 5g Daily Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Varuna + Liposomal Saw Palmetto + Potassium Mg Citrate + Lycopene + Zinc"
       },
       {
             "id": "zay-016",
@@ -17113,11 +18040,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Qabiz-e-Reham",
             "category": "Gynecological",
             "price": 1150,
-            "desc": "Sailan-ur-Reham (Non-infective Leucorrhoea, Vaginal Discharge, Pelvic Congestion). Safoof-e-Qabiz-e-Reham.",
+            "desc": "Sailan-ur-Reham (Non-infective Leucorrhoea, Vaginal Discharge, Pelvic Congestion). Safoof-e-Qabiz-e-Reham. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 to 2 tablets twice daily with rice water (Maa-ul-Arz) or lukewarm water after meals",
             "indications": "Sailan-ur-Reham (Non-infective Leucorrhoea, Vaginal Discharge, Pelvic Congestion)",
             "is_hero_launch": false,
-            "form": "Micro-Calcified Tablets (60 Tabs)"
+            "form": "Micro-Calcified Tablets (60 Tabs)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-017",
@@ -17126,11 +18054,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Tahleel-e-Shahm",
             "category": "Metabolic",
             "price": 1450,
-            "desc": "Shahm-e-Mufrit (Central Obesity, Slow Basal Metabolic Rate, Visceral Adipose Tissue Excess). Safoof-e-Tahleel-e-Shahm.",
+            "desc": "Shahm-e-Mufrit (Central Obesity, Slow Basal Metabolic Rate, Visceral Adipose Tissue Excess). Safoof-e-Tahleel-e-Shahm. [v3.0 Hybrid: Liposomal Guggul + Aged Garlic + Policosanol + Plant Sterols]",
             "dosage": "1 to 2 capsules twice daily 30 minutes before major meals with warm water",
             "indications": "Shahm-e-Mufrit (Central Obesity, Slow Basal Metabolic Rate, Visceral Adipose Tissue Excess)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Liposomal Guggul + Aged Garlic + Policosanol + Plant Sterols"
       },
       {
             "id": "zay-018",
@@ -17139,11 +18068,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Islah-e-Ghudda-e-Darqiya",
             "category": "Endocrine",
             "price": 1550,
-            "desc": "Ghudda-e-Darqiya sluggishness (Subclinical Hypothyroidism, Cold intolerance, Myxedematous sluggishness). Safoof-e-Islah-e-Ghudda-e-Darqiya.",
+            "desc": "Ghudda-e-Darqiya sluggishness (Subclinical Hypothyroidism, Cold intolerance, Myxedematous sluggishness). Safoof-e-Islah-e-Ghudda-e-Darqiya. [v3.0 Hybrid: Kachnar + Liposomal Guggul + KSM-66® Ashwagandha + L-Tyrosine + Selenium + Zinc]",
             "dosage": "1 to 2 capsules twice daily with warm ginger infusion or lukewarm water",
             "indications": "Ghudda-e-Darqiya sluggishness (Subclinical Hypothyroidism, Cold intolerance, Myxedematous sluggishness)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Kachnar + Liposomal Guggul + KSM-66® Ashwagandha + L-Tyrosine + Selenium + Zinc"
       },
       {
             "id": "zay-019",
@@ -17152,11 +18082,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Nisa",
             "category": "Gynecological",
             "price": 1150,
-            "desc": "General female vitality, nutritional anemia, premenstrual fatigue, hormonal equilibrium. Safoof-e-Nisa.",
+            "desc": "General female vitality, nutritional anemia, premenstrual fatigue, hormonal equilibrium. Safoof-e-Nisa. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 to 2 tablets daily in the morning with milk or warm water",
             "indications": "General female vitality, nutritional anemia, premenstrual fatigue, hormonal equilibrium",
             "is_hero_launch": false,
-            "form": "Compressed Tablets (60 Tabs)"
+            "form": "Compressed Tablets (60 Tabs)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-020",
@@ -17165,11 +18096,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Daf-e-Ziabetus-Mutawassit",
             "category": "Pancreatic",
             "price": 1250,
-            "desc": "Prediabetes (HbA1c 5.7\u20136.4%), Impaired fasting glucose, Postprandial glucose surges. Safoof-e-Daf-e-Ziabetus-Mutawassit.",
+            "desc": "Prediabetes (HbA1c 5.7–6.4%), Impaired fasting glucose, Postprandial glucose surges. Safoof-e-Daf-e-Ziabetus-Mutawassit. [v3.0 Hybrid: Gurmar + Berberine Phytosome + R-Alpha Lipoic Acid + Chromium (Zero-Sugar Prebiotic)]",
             "dosage": "1 to 2 capsules twice daily 15 minutes before lunch and dinner with water",
-            "indications": "Prediabetes (HbA1c 5.7\u20136.4%), Impaired fasting glucose, Postprandial glucose surges",
+            "indications": "Prediabetes (HbA1c 5.7–6.4%), Impaired fasting glucose, Postprandial glucose surges",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Gurmar + Berberine Phytosome + R-Alpha Lipoic Acid + Chromium (Zero-Sugar Prebiotic)"
       },
       {
             "id": "zay-021",
@@ -17178,11 +18110,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Muqawwi-e-Tabiyat",
             "category": "Immunological",
             "price": 950,
-            "desc": "Tabiyat Mudabbira-e-Badan enhancer, Recurrent seasonal infections, Post-infectious asthenia. Safoof-e-Muqawwi-e-Tabiyat.",
+            "desc": "Tabiyat Mudabbira-e-Badan enhancer, Recurrent seasonal infections, Post-infectious asthenia. Safoof-e-Muqawwi-e-Tabiyat. [v3.0 Hybrid: Giloy + Tulsi + Kalonji + Liposomal Vitamin C & D3 + Quercetin Phytosome + Zinc]",
             "dosage": "1 sachet (3g) once or twice daily dissolved in warm water or green tea",
             "indications": "Tabiyat Mudabbira-e-Badan enhancer, Recurrent seasonal infections, Post-infectious asthenia",
             "is_hero_launch": false,
-            "form": "Purified Herbal Granules (30 x 3g Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Giloy + Tulsi + Kalonji + Liposomal Vitamin C & D3 + Quercetin Phytosome + Zinc"
       },
       {
             "id": "zay-022",
@@ -17191,11 +18124,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Islah-e-Amaa",
             "category": "Gastrointestinal",
             "price": 1150,
-            "desc": "Zalaq-ul-Amaa / Nafkh-e-Shikam (Irritable Bowel Syndrome, Gut Dysbiosis, Postprandial Cramping & Flatulence). Safoof-e-Islah-e-Amaa.",
+            "desc": "Zalaq-ul-Amaa / Nafkh-e-Shikam (Irritable Bowel Syndrome, Gut Dysbiosis, Postprandial Cramping & Flatulence). Safoof-e-Islah-e-Amaa. [v3.0 Hybrid: Bael Giri + Enteric Mint/Fennel + DigeZyme® Multi-Enzyme + Zinc Carnosine + LactoSpore®]",
             "dosage": "1 to 2 capsules twice daily 20 minutes after food with fresh buttermilk or water",
             "indications": "Zalaq-ul-Amaa / Nafkh-e-Shikam (Irritable Bowel Syndrome, Gut Dysbiosis, Postprandial Cramping & Flatulence)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Bael Giri + Enteric Mint/Fennel + DigeZyme® Multi-Enzyme + Zinc Carnosine + LactoSpore®"
       },
       {
             "id": "zay-023",
@@ -17204,11 +18138,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Habb-e-Azaraqi Mudabbar (Majoon-e-Muhrik-e-Baah)",
             "category": "Andrological",
             "price": 1850,
-            "desc": "Refractory Erectile Dysfunction, Severe Loss of Libido, Chronic Neuro-vascular Impotence. Habb-e-Azaraqi Mudabbar (Majoon-e-Muhrik-e-Baah).",
+            "desc": "Refractory Erectile Dysfunction, Severe Loss of Libido, Chronic Neuro-vascular Impotence. Habb-e-Azaraqi Mudabbar (Majoon-e-Muhrik-e-Baah). [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 tablet at bedtime with 250ml full-cream milk (Maximum 3 times weekly; strictly requires registered AYUSH practitioner prescription)",
             "indications": "Refractory Erectile Dysfunction, Severe Loss of Libido, Chronic Neuro-vascular Impotence",
             "is_hero_launch": false,
-            "form": "Coated Micro-Tablets (Alu-Alu Blister, 60 Tabs)"
+            "form": "Coated Micro-Tablets (Alu-Alu Blister, 60 Tabs)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-024",
@@ -17217,11 +18152,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Mujaddid-e-Nutfa-Shadeed",
             "category": "Andrological",
             "price": 2250,
-            "desc": "Severe Oligo-Astheno-Teratozoospermia (OAT Syndrome), Elevated DNA Fragmentation Index (DFI > 25%). Safoof-e-Mujaddid-e-Nutfa-Shadeed.",
+            "desc": "Severe Oligo-Astheno-Teratozoospermia (OAT Syndrome), Elevated DNA Fragmentation Index (DFI > 25%). Safoof-e-Mujaddid-e-Nutfa-Shadeed. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 sachet (7g paste) twice daily with milk or fresh pomegranate juice for 90 to 120 days",
             "indications": "Severe Oligo-Astheno-Teratozoospermia (OAT Syndrome), Elevated DNA Fragmentation Index (DFI > 25%)",
             "is_hero_launch": false,
-            "form": "Single-Serve Paste Sachets (30 x 7g)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-025",
@@ -17230,11 +18166,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Mumsik-e-Mani-Shadeed",
             "category": "Andrological",
             "price": 1950,
-            "desc": "Surat-e-Inzal (Premature Ejaculation, IELT < 1 minute), Riqat-e-Mani (Seminal hyperviscosity/thinness). Safoof-e-Mumsik-e-Mani-Shadeed.",
+            "desc": "Surat-e-Inzal (Premature Ejaculation, IELT < 1 minute), Riqat-e-Mani (Seminal hyperviscosity/thinness). Safoof-e-Mumsik-e-Mani-Shadeed. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 stick sachet (5g) twice daily with lukewarm milk 1 hour before sleep",
             "indications": "Surat-e-Inzal (Premature Ejaculation, IELT < 1 minute), Riqat-e-Mani (Seminal hyperviscosity/thinness)",
             "is_hero_launch": true,
-            "form": "Micro-Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-026",
@@ -17243,11 +18180,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Mulayyim-e-Ghudda-e-Baristeht",
             "category": "Urological",
             "price": 1850,
-            "desc": "Waram-e-Ghudda-e-Baristeht (Benign Prostatic Hyperplasia - BPH Grade 1 & 2, Nocturia, Urinary Hesitancy). Safoof-e-Mulayyim-e-Ghudda-e-Baristeht.",
+            "desc": "Waram-e-Ghudda-e-Baristeht (Benign Prostatic Hyperplasia - BPH Grade 1 & 2, Nocturia, Urinary Hesitancy). Safoof-e-Mulayyim-e-Ghudda-e-Baristeht. [v3.0 Hybrid: Varuna + Liposomal Saw Palmetto + Potassium Mg Citrate + Lycopene + Zinc]",
             "dosage": "1 to 2 capsules twice daily after meals with water",
             "indications": "Waram-e-Ghudda-e-Baristeht (Benign Prostatic Hyperplasia - BPH Grade 1 & 2, Nocturia, Urinary Hesitancy)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Varuna + Liposomal Saw Palmetto + Potassium Mg Citrate + Lycopene + Zinc"
       },
       {
             "id": "zay-027",
@@ -17256,11 +18194,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Majoon-e-Muqawwi-e-Khusyatain",
             "category": "Andrological",
             "price": 3600,
-            "desc": "Late-onset Hypogonadism, Andropause, Sarcopenia, Testicular Axis Fatigue, Low Free Testosterone. Majoon-e-Muqawwi-e-Khusyatain.",
+            "desc": "Late-onset Hypogonadism, Andropause, Sarcopenia, Testicular Axis Fatigue, Low Free Testosterone. Majoon-e-Muqawwi-e-Khusyatain. [v3.0 Hybrid: Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc]",
             "dosage": "1 to 2 capsules in the morning on empty stomach with warm milk",
             "indications": "Late-onset Hypogonadism, Andropause, Sarcopenia, Testicular Axis Fatigue, Low Free Testosterone",
             "is_hero_launch": false,
-            "form": "Targeted HPMC Veg Capsules (60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Mucuna 15% L-DOPA + Tribulus 45% + PrimaVie® Shilajit + CoQ10 + L-Carnitine + Zinc"
       },
       {
             "id": "zay-028",
@@ -17269,11 +18208,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Daf-e-Sailan-ur-Reham-Shadeed",
             "category": "Gynecological",
             "price": 1650,
-            "desc": "Intractable Chronic Leucorrhoea, Cervical Erosion, Sacral backache associated with vaginal discharge. Safoof-e-Daf-e-Sailan-ur-Reham-Shadeed.",
+            "desc": "Intractable Chronic Leucorrhoea, Cervical Erosion, Sacral backache associated with vaginal discharge. Safoof-e-Daf-e-Sailan-ur-Reham-Shadeed. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 stick sachet (3g) twice daily with rice water (Maa-ul-Arz) 30 minutes before meals",
             "indications": "Intractable Chronic Leucorrhoea, Cervical Erosion, Sacral backache associated with vaginal discharge",
             "is_hero_launch": false,
-            "form": "Micro-Granules (30 x 3g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-029",
@@ -17282,11 +18222,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Munazzim-e-Haiz",
             "category": "Gynecological",
             "price": 2400,
-            "desc": "Ehtebas-e-Tams / Marz-e-Keesa-tul-Khusyatur-Reham (PCOS/PCOD, Anovulatory Cycles, Hyperandrogenism, Insulin Resistance). Safoof-e-Munazzim-e-Haiz.",
+            "desc": "Ehtebas-e-Tams / Marz-e-Keesa-tul-Khusyatur-Reham (PCOS/PCOD, Anovulatory Cycles, Hyperandrogenism, Insulin Resistance). Safoof-e-Munazzim-e-Haiz. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 stick sachet (5g) twice daily dissolved in 150ml water 20 minutes before meals for 3 to 6 consecutive cycles",
             "indications": "Ehtebas-e-Tams / Marz-e-Keesa-tul-Khusyatur-Reham (PCOS/PCOD, Anovulatory Cycles, Hyperandrogenism, Insulin Resistance)",
             "is_hero_launch": true,
-            "form": "Micro-Granules (30 x 5g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-030",
@@ -17295,11 +18236,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Majoon-e-Muqawwi-e-Reham-Shadeed",
             "category": "Gynecological",
             "price": 1850,
-            "desc": "Zof-e-Reham (Uterine Atony, Pelvic Floor Laxity, Dysmenorrhea, Luteal Phase Inadequacy). Majoon-e-Muqawwi-e-Reham-Shadeed.",
+            "desc": "Zof-e-Reham (Uterine Atony, Pelvic Floor Laxity, Dysmenorrhea, Luteal Phase Inadequacy). Majoon-e-Muqawwi-e-Reham-Shadeed. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 to 2 capsules twice daily with warm milk",
             "indications": "Zof-e-Reham (Uterine Atony, Pelvic Floor Laxity, Dysmenorrhea, Luteal Phase Inadequacy)",
             "is_hero_launch": false,
-            "form": "HPMC Veg Capsules (Alu-Alu Blister, 60 Caps)"
+            "form": "Delayed-Release / Enteric HPMC Veg Capsules (60 Caps)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-031",
@@ -17308,11 +18250,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Daf-e-Araz-e-Yas",
             "category": "Gynecological",
             "price": 1750,
-            "desc": "Sinn-e-Yas (Menopausal Syndrome, Vasomotor Hot Flashes, Night Sweats, Mood Swings, Accelerated Bone Demineralization). Safoof-e-Daf-e-Araz-e-Yas.",
+            "desc": "Sinn-e-Yas (Menopausal Syndrome, Vasomotor Hot Flashes, Night Sweats, Mood Swings, Accelerated Bone Demineralization). Safoof-e-Daf-e-Araz-e-Yas. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 stick sachet (3g) twice daily with lukewarm water after breakfast and dinner",
             "indications": "Sinn-e-Yas (Menopausal Syndrome, Vasomotor Hot Flashes, Night Sweats, Mood Swings, Accelerated Bone Demineralization)",
             "is_hero_launch": false,
-            "form": "Micro-Granules (30 x 3g Daily Stick Sachets)"
+            "form": "Diabetic-Safe Prebiotic Stick Sachets (30 x 5g, Zero Maltodextrin)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       },
       {
             "id": "zay-032",
@@ -17321,11 +18264,12 @@ if (typeof initWebsiteWaveform === 'function') initWebsiteWaveform();
             "unani_name": "Safoof-e-Mualijat-e-Uqr-e-Nisa",
             "category": "Gynecological",
             "price": 3800,
-            "desc": "Uqr-e-Nisa (Female Infertility, Diminished Ovarian Reserve, Poor Oocyte Quality, Thin Endometrial Lining). Safoof-e-Mualijat-e-Uqr-e-Nisa.",
+            "desc": "Uqr-e-Nisa (Female Infertility, Diminished Ovarian Reserve, Poor Oocyte Quality, Thin Endometrial Lining). Safoof-e-Mualijat-e-Uqr-e-Nisa. [v3.0 Hybrid: Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate]",
             "dosage": "1 to 2 tablets twice daily with warm milk starting on Day 5 of menstrual cycle continuously for 90 days",
             "indications": "Uqr-e-Nisa (Female Infertility, Diminished Ovarian Reserve, Poor Oocyte Quality, Thin Endometrial Lining)",
             "is_hero_launch": false,
-            "form": "Compressed Tablets (60 Tabs)"
+            "form": "Compressed Tablets (60 Tabs)",
+            "hybrid_formula": "Ashok + Shatavar + Kalonji + Myo-Inositol & D-Chiro-Inositol (40:1) + Iron Bisglycinate"
       }
 ];
 
@@ -25737,7 +26681,17 @@ https://zayvora.health/rx/RX-2026-0441-Hamza-Farooqi.pdf`;
         }
       } catch (e) {}
 
-      // 2. Prevent Refresh Hijack: Default MUST be public website unless explicit role is requested
+      // Auto-provision Doctor Session ONLY on localhost / 127.0.0.1 for local clinical testing
+      const isAppPath = (typeof window !== 'undefined' && window.location.pathname.includes('app.html'));
+      const isLocalDev = (typeof window !== 'undefined' && ['localhost', '127.0.0.1', ''].includes(window.location.hostname));
+      if (isAppPath && isLocalDev && !state.currentUser) {
+        const p = (typeof roleProfiles !== 'undefined' && roleProfiles['doctor']) ? roleProfiles['doctor'] : { name: 'Hakeem Dr. Irfan Ashraf', title: 'Senior Tabeeb & Healthcare Architect', email: 'doctor@zayvorahealth.com' };
+        const secureToken = 'zyv.' + btoa(JSON.stringify({ uid: 'USR-DOCTOR-IRFAN', email: p.email, name: p.name, role: 'doctor', exp: Math.floor(Date.now() / 1000) + 864000 })) + '.sig';
+        state.currentUser = { email: p.email, name: p.name, title: p.title, role: 'doctor', isSuperAdmin: true, token: secureToken };
+        try { localStorage.setItem('zayvora_user', JSON.stringify(state.currentUser)); } catch(e) {}
+      }
+
+      // 2. Prevent Refresh Hijack: Default to public website unless explicit role or authenticated app.html is requested
       const rawHash = (window.location.hash || '').replace(/^#\/?/, '').trim();
       const validInternalRoles = ['doctor', 'clinic', 'nurse', 'pharmacy', 'research', 'manufacturing', 'admin', 'enterprise', 'hardware', 'patient'];
       let sessionDesk = null;
@@ -25745,16 +26699,23 @@ https://zayvora.health/rx/RX-2026-0441-Hamza-Farooqi.pdf`;
 
       if (state.currentUser && rawHash && validInternalRoles.includes(rawHash)) {
         state.role = rawHash;
-        state.tab = (rawHash === 'doctor') ? 'today' : ((roleNavs[rawHash] && roleNavs[rawHash][0]) ? roleNavs[rawHash][0].id : 'overview');
+        state.tab = (rawHash === 'doctor') ? 'consultation' : ((roleNavs[rawHash] && roleNavs[rawHash][0]) ? roleNavs[rawHash][0].id : 'overview');
         try { sessionStorage.setItem('zayvora_session_desk', rawHash); } catch(e) {}
       } else if (state.currentUser && sessionDesk && validInternalRoles.includes(sessionDesk) && (!rawHash || rawHash === sessionDesk)) {
         state.role = sessionDesk;
-        state.tab = (sessionDesk === 'doctor') ? 'today' : ((roleNavs[sessionDesk] && roleNavs[sessionDesk][0]) ? roleNavs[sessionDesk][0].id : 'overview');
+        state.tab = (sessionDesk === 'doctor') ? 'consultation' : ((roleNavs[sessionDesk] && roleNavs[sessionDesk][0]) ? roleNavs[sessionDesk][0].id : 'overview');
+      } else if (isAppPath && state.currentUser) {
+        state.role = 'doctor';
+        state.tab = 'consultation';
+        try { sessionStorage.setItem('zayvora_session_desk', 'doctor'); } catch(e) {}
       } else {
         // ALWAYS default to public website homepage on root reload for unauthenticated visitors
         state.role = 'website';
         state.tab = 'home';
         try { sessionStorage.setItem('zayvora_session_desk', 'website'); } catch(e) {}
+        if (isAppPath && !state.currentUser) {
+          setTimeout(() => { if (typeof toggleLoginModal === 'function') toggleLoginModal(true); }, 150);
+        }
       }
 
       const sel = document.getElementById('role-selector');

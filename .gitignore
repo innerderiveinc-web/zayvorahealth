@@ -40,3 +40,13 @@ keys/
 # User uploads and media storage
 uploads/*
 !uploads/.gitkeep
+
+# Confidential IP, Trade-Secret Formularies, BOMs & Patient Rx Slips
+private_vault/
+cdmo-dossier.html
+matab-dossier.html
+dossier.html
+docs/cdmo-dossier.html
+docs/matab-dossier.html
+docs/dossier.html
+docs/rx*
