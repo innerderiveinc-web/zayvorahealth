@@ -93,4 +93,14 @@ export const ZAYVORA_VISUAL_ASSETS: ZayvoraVisualAsset[] = [
     version: "2.0",
     isIllustrativeOnly: true,
   },
+  {
+    id: "botanical-hero-still-life",
+    category: "botanical",
+    title: "ZAYVORA Classical Unani Botanical Editorial Still-Life",
+    alt: "Editorial still life of Unani medicinal herbs, saffron, rose petals, and mortar on warm ivory",
+    src: "/assets/vivid/botanical_hero.jpg",
+    license: "ZAYVORA_PROPRIETARY",
+    version: "2.0",
+    isIllustrativeOnly: true,
+  },
 ];
