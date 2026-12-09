@@ -15408,9 +15408,11 @@ function generateInstantOpdToken() {
                   <button onclick="toggleCheckoutModal()" class="px-5 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-bold text-xs rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
                     <span>🛍️</span> View Dispensary Cart (${herbalsCart.length})
                   </button>
+                  ${state.currentUser ? `
                   <a href="/formulary.pdf" target="_blank" download="ZAYVORA_32_Master_Products_Formulary.pdf" class="px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs rounded-xl border border-slate-700 shadow flex items-center gap-2 transition cursor-pointer">
                     <span>📄</span> Download Formulary (PDF)
                   </a>
+                  ` : ''}
                 </div>
               </div>
 
