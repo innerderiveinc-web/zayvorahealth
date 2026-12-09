@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
 
 :root {
   /* ZAYVORA Health OS™ Canonical Design Tokens */
@@ -50,30 +50,38 @@
   --shadow-elevated: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
 }
 
-/* Light / Consumer Theme Variant (When explicitly applied or in consumer shells) */
+/* Light / Public Brand Theme Variant (Blueprint Part II Section 6) */
 [data-theme="light"], .theme-light {
-  --bg-base: #FAFAF7;
+  --color-brand-primary: #183D32;
+  --color-brand-secondary: #78917D;
+  --color-brand-accent: #B49A70;
+
+  --bg-base: #F4EFE4;
   --bg-surface: #FFFFFF;
   --bg-card: #FFFFFF;
-  --bg-elevated: #F3F3EE;
-  --bg-subtle: #EBEBE4;
+  --bg-elevated: #ECE6D8;
+  --bg-subtle: #E5DEC9;
   
-  --border-default: #E2E2D8;
-  --border-subtle: #EDEDE4;
-  --border-focus: #2D6A4F;
+  --border-default: #DCD4C0;
+  --border-subtle: #E8E1D1;
+  --border-focus: #183D32;
   
-  --text-primary: #1A1A1A;
-  --text-secondary: #4B5563;
-  --text-muted: #6B7280;
-  
-  --primary-light: rgba(45, 106, 79, 0.10);
-  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --text-primary: #29342F;
+  --text-secondary: #4A5952;
+  --text-muted: #6B7972;
+
+  --primary: #183D32;
+  --primary-hover: #122E26;
+  --secondary: #78917D;
+  --accent: #B49A70;
+  --primary-light: rgba(24, 61, 50, 0.10);
+  --shadow-subtle: 0 1px 3px rgba(24, 61, 50, 0.06), 0 1px 2px rgba(24, 61, 50, 0.04);
 }
 
 @theme inline {
   --color-background: var(--bg-base);
   --color-foreground: var(--text-primary);
-  --font-display: 'Amiri', serif;
+  --font-display: 'Playfair Display', Georgia, serif;
   --font-sans: 'Inter', system-ui, sans-serif;
 }
 
@@ -88,11 +96,11 @@ body {
 
 /* Typography Helpers */
 .font-display {
-  font-family: 'Amiri', Georgia, serif;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .font-urdu {
-  font-family: 'Amiri', 'Jameel Noori Nastaleeq', serif;
+  font-family: 'Noto Naskh Arabic', 'Jameel Noori Nastaleeq', serif;
   direction: rtl;
 }
 

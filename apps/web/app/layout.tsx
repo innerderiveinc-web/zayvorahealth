@@ -3,10 +3,10 @@ import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 
 export const metadata: Metadata = {
-  title: "ZAYVORA Health OS™ — Ancient Wisdom. Modern Science. Intelligent Care.",
-  description: "ZAYVORA Health OS™ is the digital healthcare operating system for ZAYVORA Health™ — integrating classical Unani medicine with modern biomedical intelligence, powered by Hakeem Sahab AI™.",
+  title: "ZAYVORA HEALTH — Tradition. Science. Better Health.",
+  description: "A connected healthcare ecosystem built on classical Unani knowledge, modern clinical science, evidence governance, responsible formulations and practitioner-led patient care.",
   manifest: "/manifest.json",
-  themeColor: "#2D6A4F",
+  themeColor: "#183D32",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

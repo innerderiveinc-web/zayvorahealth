@@ -40,6 +40,11 @@ const nextConfig: NextConfig = {
       { source: "/clinic", destination: "/reception", permanent: true },
       { source: "/materia-medica", destination: "/knowledge", permanent: true },
       { source: "/dashboard", destination: "/doctor", permanent: true },
+      { source: "/health-library", destination: "/knowledge-centre", permanent: true },
+      { source: "/library", destination: "/knowledge-centre", permanent: true },
+      { source: "/terms", destination: "/terms-and-conditions", permanent: true },
+      { source: "/programs", destination: "/care-programs", permanent: true },
+      { source: "/teleconsultation", destination: "/telemedicine", permanent: true },
 
       // Catch-all legacy /website/* fallback
       { source: "/website/:slug*", destination: "/:slug*", permanent: true },
