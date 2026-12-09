@@ -182,6 +182,9 @@ def personalize(
         posology=result["posology"],
         temperament_modulation=result["temperament_modulation"],
         seasonal_modulation=result["seasonal_modulation"],
-        overall_summary=result["overall_summary"],
+        overall_summary=(
+            f"{result['overall_summary']} "
+            "[AI-ASSISTED DRAFT — Requires clinician review; does not auto-sign or alter locked prescriptions]"
+        ),
     )
 

@@ -24,6 +24,27 @@ class ExpiredStockError(ValueError):
     pass
 
 
+AYUSH_FORMULATION_TYPES = {
+    "majoon", "khamira", "habb", "qurs", "safoof", "sharbat", "arq",
+    "roghan", "marham", "itrifal", "jawarish", "joshanda", "kushta",
+}
+
+FSSAI_FORMULATION_TYPES = {
+    "nutraceutical", "supplement", "capsule_fssai", "tablet_fssai",
+    "botanical_extract_food", "functional_food", "herbal_tea",
+}
+
+
+def classify_regulatory_track(formulation_type: str | None) -> str:
+    """Strictly separate AYUSH Unani medicine workflows from FSSAI nutraceutical tracks."""
+    norm = (formulation_type or "").strip().lower()
+    if norm in AYUSH_FORMULATION_TYPES:
+        return "AYUSH_UNANI"
+    if norm in FSSAI_FORMULATION_TYPES:
+        return "FSSAI_NUTRACEUTICAL"
+    return "UNCLASSIFIED_REQUIRES_REVIEW"
+
+
 def parse_iso_date(d_str: str) -> date:
     return datetime.strptime(d_str.split("T")[0], "%Y-%m-%d").date()
 
@@ -46,8 +67,10 @@ def allocate_fefo_batches(
     eligible_batches: list[dict[str, Any]] = []
 
     for b in batches:
-        # 1. Quality Control Gate
+        # 1. Quality Control & Recall/Quarantine Gate
         if b.get("qc_release_status") != "released":
+            continue
+        if str(b.get("recall_status", "")).lower() in ("recalled", "quarantined", "hold"):
             continue
 
         # 2. Expiry Gate
