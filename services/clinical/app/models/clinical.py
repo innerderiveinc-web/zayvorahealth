@@ -257,3 +257,36 @@ class ConsultationEvent(Base):
     actor_roles: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
     detail: Mapped[str] = mapped_column(Text, nullable=False, default="")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class CommunicationOutbox(Base):
+    """Persistent outbox for patient/clinician notifications awaiting provider acknowledgement."""
+
+    __tablename__ = "communication_outbox"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    organization_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    patient_id: Mapped[str | None] = mapped_column(String(64), nullable=True, index=True)
+    channel: Mapped[str] = mapped_column(String(32), nullable=False)
+    recipient: Mapped[str] = mapped_column(String(120), nullable=False)
+    message_type: Mapped[str] = mapped_column(String(100), nullable=False)
+    payload: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    delivery_status: Mapped[str] = mapped_column(String(40), nullable=False, default="QUEUED_FOR_PROVIDER_ACK")
+    provider_message_id: Mapped[str | None] = mapped_column(String(120), nullable=True, index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class DeliveryReceipt(Base):
+    """Persistent webhook acknowledgement records from QSURA/WhatsApp/SMS providers."""
+
+    __tablename__ = "delivery_receipts"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    organization_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    outbox_id: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("communication_outbox.id"), nullable=True
+    )
+    provider_message_id: Mapped[str] = mapped_column(String(120), nullable=False, index=True)
+    status: Mapped[str] = mapped_column(String(32), nullable=False)
+    provider_error: Mapped[str | None] = mapped_column(Text, nullable=True)
+    acknowledged_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
