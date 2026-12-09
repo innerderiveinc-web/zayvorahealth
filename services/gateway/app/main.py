@@ -90,6 +90,11 @@ def _resolve_target_service(path: str, settings: Settings) -> str | None:
         or path.startswith("/api/v1/hybrid-rag")
         or path.startswith("/api/v1/rag")
         or path.startswith("/api/v1/knowledge")
+        or path.startswith("/api/v1/zkb")
+        or path.startswith("/api/v1/organ-axes")
+        or path.startswith("/api/v1/mizaj-temperaments")
+        or path.startswith("/api/v1/evidence-levels")
+        or path.startswith("/api/v1/knowledge-worlds")
     ):
         return settings.knowledge_service_url
     if (
@@ -104,6 +109,7 @@ def _resolve_target_service(path: str, settings: Settings) -> str | None:
         return settings.therapeutic_service_url
     if (
         path.startswith("/api/v1/ai")
+        or path.startswith("/api/v1/agentic")
         or path.startswith("/api/v1/hakeem")
         or path.startswith("/api/v1/multimodal")
         or path.startswith("/api/v1/evaluation")
