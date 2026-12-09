@@ -7,11 +7,79 @@ Statutory and classical prescription safety logic:
 - High-fidelity printable prescription slip renderer (A4 and 80mm thermal)
 """
 
+import os
+import hmac
+import hashlib
 import datetime
 from datetime import datetime, timezone, timedelta
 import json
 import sqlite3
 from typing import Any, Dict, List, Optional, Tuple
+
+
+def _resolve_rx_signing_key(signing_key: Optional[str] = None) -> tuple[bytes, str]:
+    key_str = signing_key or os.environ.get("ZAYVORA_RX_SIGNING_SECRET") or os.environ.get("JWT_SECRET")
+    if not key_str:
+        env = os.environ.get("ZAYVORA_ENV", "development").lower()
+        if env in ("production", "prod"):
+            raise RuntimeError("ZAYVORA_RX_SIGNING_SECRET must be configured in production")
+        key_str = "zayvora-dev-rx-hmac-key"
+        key_id = "dev-hmac-v1"
+    else:
+        key_id = f"hmac-{hashlib.sha256(key_str.encode('utf-8')).hexdigest()[:8]}"
+    return key_str.encode("utf-8"), key_id
+
+
+def _canonical_rx_bytes(prescription: dict) -> bytes:
+    canonical = {
+        "order_number": prescription.get("order_number") or prescription.get("id") or "",
+        "mrn": prescription.get("mrn") or "",
+        "doctor_name": prescription.get("doctor_name") or "",
+        "doctor_reg": prescription.get("doctor_reg") or "",
+        "items": prescription.get("items") or prescription.get("items_json") or [],
+        "status": prescription.get("status") or "DRAFT",
+    }
+    return json.dumps(canonical, sort_keys=True, separators=(",", ":"), default=str).encode("utf-8")
+
+
+def sign_prescription_payload(
+    prescription: dict,
+    signer_id: str,
+    signing_key: Optional[str] = None,
+) -> dict:
+    """Create a key-verified HMAC-SHA256 digital signature envelope for a signed prescription."""
+    key_bytes, key_id = _resolve_rx_signing_key(signing_key)
+    signed_at_utc = datetime.now(timezone.utc).isoformat()
+    payload_digest = hashlib.sha256(_canonical_rx_bytes(prescription)).hexdigest()
+    signing_input = f"{payload_digest}|{signer_id}|{signed_at_utc}".encode("utf-8")
+    signature = hmac.new(key_bytes, signing_input, hashlib.sha256).hexdigest()
+    return {
+        "algorithm": "HMAC-SHA256",
+        "key_id": key_id,
+        "signer_id": signer_id,
+        "signed_at_utc": signed_at_utc,
+        "payload_digest": payload_digest,
+        "signature": signature,
+    }
+
+
+def verify_prescription_signature(
+    prescription: dict,
+    signature_envelope: dict,
+    signing_key: Optional[str] = None,
+) -> bool:
+    """Verify an HMAC-SHA256 prescription signature envelope against the canonical payload."""
+    if not signature_envelope or signature_envelope.get("algorithm") != "HMAC-SHA256":
+        return False
+    key_bytes, _ = _resolve_rx_signing_key(signing_key)
+    expected_digest = hashlib.sha256(_canonical_rx_bytes(prescription)).hexdigest()
+    if not hmac.compare_digest(expected_digest, str(signature_envelope.get("payload_digest", ""))):
+        return False
+    signer_id = str(signature_envelope.get("signer_id", ""))
+    signed_at_utc = str(signature_envelope.get("signed_at_utc", ""))
+    signing_input = f"{expected_digest}|{signer_id}|{signed_at_utc}".encode("utf-8")
+    expected_sig = hmac.new(key_bytes, signing_input, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected_sig, str(signature_envelope.get("signature", "")))
 
 STRONG_MUSHIL_SUBSTANCES = [
     "habb-e-ayarij", "safoof-e-mushil", "turbud", "saqmonia", "ayarij faiqra",
@@ -161,7 +229,12 @@ def render_printable_prescription_html(prescription: dict, patient: dict = None,
     mizaj = patient.get("mizaj_dominant") or patient.get("mizaj") or "Standard Equilibrium"
     diet = prescription.get("dietary_advice") or "Avoid cold/stale food (Parhez Barid), drink lukewarm water."
     regimen = prescription.get("regimenal_advice") or "Standard Regimenal Protocol (Hifzan-e-Sehat)."
-    sig_hash = prescription.get("signature_hash") or hashlib.sha256(order_no.encode()).hexdigest()
+    sig_envelope = prescription.get("signature_envelope") or {}
+    sig_hash = (
+        sig_envelope.get("signature")
+        or prescription.get("signature_hash")
+        or "UNSIGNED_DRAFT"
+    )
     status = prescription.get("status") or "ISSUED"
 
     items_rows_html = ""

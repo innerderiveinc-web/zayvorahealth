@@ -46,7 +46,12 @@ export const LifestyleTrackerScreen: React.FC<{ onBack: () => void }> = ({ onBac
       ...log,
       meezan_score: meezanScore,
     });
-    setSavedMessage(`Meezan-e-Sehat Score: ${meezanScore}/100. Saved to local queue & synchronized with EHR ledger.`);
+    const syncResult = await OfflineStorageService.synchronizeDirtyQueue();
+    if (syncResult.syncedCount > 0 && syncResult.errors.length === 0) {
+      setSavedMessage(`Meezan-e-Sehat Score: ${meezanScore}/100. Saved & acknowledged by EHR ledger.`);
+    } else {
+      setSavedMessage(`Meezan-e-Sehat Score: ${meezanScore}/100. Saved to local offline queue (pending server sync).`);
+    }
     setTimeout(() => setSavedMessage(null), 4000);
   };
 

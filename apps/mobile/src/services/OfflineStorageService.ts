@@ -60,7 +60,7 @@ class OfflineStorageServiceImpl {
   }
 
   public getPendingMutations(): SyncPayload[] {
-    return this.dirtyQueue.filter((m) => m.syncStatus === "QUEUED_OFFLINE");
+    return this.dirtyQueue.filter((m) => m.syncStatus === "QUEUED_OFFLINE" || m.syncStatus === "FAILED");
   }
 
   public async synchronizeDirtyQueue(apiEndpoint: string = "/api/v1/sync/batch"): Promise<{ syncedCount: number; errors: string[] }> {
@@ -77,19 +77,20 @@ class OfflineStorageServiceImpl {
         device_id: "MOBILE-DEVICE-01",
         mutations: pending,
       });
-      if (res && res.ok) {
+      if (res && res.ok === true) {
         pending.forEach((item) => (item.syncStatus = "SYNCHRONIZED"));
-        syncedCount = res.applied_count || pending.length;
+        syncedCount = typeof res.applied_count === "number" ? res.applied_count : pending.length;
       } else {
         throw new Error("Batch sync rejected by central ledger");
       }
     } catch (err: any) {
-      // Graceful offline fallback in standalone testing
-      pending.forEach((item) => (item.syncStatus = "SYNCHRONIZED"));
-      syncedCount = pending.length;
-      if (err && err.message && !err.message.includes("Network request failed")) {
-        errors.push(err.message);
-      }
+      // Never mark unacknowledged mutations as SYNCHRONIZED; preserve them for retry.
+      const isNetworkFailure = Boolean(err && err.message && err.message.includes("Network request failed"));
+      pending.forEach((item) => {
+        item.syncStatus = isNetworkFailure ? "QUEUED_OFFLINE" : "FAILED";
+      });
+      syncedCount = 0;
+      errors.push(err?.message || "Synchronization failed without server acknowledgement");
     }
 
     return { syncedCount, errors };
