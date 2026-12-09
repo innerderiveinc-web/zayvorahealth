@@ -46,10 +46,10 @@ export default function LoginPage() {
       // Persist session to localStorage
       saveSession(session);
 
-      // Role-based redirect — each role goes to its dedicated panel
+      // Role-based redirect — hard navigation ensures Next.js middleware receives fresh zayvora_auth cookie
       const role = session.user?.role || session.roles?.[0] || "PATIENT";
       const destination = getRoleDashboard(role);
-      router.push(destination);
+      window.location.assign(destination);
 
     } catch (err: any) {
       setError(err.message || "Authentication service is unreachable. Please verify server connectivity.");
