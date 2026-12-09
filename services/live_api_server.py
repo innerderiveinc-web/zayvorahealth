@@ -548,6 +548,187 @@ class ZayvoraApiHandler(BaseHTTPRequestHandler):
                     self.wfile.write(f.read())
                 return
 
+        # Live Patient Prescription Slip (Rx) - Male & Female
+        if path in ("/rx", "/prescription", "/rx.html"):
+            rx_html = os.path.join(BASE_DIR, "docs", "rx.html")
+            if os.path.exists(rx_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-female", "/rx_female", "/rx_female.html"):
+            rx_f_html = os.path.join(BASE_DIR, "docs", "rx_female.html")
+            if os.path.exists(rx_f_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_f_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-female.pdf", "/rx_female.pdf"):
+            rx_f_pdf = os.path.join(BASE_DIR, "docs", "rx_female.pdf")
+            if os.path.exists(rx_f_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip_Female_Thyroid.pdf")
+                self.end_headers()
+                with open(rx_f_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-male", "/rx_male", "/rx_male.html"):
+            rx_m_html = os.path.join(BASE_DIR, "docs", "rx_male.html")
+            if os.path.exists(rx_m_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_m_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-male.pdf", "/rx_male.pdf"):
+            rx_m_pdf = os.path.join(BASE_DIR, "docs", "rx_male.pdf")
+            if os.path.exists(rx_m_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip_Male_Metabolic_Sexual.pdf")
+                self.end_headers()
+                with open(rx_m_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-oligo", "/rx_oligo", "/oligo", "/rx_oligo.html"):
+            rx_o_html = os.path.join(BASE_DIR, "docs", "rx_oligo.html")
+            if os.path.exists(rx_o_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_o_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-oligo.pdf", "/rx_oligo.pdf", "/oligo.pdf"):
+            rx_o_pdf = os.path.join(BASE_DIR, "docs", "rx_oligo.pdf")
+            if os.path.exists(rx_o_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip_Oligospermia.pdf")
+                self.end_headers()
+                with open(rx_o_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-89kg", "/rx_89kg", "/rx-obesity", "/rx-vitality"):
+            rx_ob_html = os.path.join(BASE_DIR, "docs", "rx_obesity_vitality.html")
+            if os.path.exists(rx_ob_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_ob_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-89kg.pdf", "/rx_89kg.pdf", "/rx-obesity.pdf"):
+            rx_ob_pdf = os.path.join(BASE_DIR, "docs", "rx_obesity_vitality.pdf")
+            if os.path.exists(rx_ob_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip_Male_89kg_Obesity_Vitality.pdf")
+                self.end_headers()
+                with open(rx_ob_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-94kg", "/rx_94kg", "/rx-renal", "/rx-hematuria"):
+            rx_h_html = os.path.join(BASE_DIR, "docs", "rx_hematuria_metabolic.html")
+            if os.path.exists(rx_h_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(rx_h_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx-94kg.pdf", "/rx_94kg.pdf", "/rx-renal.pdf"):
+            rx_h_pdf = os.path.join(BASE_DIR, "docs", "rx_hematuria_metabolic.pdf")
+            if os.path.exists(rx_h_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip_Male_94kg_Hematuria.pdf")
+                self.end_headers()
+                with open(rx_h_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        # AI Reels & Creative Studio
+        if path in ("/reels", "/studio", "/reels_studio.html", "/reel"):
+            studio_html = os.path.join(BASE_DIR, "reels_studio.html")
+            if os.path.exists(studio_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(studio_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        if path in ("/rx.pdf", "/prescription.pdf", "/slip.pdf"):
+            rx_pdf = os.path.join(BASE_DIR, "docs", "rx.pdf")
+            if os.path.exists(rx_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_Prescription_Slip.pdf")
+                self.end_headers()
+                with open(rx_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        # 32 Master Products Presentation
+        if path in ("/presentation", "/slides", "/presentation.html", "/portfolio"):
+            pres_html = os.path.join(BASE_DIR, "docs", "zayvora_master_products_presentation.html")
+            if os.path.exists(pres_html):
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Cache-Control", "no-cache, no-store, must-revalidate")
+                self.end_headers()
+                with open(pres_html, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        # Master Products Dossier PDF
+        if path in ("/dossier.pdf", "/products.pdf", "/dossier-pdf"):
+            dossier_pdf = os.path.join(BASE_DIR, "docs", "ZAYVORA_MASTER_PRODUCTS_DOSSIER_2026.pdf")
+            if os.path.exists(dossier_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=ZAYVORA_MASTER_PRODUCTS_DOSSIER_2026.pdf")
+                self.end_headers()
+                with open(dossier_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
+        # The ZAYVORA Doctrine PDF
+        if path in ("/book.pdf", "/doctrine.pdf", "/textbook.pdf"):
+            book_pdf = os.path.join(BASE_DIR, "docs", "THE_ZAYVORA_DOCTRINE_MASTER_BOOK.pdf")
+            if os.path.exists(book_pdf):
+                self.send_response(200)
+                self.send_header("Content-Type", "application/pdf")
+                self.send_header("Content-Disposition", "inline; filename=THE_ZAYVORA_DOCTRINE_MASTER_BOOK.pdf")
+                self.end_headers()
+                with open(book_pdf, "rb") as f:
+                    self.wfile.write(f.read())
+                return
+
         # Master Medical Treatise & Textbook (The ZAYVORA Doctrine)
         if path in ("/book", "/doctrine", "/textbook", "/book.html", "/doctrine.html"):
             book_html = os.path.join(BASE_DIR, "docs", "THE_ZAYVORA_DOCTRINE_MASTER_BOOK.html")
@@ -602,25 +783,39 @@ class ZayvoraApiHandler(BaseHTTPRequestHandler):
                         self.wfile.write(f.read())
                     return
 
-        # Health Probe
-        if path in ("/api/health", "/health", "/api/v1/health"):
-            with get_db() as conn:
-                cur = conn.cursor()
-                cur.execute("SELECT COUNT(*) FROM users")
-                u_cnt = cur.fetchone()[0]
-                cur.execute("SELECT COUNT(*) FROM facilities")
-                f_cnt = cur.fetchone()[0]
-            self._send_json({
-                "ok": True,
-                "service": "zayvora_live_api",
-                "environment": "live_local",
-                "database": "connected",
-                "database_engine": "Clinical Relational Storage Engine",
-                "database_path": DB_PATH,
-                "registered_users": u_cnt,
-                "registered_facilities": f_cnt,
-                "timestamp": datetime.utcnow().isoformat() + "Z"
-            })
+        # Health Probe (Unified + Per-Domain Subsystem Probes)
+        if path in (
+            "/api/health", "/health", "/api/v1/health",
+            "/api/identity/health", "/api/clinical/health", "/api/knowledge/health",
+            "/api/therapeutic/health", "/api/ai/health", "/api/gateway/health",
+        ):
+            svc_name = path.split("/")[2] if path.startswith("/api/") and path.endswith("/health") and path != "/api/health" else "gateway"
+            try:
+                with get_db() as conn:
+                    cur = conn.cursor()
+                    cur.execute("SELECT COUNT(*) FROM users")
+                    u_cnt = cur.fetchone()[0]
+                    cur.execute("SELECT COUNT(*) FROM facilities")
+                    f_cnt = cur.fetchone()[0]
+                self._send_json({
+                    "ok": True,
+                    "status": "healthy",
+                    "service": svc_name if svc_name != "v1" else "zayvora_live_api",
+                    "environment": "live_local",
+                    "database": "connected",
+                    "database_engine": "Clinical Relational Storage Engine",
+                    "registered_users": u_cnt,
+                    "registered_facilities": f_cnt,
+                    "timestamp": datetime.utcnow().isoformat() + "Z"
+                })
+            except Exception as e:
+                self._send_json({
+                    "ok": False,
+                    "status": "unhealthy",
+                    "service": svc_name,
+                    "error": str(e),
+                    "timestamp": datetime.utcnow().isoformat() + "Z"
+                }, status=503)
             return
 
         # System Provenance & Data Truth Audit Endpoint
