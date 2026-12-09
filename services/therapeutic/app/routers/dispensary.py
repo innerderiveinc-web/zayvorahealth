@@ -11,6 +11,7 @@ from app.core.database import get_db
 from app.engines.dispensary_engine import (
     MudabbarDispenseBlockError,
     allocate_fefo_batches,
+    classify_regulatory_track,
     execute_batch_recall,
 )
 from app.models.therapeutic import DispenseRecord, InventoryBatch, NuskhaDraft
@@ -199,3 +200,22 @@ def recall_batch(
     db.commit()
 
     return recall_directive
+
+
+@router.get("/batches/verify/{batch_number}")
+def verify_public_batch(batch_number: str, db: Session = Depends(get_db)):
+    """Public QR batch traceability lookup (Blueprint §8).
+    Exposes only non-confidential batch status, manufacturing/expiry dates, and regulatory track."""
+    batch = db.execute(
+        select(InventoryBatch).where(InventoryBatch.batch_number == batch_number.strip())
+    ).scalar_one_or_none()
+    if not batch:
+        raise HTTPException(status_code=404, detail="Batch record not found in ZAYVORA Quality Registry.")
+    return {
+        "batch_number": batch.batch_number,
+        "product_name": batch.medication_name,
+        "regulatory_track": classify_regulatory_track(batch.formulation_type),
+        "manufacturing_date": str(batch.manufacturing_date),
+        "expiry_date": str(batch.expiry_date),
+        "qc_release_status": batch.qc_release_status,
+    }

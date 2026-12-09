@@ -55,6 +55,7 @@ def _resolve_target_service(path: str, settings: Settings) -> str | None:
         return settings.identity_service_url
     if (
         path.startswith("/api/v1/patients")
+        or path.startswith("/api/v1/consents")
         or path.startswith("/api/v1/encounters")
         or path.startswith("/api/v2/consultations")
         or path.startswith("/api/v1/clinical")
