@@ -67,7 +67,7 @@ export default function LoginPage() {
             <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#0D9488] to-[#2D6A4F] flex items-center justify-center mx-auto text-xl shadow-lg mb-4">
               🏥
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#153C30] tracking-tight">
               Sign In to ZAYVORA Health OS™
             </h1>
             <p className="mt-2 text-xs text-[#94A3B8]">
