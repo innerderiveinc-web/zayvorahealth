@@ -83,4 +83,14 @@ export const ZAYVORA_VISUAL_ASSETS: ZayvoraVisualAsset[] = [
     version: "2.0",
     isIllustrativeOnly: true,
   },
+  {
+    id: "organ-axis-12-artwork",
+    category: "organ_axis",
+    title: "12 Organ-Axis Botanical-Anatomical Editorial Artwork",
+    alt: "Minimalist medical editorial illustration of 12 radial organ-axis nodes in ZAYVORA VIVID palette",
+    src: "/assets/vivid/organ_axis_artwork.jpg",
+    license: "ZAYVORA_PROPRIETARY",
+    version: "2.0",
+    isIllustrativeOnly: true,
+  },
 ];
