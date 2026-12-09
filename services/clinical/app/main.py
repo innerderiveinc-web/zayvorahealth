@@ -10,6 +10,7 @@ from app.core.database import init_db
 from app.routers import (
     appointments,
     clinical_notes,
+    consultations_v2,
     cron,
     digital_twin,
     dr,
@@ -65,6 +66,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
     app.include_router(patients.router)
     app.include_router(encounters.router)
+    app.include_router(consultations_v2.router)
     app.include_router(clinical_notes.router)
     app.include_router(prescriptions.router)
     app.include_router(appointments.router)

@@ -56,6 +56,7 @@ def _resolve_target_service(path: str, settings: Settings) -> str | None:
     if (
         path.startswith("/api/v1/patients")
         or path.startswith("/api/v1/encounters")
+        or path.startswith("/api/v2/consultations")
         or path.startswith("/api/v1/clinical")
         or path.startswith("/api/v1/clinical-notes")
         or path.startswith("/api/v1/prescriptions")
