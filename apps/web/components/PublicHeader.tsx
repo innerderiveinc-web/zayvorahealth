@@ -65,6 +65,8 @@ export function PublicHeader() {
     { title: "Health Library", sub: "Clinician-Reviewed Health Guidance", href: "/health-library" },
     { title: "Classical Unani Formulations", sub: "Standardized NFUM Formulations", href: "/products/unani-care" },
     { title: "Product Quality & Safety", sub: "Schedule E(1) & GMP Standards", href: "/products/safety" },
+    { title: "Batch QR Traceability & COA", sub: "Verify Manufacturing & Quality Release", href: "/quality/batch-verify" },
+    { title: "Unani Pharmacopoeia", sub: "Structured Medicinal Herb Monographs", href: "/research/pharmacopoeia" },
     { title: "Clinical Governance & Ethics", sub: "Physician Oversight Principles", href: "/clinical-governance" },
     { title: "Patient Portal (My ZAYVORA™)", sub: "Appointments, Records & Care Plan", href: "/patient" },
     { title: "Book Consultation", sub: "Schedule Outpatient or Virtual Visit", href: "/book" },
@@ -162,8 +164,8 @@ export function PublicHeader() {
                   >
                     <Link
                       href={item.href}
-                      className={`inline-flex items-center gap-1.5 py-2 transition hover:text-[#1B4332] ${
-                        isActive ? "text-[#1B4332] font-bold" : ""
+                      className={`inline-flex items-center gap-1.5 py-2 transition hover:text-[#153C30] ${
+                        isActive ? "text-[#153C30] font-bold" : ""
                       }`}
                     >
                       <span>{item.label}</span>
