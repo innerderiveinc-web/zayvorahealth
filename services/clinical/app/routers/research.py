@@ -75,11 +75,18 @@ def get_deidentified_research_record(
         for p in prescriptions
     ]
 
-    return anonymize_patient_for_research(
+    anonymized = anonymize_patient_for_research(
         patient=pat_dict,
         encounters=enc_dicts,
         prescriptions=rx_dicts,
     )
+    if isinstance(anonymized, dict):
+        anonymized["evidence_classification"] = "OBSERVATIONAL_RWE"
+        anonymized["scientific_boundary_notice"] = (
+            "Observational RWE record only — correlation does not establish causation or "
+            "controlled trial efficacy, and does not constitute an automated treatment recommendation."
+        )
+    return anonymized
 
 
 @router.post("/outcomes/classify")
@@ -90,10 +97,16 @@ def classify_outcome_endpoint(
     """Classifies patient response into validated Unani outcome categories
     (Kamil, Juz'i, Ghair Mu'athir, Intikas)."""
     try:
-        return classify_therapeutic_outcome(
+        outcome = classify_therapeutic_outcome(
             baseline_severity_score=payload.baseline_severity_score,
             followup_severity_score=payload.followup_severity_score,
             mizaj_equilibrium_restored=payload.mizaj_equilibrium_restored,
         )
+        if isinstance(outcome, dict):
+            outcome["evidence_classification"] = "OBSERVATIONAL_RWE"
+            outcome["scientific_boundary_notice"] = (
+                "Observational RWE classification only — not a controlled trial result or treatment recommendation."
+            )
+        return outcome
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
