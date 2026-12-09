@@ -5,11 +5,6 @@ import { PageHeader } from "@/components/website/PageHeader";
 import { ResearchCard } from "@/components/website/ResearchCard";
 import { researchData } from "@/lib/data/research";
 
-export const metadata = {
-  title: "Research & Evidence Ecosystem | ZAYVORA Health™",
-  description: "Explore our clinical research trials, real-world evidence studies, and the ZAYVORA Knowledge Base (ZKB) ontological intelligence layer.",
-};
-
 export default function ResearchOverviewPage() {
   const clinicalResearch = researchData.filter(r => r.category === "clinical-research");
   const evidenceStudies = researchData.filter(r => r.category === "evidence");

@@ -9,6 +9,45 @@ import {
   fetchOrganAxisVersions,
 } from "@/lib/intelligenceV2Api";
 
+const CLINICAL_BRAIN_SUBSYSTEMS = [
+  {
+    id: "vision-ai",
+    title: "1. Vision AI: Al-Mu'ayanah Bil-Basar",
+    detail: "Fahs-ul-Lisan (Saburra coating, color, moisture) & Fahs-ul-Qarura morphological analysis.",
+    href: "/doctor/consultation-v2",
+  },
+  {
+    id: "interaction-sentinel",
+    title: "2. Herb-Allopathy Interaction Sentinel",
+    detail: "Deterministic safety & Schedule E(1) toxicity screening before prescription authorization.",
+    href: "/doctor/consultation-v2",
+  },
+  {
+    id: "badal-adwiya",
+    title: "3. Badal-e-Adwiya Engine",
+    detail: "Stock-aware classical bio-equivalent botanical substitution with Mizaj parity.",
+    href: "/doctor/nuskha",
+  },
+  {
+    id: "classical-citations",
+    title: "4. Classical Evidence Citation Engine",
+    detail: "Traceable citations across Al-Qanoon, Al-Hawi, Kamil al-Sina'a, UPI & NFUM.",
+    href: "/research/pharmacopoeia",
+  },
+  {
+    id: "digital-twin",
+    title: "5. Prognostic Digital Twin",
+    detail: "15-to-30 day recovery trajectory modeling across 12 Organ-Axis & Mizaj baselines.",
+    href: "/doctor/axes-12-cockpit",
+  },
+  {
+    id: "voice-scribe",
+    title: "6. Ambient Voice Scribe (Do-Zabani)",
+    detail: "Verbatim English, Hindi, Urdu & Roman Urdu narrative capture separated from structured intake.",
+    href: "/doctor/consultation-v2",
+  },
+];
+
 const AFAAL_STAGES = [
   {
     stage: "1. Tanqiya (Elimination / Clearance)",
@@ -241,6 +280,35 @@ export default function ClinicalIntelligenceHubPage() {
               Afaal Therapeutic Cascade
             </figcaption>
           </figure>
+        </div>
+      </section>
+
+      {/* 5. Hakeem Dr. Irfan Ashraf Clinical Brain v2.0 (6 Subsystems) */}
+      <section className="rounded-xl border border-[#C7A66A]/40 bg-[#0F172A] p-5 space-y-4">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-widest text-[#C7A66A]">
+              AUTHORED BY HAKEEM DR. IRFAN ASHRAF (B.U.M.S.)
+            </p>
+            <h2 className="text-lg font-semibold text-white">
+              ZAYVORA Clinical Brain v2.0 — 6 Core Subsystems
+            </h2>
+          </div>
+          <span className="rounded-full bg-[#153C30] border border-[#07865E] text-[#D4E98A] px-3 py-1 text-xs font-semibold">
+            UPI • NFUM • WHO TM • Clinician-Governed
+          </span>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {CLINICAL_BRAIN_SUBSYSTEMS.map((sub) => (
+            <a
+              key={sub.id}
+              href={sub.href}
+              className="rounded-lg border border-slate-800 bg-slate-900/80 hover:border-[#07865E] p-3.5 space-y-1.5 transition block"
+            >
+              <div className="text-sm font-semibold text-[#D4E98A]">{sub.title}</div>
+              <p className="text-xs text-slate-300 leading-relaxed">{sub.detail}</p>
+            </a>
+          ))}
         </div>
       </section>
     </main>

@@ -336,6 +336,7 @@ export default function KnowledgePage() {
                 <span className="text-blue-400 font-bold block">Badal (Therapeutic Substitute)</span>
                 <p className="text-[var(--muted)] mt-1">{selectedMonograph?.badal}</p>
               </div>
+            </div>
             {/* Neo4j Hybrid RAG Evidence Card */}
             {ragEvidence.length > 0 && (
               <div className="p-4 rounded-xl bg-purple-950/40 border border-purple-800/60 space-y-3">

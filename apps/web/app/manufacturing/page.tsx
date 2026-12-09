@@ -148,7 +148,7 @@ export default function ManufacturingPage() {
                     <tr
                       key={b.id}
                       onClick={() => setSelectedBmr(b)}
-                      className={}
+                      className="cursor-pointer hover:bg-slate-800/50 transition"
                     >
                       <td className="p-3 font-medium">
                         <div className="text-white font-semibold">{b.product_name}</div>
@@ -163,7 +163,7 @@ export default function ManufacturingPage() {
                       </td>
                       <td className="p-3">
                         <span
-                          className={}
+                          className="cursor-pointer hover:bg-slate-800/50 transition"
                         >
                           {b.qa_officer_signed ? "RELEASED" : "IN PROCESS"}
                         </span>

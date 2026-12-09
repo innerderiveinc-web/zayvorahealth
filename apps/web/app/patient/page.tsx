@@ -1409,7 +1409,7 @@ export default function PatientPortalPage() {
                       disabled={isPlayingAudio}
                       className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:bg-slate-800 disabled:text-slate-500 text-white text-xs font-bold transition whitespace-nowrap flex items-center gap-2 self-start sm:self-center"
                     >
-                      {isPlayingAudio ? "▶ Playing Voice..." : "<HealthcareIcon name="activity" className="w-5 h-5 text-teal-300" /> Listen to Audio"}
+                      {isPlayingAudio ? "▶ Playing Voice..." : <><HealthcareIcon name="activity" className="w-5 h-5 text-teal-300" /> Listen to Audio</>}
                     </button>
                   </div>
                 </div>
