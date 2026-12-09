@@ -44,3 +44,21 @@ KNOWLEDGE_WORLDS = {
     "C": "Clinical (ZAYVORA governed outcomes)",
     "D": "Proprietary (ZAYVORA frameworks/algorithms)",
 }
+
+ORGAN_AXIS_MODELS = {
+    "canonical_version": "v4.0-12axis",
+    "models": {
+        "v4.0-12axis": {
+            "axis_count": 12,
+            "status": "CANONICAL_APPROVED",
+            "source": "ZAYVORA Clinical Architecture Specification v4.0 §9",
+            "axes": ORGAN_AXES,
+        },
+        "v3.0-9axis": {
+            "axis_count": 9,
+            "status": "LEGACY_ARCHIVED",
+            "source": "ZAYVORA Classical Clinical Core v3.0 (do not mix scores with v4.0-12axis)",
+            "axes": ORGAN_AXES[:9],
+        },
+    },
+}

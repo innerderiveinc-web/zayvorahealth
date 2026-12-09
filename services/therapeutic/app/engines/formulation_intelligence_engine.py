@@ -41,6 +41,8 @@ class SafetyVerdict(str, Enum):
     PASS = "PASS"
     CAUTION = "CAUTION"
     BLOCK = "BLOCK"
+    REQUIRES_REVIEW = "REQUIRES_REVIEW"
+    INSUFFICIENT_DATA = "INSUFFICIENT_DATA"
     UNKNOWN = "UNKNOWN"
 
 
@@ -326,9 +328,12 @@ class FormulationIntelligenceEngine:
                 "BLOCK: Pregnancy / Lactation contraindicated for Colchicum alkaloids due to antimitotic & teratogenic toxicity."
             )
 
-        # 3. Renal Clearance Guard (eGFR)
-        egfr = patient_context.get("egfr", 90.0)
-        if egfr < 30.0:
+        # 3. Renal Clearance Guard (eGFR) — never silently default missing organ labs to PASS
+        missing_safety_fields: List[str] = []
+        egfr = patient_context.get("egfr")
+        if egfr is None:
+            missing_safety_fields.append("egfr")
+        elif egfr < 30.0:
             organ_clearance_ok = False
             contraindications.append(
                 f"BLOCK: Severe renal impairment / severe renal clearance failure (eGFR {egfr} mL/min/1.73m² < 30). Colchicine clearance is severely reduced, risking fatal systemic toxicity."
@@ -339,8 +344,10 @@ class FormulationIntelligenceEngine:
             )
 
         # 4. Hepatic Clearance Guard (ALT/AST)
-        alt = patient_context.get("alt_u_l", 25.0)
-        if alt > 150.0: # > 3x Upper Limit of Normal
+        alt = patient_context.get("alt_u_l")
+        if alt is None:
+            missing_safety_fields.append("alt_u_l")
+        elif alt > 150.0: # > 3x Upper Limit of Normal
             organ_clearance_ok = False
             contraindications.append(
                 f"BLOCK: Acute severe hepatic elevation (ALT {alt} U/L > 3x ULN). Hepatic metabolism compromised."
@@ -360,12 +367,20 @@ class FormulationIntelligenceEngine:
             else:
                 risk_factors.append("Concurrent CYP3A4 inhibitor detected. Monitor for altered bioavailability.")
 
-        # Determine Verdict
+        # Determine Verdict (missing data must never silently become PASS)
         if contraindications or not schedule_e1_cleared or not organ_clearance_ok:
             verdict = SafetyVerdict.BLOCK
             safety_score = 0.15
             clinician_action = "PRESCRIPTION BLOCKED: Resolve critical safety contraindications prior to signing."
             rationale = "Severe toxicological or metabolic hazard identified. Non-negotiable safety guard triggered."
+        elif missing_safety_fields and (has_e1 or not patient_context):
+            verdict = SafetyVerdict.INSUFFICIENT_DATA
+            safety_score = 0.0
+            clinician_action = (
+                f"INSUFFICIENT DATA: Provide required clinical labs ({', '.join(missing_safety_fields)}) before safety clearance."
+            )
+            rationale = "Required renal/hepatic safety parameters are missing; cannot silently issue PASS."
+            risk_factors.append(f"Missing required safety parameters: {', '.join(missing_safety_fields)}")
         elif risk_factors or cyp_risk != "LOW":
             verdict = SafetyVerdict.CAUTION
             safety_score = 0.72
