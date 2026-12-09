@@ -38,9 +38,25 @@ def handle_clinical_get(handler: Any, path: str, query_params: Dict[str, Any], a
     return False
 
 
+_CLINICAL_POST_ROUTES = {
+    "/api/v1/clinical/axes-12/score",
+    "/api/v1/clinical/axes-12/patient-map",
+    "/api/v1/clinical/axes-12/ai-draft",
+    "/api/v1/clinical/diagnostics/qaroorah-analyze",
+    "/api/v1/clinical/qaroorah",
+    "/api/v1/clinical/diagnostics/baraaz-analyze",
+    "/api/v1/clinical/baraaz",
+    "/api/v1/clinical/lifestyle/asbab-sitta-score",
+    "/api/v1/clinical/asbab-sitta",
+}
+
+
 def handle_clinical_post(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any], body: Dict[str, Any]) -> bool:
     """Dispatches POST requests for 12-Organ Axis scoring, Asbab-e-Sittah, and classical diagnostics."""
     import services.live_api_server as srv
+    if path in _CLINICAL_POST_ROUTES and not auth_ctx:
+        handler._send_error("Authentication required for clinical assessment endpoints.", status=401, code="UNAUTHORIZED")
+        return True
 
     # 1. ZAYVORA 12-Axis Clinical Intelligence Framework: Calculate Activity
     if path == "/api/v1/clinical/axes-12/score":

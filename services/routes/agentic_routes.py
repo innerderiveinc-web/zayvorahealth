@@ -15,9 +15,49 @@ Modular request dispatcher for Autonomous AI Clinical, Research, and Operations 
 from typing import Any, Dict
 
 
+_AGENTIC_GET_ROUTES = {
+    "/api/v1/clinical/agent/pre-consult-brief",
+    "/api/v1/research/agent/canonical-dossier",
+    "/api/v1/research/canonical-dossier",
+    "/api/v1/clinical/agent/care-continuity/status",
+    "/api/v1/clinical/care-continuity/status",
+    "/api/v1/clinical/agent/reinforcement/matrix",
+    "/api/v1/clinical/reinforcement/matrix",
+    "/api/v1/sync/delta",
+    "/api/v1/sync/status",
+    "/api/v1/pharmacy/agent/inventory-audit",
+    "/api/v1/pharmacy/inventory-audit",
+    "/api/v1/clinical/agent/vision/analyses",
+    "/api/v1/clinical/vision/analyses",
+    "/api/v1/clinical/agent/voice/history",
+    "/api/v1/clinical/voice/history",
+}
+
+_AGENTIC_POST_ROUTES = {
+    "/api/v1/clinical/agent/pre-consult-brief",
+    "/api/v1/clinical/pre-consult-brief",
+    "/api/v1/research/agent/canonical-dossier",
+    "/api/v1/research/canonical-dossier",
+    "/api/v1/clinical/agent/care-continuity/evaluate",
+    "/api/v1/clinical/care-continuity/evaluate",
+    "/api/v1/clinical/agent/reinforcement/record",
+    "/api/v1/clinical/reinforcement/record",
+    "/api/v1/sync/push",
+    "/api/v1/pharmacy/agent/fefo-allocate",
+    "/api/v1/pharmacy/fefo-allocate",
+    "/api/v1/clinical/agent/vision/analyze",
+    "/api/v1/clinical/vision/analyze",
+    "/api/v1/clinical/agent/voice/process",
+    "/api/v1/clinical/voice/process",
+}
+
+
 def handle_agentic_get(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any]) -> bool:
     """Dispatches GET requests for agentic pipelines. Returns True if handled, False otherwise."""
     import services.live_api_server as srv
+    if path in _AGENTIC_GET_ROUTES and not auth_ctx:
+        handler._send_error("Authentication required for clinical/agentic endpoints.", status=401, code="UNAUTHORIZED")
+        return True
 
     # 1. Proactive Pre-Consultation Agent (Autonomous Triage)
     if path == "/api/v1/clinical/agent/pre-consult-brief":
@@ -93,6 +133,9 @@ def handle_agentic_get(handler: Any, path: str, query_params: Dict[str, Any], au
 def handle_agentic_post(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any], body: Dict[str, Any]) -> bool:
     """Dispatches POST requests for agentic pipelines. Returns True if handled, False otherwise."""
     import services.live_api_server as srv
+    if path in _AGENTIC_POST_ROUTES and not auth_ctx:
+        handler._send_error("Authentication required for clinical/agentic endpoints.", status=401, code="UNAUTHORIZED")
+        return True
 
     # 1. Proactive Pre-Consultation Agent (Autonomous Triage)
     if path in ("/api/v1/clinical/agent/pre-consult-brief", "/api/v1/clinical/pre-consult-brief"):
@@ -213,6 +256,13 @@ def handle_agentic_post(handler: Any, path: str, query_params: Dict[str, Any], a
         with srv.get_db() as conn:
             scribe_res = srv.parse_and_structure_voice_consultation(transcript=txt, mrn=mrn, conn=conn)
         handler._send_json(scribe_res)
+        return True
+
+    # 9. Advance Clinical AI Copilot (Unani Tibb + Functional Systems Biology)
+    if path == "/api/v1/agentic/copilot":
+        from services.advance_clinical_model import evaluate_clinical_case
+        res = evaluate_clinical_case(body)
+        handler._send_json(res)
         return True
 
     return False

@@ -3,9 +3,10 @@ ZAYVORA HEALTH™ — Clinical Governance Board Router
 Provides endpoints for creating change proposals, multi-expert attestation, and publishing ratified change orders.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
+from ..core.auth_dependency import CurrentUser, get_current_user, require_permission
 from ..board.governance_board import (
     ClinicalGovernanceBoardEngine,
     QuorumNotReachedError,
@@ -32,13 +33,16 @@ class AttestProposalRequest(BaseModel):
 
 
 @router.post("/proposals", summary="Create a new knowledge or posology change proposal")
-async def create_proposal(payload: CreateProposalRequest):
+async def create_proposal(
+    payload: CreateProposalRequest,
+    user: CurrentUser = Depends(require_permission("governance.write")),
+):
     proposal = ClinicalGovernanceBoardEngine.create_proposal(
         title=payload.title,
         target_type=payload.target_type,
         target_id=payload.target_id,
         proposed_diff=payload.proposed_diff,
-        created_by=payload.created_by,
+        created_by=user.user_id,
     )
     return {
         "proposal_id": proposal.proposal_id,
@@ -52,11 +56,17 @@ async def create_proposal(payload: CreateProposalRequest):
 
 
 @router.post("/proposals/{proposal_id}/attest", summary="Apply Board Member cryptographic attestation")
-async def attest_proposal(proposal_id: str, payload: AttestProposalRequest):
+async def attest_proposal(
+    proposal_id: str,
+    payload: AttestProposalRequest,
+    user: CurrentUser = Depends(require_permission("governance.write")),
+):
+    if payload.attestor_role not in user.roles and "SUPER_ADMIN" not in user.roles:
+        raise HTTPException(status_code=403, detail=f"Authenticated user lacks role: {payload.attestor_role}")
     try:
         updated = ClinicalGovernanceBoardEngine.attest_proposal(
             proposal_id=proposal_id,
-            attestor_id=payload.attestor_id,
+            attestor_id=user.user_id,
             attestor_name=payload.attestor_name,
             attestor_role=payload.attestor_role,
             intent=payload.intent or "Clinical Verification & Pharmacopoeial Quorum Attestation",
@@ -82,7 +92,10 @@ async def attest_proposal(proposal_id: str, payload: AttestProposalRequest):
 
 
 @router.post("/proposals/{proposal_id}/publish", summary="Ratify and publish change order (Enforces 2-expert quorum)")
-async def publish_change_order(proposal_id: str):
+async def publish_change_order(
+    proposal_id: str,
+    user: CurrentUser = Depends(require_permission("governance.publish")),
+):
     try:
         order = ClinicalGovernanceBoardEngine.publish_change_order(proposal_id)
         return {
@@ -103,7 +116,7 @@ async def publish_change_order(proposal_id: str):
 
 
 @router.get("/change-orders", summary="List all published and ratified clinical change orders")
-async def list_change_orders():
+async def list_change_orders(user: CurrentUser = Depends(get_current_user)):
     orders = ClinicalGovernanceBoardEngine.get_change_orders()
     return [
         {
