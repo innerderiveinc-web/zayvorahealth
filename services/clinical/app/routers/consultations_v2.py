@@ -76,6 +76,19 @@ class PrescriptionLifecyclePayload(BaseModel):
     notes: str | None = None
 
 
+class ConsultationAttachmentPayload(BaseModel):
+    filename: str = Field(..., min_length=1, max_length=200)
+    media_type: Literal["pdf", "image", "audio_dictation", "lab_report", "prior_rx"]
+    storage_uri: str = Field(..., min_length=3, max_length=500)
+    notes: str | None = None
+
+
+class AgentRunCreatePayload(BaseModel):
+    agent_name: Literal["ClinicalAgent", "KnowledgeAgent", "EvidenceAgent", "SafetyReviewAssistant"]
+    model_version: str = "hakeem-v2"
+    prompt_version: str = "v2.0"
+
+
 def _parse_cid(consultation_id: str) -> uuid.UUID:
     try:
         return uuid.UUID(consultation_id)
@@ -278,3 +291,52 @@ def transition_prescription_lifecycle_v2(
     db.commit()
     db.refresh(rec)
     return _serialize(db, rec)
+
+
+@router.post("/{consultation_id}/attachments")
+def attach_document_v2(
+    consultation_id: str,
+    payload: ConsultationAttachmentPayload,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permission("encounter.create")),
+):
+    """Records a validated PDF, image, lab report, or voice dictation attachment in the immutable audit trail."""
+    rec = _get_org_consultation(db, consultation_id, user)
+    _append_audit(
+        db,
+        rec,
+        "ATTACHMENT_RECORDED",
+        user,
+        f"{payload.media_type}:{payload.filename} -> {payload.storage_uri}",
+    )
+    db.commit()
+    db.refresh(rec)
+    return _serialize(db, rec)
+
+
+@router.post("/{consultation_id}/agent-runs", status_code=201)
+def create_agent_run_v2(
+    consultation_id: str,
+    payload: AgentRunCreatePayload,
+    db: Session = Depends(get_db),
+    user: CurrentUser = Depends(require_permission("encounter.create")),
+):
+    """Registers a bounded, auditable AI agent run linked to the consultation session."""
+    rec = _get_org_consultation(db, consultation_id, user)
+    run_id = f"RUN-{uuid.uuid4().hex[:10].upper()}"
+    _append_audit(
+        db,
+        rec,
+        "AGENT_RUN_QUEUED",
+        user,
+        f"{run_id} agent={payload.agent_name} model={payload.model_version} prompt={payload.prompt_version}",
+    )
+    db.commit()
+    return {
+        "run_id": run_id,
+        "consultation_id": str(rec.id),
+        "agent_name": payload.agent_name,
+        "model_version": payload.model_version,
+        "prompt_version": payload.prompt_version,
+        "status": "QUEUED",
+    }

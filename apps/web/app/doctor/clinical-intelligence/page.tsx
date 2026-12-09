@@ -201,6 +201,46 @@ export default function ClinicalIntelligenceHubPage() {
           {AFAAL_STAGES[activeAfaalIndex].safety}
         </div>
       </section>
+
+      {/* 4. Original ZAYVORA VIVID™ Clinical Diagrams (Illustrative Only) */}
+      <section className="rounded-xl border border-slate-800 bg-[#0F172A] p-5 space-y-4">
+        <h2 className="text-lg font-semibold text-white">Original Visual Intelligence Reference</h2>
+        <p className="text-xs text-slate-400">
+          Illustrative architectural diagrams only — never substituted for patient-specific diagnostic evidence.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <figure className="rounded-lg border border-slate-800 bg-[#F6F1E7] p-2">
+            <img
+              src="/assets/vivid/organ_axis_diagram.svg"
+              alt="ZAYVORA 12 Organ-Axis Integrative Balance Diagram"
+              className="w-full h-44 object-contain"
+            />
+            <figcaption className="text-[11px] text-[#29342F] text-center pt-1 font-medium">
+              12 Organ-Axis Balance (v4.0)
+            </figcaption>
+          </figure>
+          <figure className="rounded-lg border border-slate-800 bg-[#F6F1E7] p-2">
+            <img
+              src="/assets/vivid/mizaj_equilibrium.jpg"
+              alt="Editorial botanical illustration of Hot, Moist, Cold, and Dry Mizaj equilibrium"
+              className="w-full h-44 object-cover rounded"
+            />
+            <figcaption className="text-[11px] text-[#29342F] text-center pt-1 font-medium">
+              Mizaj Botanical Equilibrium
+            </figcaption>
+          </figure>
+          <figure className="rounded-lg border border-slate-800 bg-[#153C30] p-2">
+            <img
+              src="/assets/vivid/afaal_cascade.svg"
+              alt="Four-stage Unani Afaal cascade: Tanqiya, Tahleel, Taqwiyaat, and Hifz"
+              className="w-full h-44 object-contain"
+            />
+            <figcaption className="text-[11px] text-[#F6F1E7] text-center pt-1 font-medium">
+              Afaal Therapeutic Cascade
+            </figcaption>
+          </figure>
+        </div>
+      </section>
     </main>
   );
 }
