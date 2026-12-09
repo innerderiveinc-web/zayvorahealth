@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   title: "ZAYVORA HEALTH — Tradition. Science. Better Health.",
   description: "A connected healthcare ecosystem built on classical Unani knowledge, modern clinical science, evidence governance, responsible formulations and practitioner-led patient care.",
   manifest: "/manifest.json",
-  themeColor: "#183D32",
+  themeColor: "#153C30",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
