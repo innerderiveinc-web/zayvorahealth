@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { HealthcareIcon } from "@/components/HealthcareIcon";
+import { HealthcareIcon } from "@/components/ui/HealthcareIcon";
 
 const COOKIE_STORAGE_KEY = "zayvora_cookie_consent_v1";
 
