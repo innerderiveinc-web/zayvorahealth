@@ -42,6 +42,7 @@ export interface UseAuthReturn {
 
 export function useAuth(options: UseAuthOptions = {}): UseAuthReturn {
   const { requiredRoles, loginPath = "/login" } = options;
+  const requiredRolesKey = requiredRoles ? requiredRoles.join(",") : "";
   const router = useRouter();
   const pathname = usePathname();
 
@@ -65,10 +66,11 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthReturn {
     }
 
     const role = getPrimaryRole(s);
+    const allowedRoles = requiredRolesKey ? requiredRolesKey.split(",") : [];
 
     // Role guard: if requiredRoles specified, check membership (SUPER_ADMIN has universal master access)
-    if (requiredRoles && requiredRoles.length > 0) {
-      const allowed = role === "SUPER_ADMIN" || requiredRoles.includes(role);
+    if (allowedRoles.length > 0) {
+      const allowed = role === "SUPER_ADMIN" || allowedRoles.includes(role);
       if (!allowed) {
         // Send user to their correct dashboard instead
         router.replace(getRoleDashboard(role));
@@ -79,7 +81,7 @@ export function useAuth(options: UseAuthOptions = {}): UseAuthReturn {
 
     setSession(s);
     setIsLoading(false);
-  }, [pathname, loginPath, requiredRoles, router]);
+  }, [pathname, loginPath, requiredRolesKey, router]);
 
   const role = session ? getPrimaryRole(session) : null;
   const isAuthorized =
