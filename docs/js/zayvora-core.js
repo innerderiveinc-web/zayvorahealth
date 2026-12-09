@@ -355,15 +355,10 @@ function toggleDemoCredentials() {
       website: [
         { id: 'home', label: '<svg class="w-4 h-4 inline-block text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg> Home' },
         { id: 'services', label: '<svg class="w-4 h-4 inline-block text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg> Clinical Services' },
-        { id: 'products', label: '<svg class="w-4 h-4 inline-block text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> Botanical Products' },
-        { id: 'doctors', label: '‍⚕️ Faculty & Doctors' },
-        { id: 'careers', label: '💼 Careers' },
-        { id: 'ethics', label: '🛡️ Ethics Charter' },
-        { id: 'research', label: '<svg class="w-4 h-4 inline-block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg> Research & RWE' },
-        { id: 'knowledge', label: '📖 Medical Library' },
+        { id: 'products', label: '<svg class="w-4 h-4 inline-block text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> 32 Formulations' },
+        { id: 'doctors', label: '👨‍⚕️ Doctors' },
         { id: 'about', label: '🏛️ About' },
-        { id: 'contact', label: '📞 Contact & Triage' },
-        { id: 'pages25', label: '<svg class="w-4 h-4 inline-block text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"/></svg> Site Directory (25 Pages)' }
+        { id: 'contact', label: '📞 Contact & Triage' }
       ],
       herbals: [
         { id: 'catalog', label: '<svg class="w-4 h-4 inline-block text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg> 32 Master Formulations Portfolio' },
@@ -942,8 +937,14 @@ function toggleDemoCredentials() {
         </button>
       `).join('');
 
-      if (state.role === 'website') {
+      if (state.role === 'website' && state.currentUser) {
         html += `
+          <button onclick="switchTab('knowledge')" class="nav-link shrink-0 ${isTabActive('knowledge', state.tab) ? 'active' : 'text-[var(--muted)] hover:text-white'} px-3.5 py-1.5 rounded-xl text-xs font-medium border border-transparent transition-colors">
+            📖 Medical Library
+          </button>
+          <button onclick="switchTab('research')" class="nav-link shrink-0 ${isTabActive('research', state.tab) ? 'active' : 'text-[var(--muted)] hover:text-white'} px-3.5 py-1.5 rounded-xl text-xs font-medium border border-transparent transition-colors">
+            🔬 Research &amp; RWE
+          </button>
           <button onclick="document.getElementById('site-footer-directory')?.scrollIntoView({ behavior: 'smooth' })" class="shrink-0 text-xs text-slate-400 hover:text-emerald-400 px-3 py-1.5 rounded-xl border border-dashed border-slate-700/80 hover:border-emerald-500/50 flex items-center gap-1.5 transition ml-auto" title="Explore all 25 canonical pages & complete sitemap in footer">
             <span>Sitemap &amp; Directory ↓</span>
           </button>
@@ -15416,17 +15417,17 @@ function generateInstantOpdToken() {
                 </div>
               </div>
 
-              <!-- B2B Doctor Wholesale Banner -->
+              <!-- Practitioner Partnership Banner (Margin % hidden on public retail) -->
               <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-amber-950/60 via-slate-900 to-slate-950 border border-amber-500/40 flex flex-col sm:flex-row justify-between items-center gap-3">
                 <div class="flex items-center gap-3">
                   <span class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-lg shrink-0">🏛️</span>
                   <div>
                     <strong class="text-white text-xs block">Are you a Licensed Clinician / Matab Practitioner?</strong>
-                    <span class="text-[11px] text-amber-300">Get 40% Professional Clinic Margin on bulk clinic dispensing packs. Instant NCISM verification.</span>
+                    <span class="text-[11px] text-amber-300">Partner with ZAYVORA for clinic dispensing packs &amp; NCISM-verified practitioner pricing.</span>
                   </div>
                 </div>
                 <button onclick="toggleB2BWholesaleModal(true)" class="px-4 py-2 bg-gradient-to-r from-amber-600 to-amber-500 hover:from-amber-400 text-slate-950 font-black text-xs rounded-xl shadow transition shrink-0 cursor-pointer">
-                  Apply for 40% B2B Margin &rarr;
+                  Apply for Clinical Partnership &rarr;
                 </button>
               </div>
 
