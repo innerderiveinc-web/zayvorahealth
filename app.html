@@ -1861,8 +1861,9 @@
           </div>
         </form>
 
-        <!-- Sandbox Quick-Fill Helper for Evaluators & Testers (Hidden by default for production dignity) -->
-        <div class="mt-4 pt-2 border-t border-slate-800/80">
+        <!-- Sandbox Quick-Fill Helper for Local Evaluators Only (Hidden on Public Domain) -->
+        <div id="sandbox-staff-ref-wrapper" class="hidden mt-4 pt-2 border-t border-slate-800/80">
+          <script>if(['localhost','127.0.0.1'].includes(window.location.hostname)){document.getElementById('sandbox-staff-ref-wrapper')?.classList.remove('hidden');}</script>
           <div class="text-center">
             <button type="button" onclick="toggleDemoCredentials()" class="text-[10px] text-slate-500 hover:text-slate-400 transition cursor-pointer">
               <span>Institutional Access &amp; Staff Portals Reference ▾</span>

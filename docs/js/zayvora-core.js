@@ -17229,8 +17229,9 @@ function generateInstantOpdToken() {
             </div>
 
             
+            ${state.currentUser ? `
             <!-- ===================================================================== -->
-            <!-- ZAYVORA GLOBAL CLINICAL & FUNCTIONAL MEDICINE SUITE   -->
+            <!-- ZAYVORA GLOBAL CLINICAL & FUNCTIONAL MEDICINE SUITE (OWNER/STAFF ONLY) -->
             <!-- ===================================================================== -->
             <div class="mt-8 p-6 rounded-3xl bg-slate-900/90 border border-emerald-500/40 shadow-2xl space-y-5 text-left">
               <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-slate-800 pb-3">
@@ -17319,6 +17320,7 @@ function generateInstantOpdToken() {
                 </button>
               </div>
             </div>
+            ` : ''}
 
 
             <!-- Regulatory & Quality Accreditations Strip -->
@@ -17703,8 +17705,9 @@ function generateInstantOpdToken() {
             </div>
           </div>
 
+          ${state.currentUser ? `
           <!-- ===================================================================== -->
-          <!-- 11. LUXURY CLINICAL ARCHITECTURE & COMPLETE SITE DIRECTORY -->
+          <!-- 11. LUXURY CLINICAL ARCHITECTURE & COMPLETE SITE DIRECTORY (OWNER ONLY) -->
           <!-- ===================================================================== -->
           <div class="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#151E2B] border border-[#DCD5C4] dark:border-slate-800 shadow-sm space-y-6">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 border-b border-slate-800 pb-6">
@@ -17812,6 +17815,7 @@ function generateInstantOpdToken() {
               </div>
             </div>
           </div>
+          ` : ''}
 
         </div>
       `;
