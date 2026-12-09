@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ur" dir="ltr" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZAYVORA AI Reels & Creative Studio | Hakeem Dr. Irfan Ashraf</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+  <script src="/tailwind.min.js"></script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: #090B0E; color: #F1F5F9; }
+    .gold-gradient { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+    .gold-text { background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .reel-frame { aspect-ratio: 9/16; max-height: 85vh; }
+    .glass-panel { background: rgba(17, 24, 39, 0.75); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.08); }
+    .urdu-font { font-family: 'Noto Nastaliq Urdu', serif; line-height: 2.2; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+  </style>
+</head>
+<body class="min-h-screen p-4 md:p-8 flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="max-w-7xl mx-auto w-full flex items-center justify-between mb-8 pb-4 border-b border-gray-800">
+    <div class="flex items-center space-x-4">
+      <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center font-bold text-gray-950 text-xl shadow-lg shadow-amber-500/20">Z</div>
+      <div>
+        <h1 class="text-xl font-bold tracking-tight flex items-center gap-2">
+          <span class="gold-text">ZAYVORA AI REELS STUDIO</span>
+          <span class="text-xs bg-amber-500/10 text-amber-400 border border-amber-500/30 px-2 py-0.5 rounded-full font-semibold">Dr. Irfan Ashraf (B.U.M.S.)</span>
+        </h1>
+        <p class="text-xs text-gray-400">Official Social Media & Telemedicine Video Production Engine • 100% Positive & Dignified Edition</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/rx" target="_blank" class="text-xs bg-gray-800 hover:bg-gray-700 px-3 py-1.5 rounded-lg border border-gray-700 text-gray-300">View Rx Slip</a>
+      <a href="/app.html" target="_blank" class="text-xs gold-gradient text-gray-950 font-semibold px-4 py-1.5 rounded-lg shadow-md hover:opacity-95">Open Clinical OS</a>
+    </div>
+  </header>
+
+  <!-- Main Studio Layout -->
+  <main class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    
+    <!-- Left Column: 9:16 Video Player Simulator -->
+    <div class="lg:col-span-5 flex flex-col items-center">
+      <div class="reel-frame w-full max-w-[340px] relative rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/30 bg-black group">
+        <!-- AI Doctor Portrait -->
+        <img id="avatar-img" src="/ai_doctor_avatar.jpg" alt="Hakeem Dr. Irfan Ashraf" class="w-full h-full object-cover">
+        
+        <!-- Subtle Vignette & Gradient Overlays -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30 pointer-events-none"></div>
+
+        <!-- Top Badges -->
+        <div class="absolute top-4 left-4 right-4 flex justify-between items-center z-10">
+          <div class="flex items-center gap-2 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full border border-white/10">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-[11px] font-medium text-gray-200">Dr. Irfan Ashraf (B.U.M.S.) | Founder & CMO</span>
+          </div>
+          <span class="text-[11px] font-bold text-amber-400 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/40">9:16 4K</span>
+        </div>
+
+        <!-- Dynamic Animated Teleprompter On-Screen Overlay -->
+        <div class="absolute bottom-16 left-4 right-4 z-10 text-center">
+          <div id="reel-big-tag" class="inline-block bg-amber-500 text-gray-950 font-black text-sm uppercase px-3 py-1 rounded-lg mb-2 shadow-lg tracking-wider transform -rotate-1">
+            Pairon Mein Jalan? 🔥
+          </div>
+          <div id="reel-caption-box" class="bg-black/70 backdrop-blur-md p-3 rounded-xl border border-white/10 text-xs text-yellow-300 font-semibold leading-relaxed shadow-lg">
+            "Agar aapke pairon mein aag jaisi jalan aur gas rehti hai... toh masla guptang mein nahi, JIGAR mein hai!"
+          </div>
+        </div>
+
+        <!-- Bottom Audio Wave bar -->
+        <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between z-10 text-[10px] text-gray-400">
+          <div class="flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5 text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M18 3a1 1 0 00-1.196-.98l-10 2A1 1 0 006 5v9.114A4.369 4.369 0 005 14c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V7.82l8-1.6v5.894A4.37 4.37 0 0015 12c-1.657 0-3 .895-3 2s1.343 2 3 2 3-.895 3-2V3z"></path></svg>
+            <span>ElevenLabs: Hakeem Dr. Irfan Ashraf (Deep Calm)</span>
+          </div>
+          <span id="script-timer" class="font-mono text-amber-400">00:42s</span>
+        </div>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="flex items-center gap-3 mt-4 w-full max-w-[340px]">
+        <button onclick="playSpeechPreview()" class="flex-1 py-2.5 px-4 rounded-xl gold-gradient text-gray-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg hover:brightness-110 active:scale-95 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"></path></svg>
+          Preview Speech Voice
+        </button>
+        <a href="/ai_doctor_avatar.jpg" download="Hakeem_Dr_Irfan_Ashraf_Avatar.jpg" class="py-2.5 px-4 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 font-semibold text-xs border border-gray-700 flex items-center justify-center gap-1.5 transition">
+          <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+          Avatar
+        </a>
+      </div>
+    </div>
+
+    <!-- Right Column: Interactive Script Selector & Teleprompter -->
+    <div class="lg:col-span-7 flex flex-col gap-6">
+      
+      <!-- Script Navigation Tabs -->
+      <div class="glass-panel p-4 rounded-2xl flex flex-wrap gap-2">
+        <button onclick="selectScript(0)" id="tab-0" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-gray-950 shadow-md">
+          ⚡ 1. Pairon Ki Jalan (20s)
+        </button>
+        <button onclick="selectScript(1)" id="tab-1" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 2. Semen Report (20s)
+        </button>
+        <button onclick="selectScript(2)" id="tab-2" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 3. Pumpkin Seeds (20s)
+        </button>
+        <button onclick="selectScript(3)" id="tab-3" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 4. 72 Din Ka Nizam (20s)
+        </button>
+        <button onclick="selectScript(4)" id="tab-4" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 5. Couple Conception (20s)
+        </button>
+        <button onclick="selectScript(5)" id="tab-5" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 6. Stick Sachet (20s)
+        </button>
+        <button onclick="selectScript(6)" id="tab-6" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 7. Fatty Liver (20s)
+        </button>
+        <button onclick="selectScript(7)" id="tab-7" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 8. PCOD & Egg (20s)
+        </button>
+        <button onclick="selectScript(8)" id="tab-8" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 9. Acidity Hal (20s)
+        </button>
+        <button onclick="selectScript(9)" id="tab-9" class="script-tab px-3 py-1.5 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700">
+          ⚡ 10. Uric Acid (20s)
+        </button>
+      </div>
+
+      <!-- Script Teleprompter Card -->
+      <div class="glass-panel p-6 rounded-2xl border border-gray-800 relative">
+        <div class="flex items-center justify-between pb-4 mb-4 border-b border-gray-800">
+          <div>
+            <h3 id="script-title" class="text-base font-bold text-amber-400">Reel 1: Pairon Ki Jalan + Low Sperm Count</h3>
+            <p id="script-meta" class="text-xs text-gray-400">Duration: 45s | Target: 25-45M Men with Su-e-Mizaj Har</p>
+          </div>
+          <button onclick="copyCurrentScript()" class="text-xs bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/30 px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+            <span id="copy-btn-text">Copy Voice Script</span>
+          </button>
+        </div>
+
+        <!-- Teleprompter Flow -->
+        <div id="teleprompter-content" class="space-y-4 max-h-[380px] overflow-y-auto pr-2 text-sm leading-relaxed">
+          <!-- Dynamically Injected -->
+        </div>
+      </div>
+
+      <!-- 3-Step Fast Production Pipeline Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="glass-panel p-4 rounded-xl border border-gray-800">
+          <div class="text-amber-400 font-bold text-xs mb-1 flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[10px]">1</span>
+            ElevenLabs.io
+          </div>
+          <p class="text-[11px] text-gray-400 mb-2">Paste script & generate deep, soothing Urdu/Hindi doctor voiceover MP3.</p>
+          <span class="text-[10px] text-emerald-400 font-medium">Takes: 30 seconds</span>
+        </div>
+        <div class="glass-panel p-4 rounded-xl border border-gray-800">
+          <div class="text-amber-400 font-bold text-xs mb-1 flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[10px]">2</span>
+            HeyGen.com
+          </div>
+          <p class="text-[11px] text-gray-400 mb-2">Upload Hakeem Dr. Irfan Ashraf avatar + ElevenLabs MP3. Generates 4K talking head.</p>
+          <span class="text-[10px] text-emerald-400 font-medium">Takes: 90 seconds</span>
+        </div>
+        <div class="glass-panel p-4 rounded-xl border border-gray-800">
+          <div class="text-amber-400 font-bold text-xs mb-1 flex items-center gap-1.5">
+            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-[10px]">3</span>
+            CapCut (Free)
+          </div>
+          <p class="text-[11px] text-gray-400 mb-2">Auto-generate bilingual bold yellow captions + add whoosh sound effects.</p>
+          <span class="text-[10px] text-emerald-400 font-medium">Ready to Post!</span>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="max-w-7xl mx-auto w-full text-center text-xs text-gray-500 mt-8 pt-4 border-t border-gray-900">
+    ZAYVORA Health OS © 2026 • Zero-False-Claim Certified • Autonomous Phyto-Pharmaceutical Intelligence Engine
+  </footer>
+
+  <script>
+    const SCRIPTS = [
+      {
+        title: "⚡ 1. Pairon Ki Jalan & Sperm Count (20s)",
+        tag: "Pairon Mein Jalan? 🔥",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Agar pairon ke talwon mein jalan rehti hai aur sperm count kam hai...",
+        fullVoiceText: "Agar pairon ke talwon mein jalan rehti hai aur sperm count kam hai, toh samajhiye jigar ko thandak chahiye. Tibb mein jigar motadil hone se oxidative stress kam hota hai aur sperms qudrati taur par grow karte hain. Free consultation ke liye bio dekhein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Agar pairon ke talwon mein jalan rehti hai aur sperm count kam hai, toh samajhiye jigar ko thandak chahiye." },
+          { time: "00:06 - 00:13", tag: "SCIENCE", text: "Tibb mein jigar motadil hone se oxidative stress kam hota hai aur sperms qudrati taur par grow karte hain." },
+          { time: "00:14 - 00:17", tag: "CTA", text: "Free consultation ke liye bio dekhein!" }
+        ]
+      },
+      {
+        title: "⚡ 2. Semen Report Kaise Padhein? (20s)",
+        tag: "Report Check 📊",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Apni semen analysis report mein sirf do ahem cheezein dekhein...",
+        fullVoiceText: "Apni semen analysis report mein sirf do ahem cheezein dekhein: Sperm count kam az kam pandrah million hona chahiye, aur active progressive motility battees percent se zyada honi chahiye. Agar aapke numbers kam hain, toh report humein WhatsApp karein, hum guide karenge!",
+        blocks: [
+          { time: "00:00 - 00:04", tag: "HOOK", text: "Apni semen analysis report mein sirf do ahem cheezein dekhein:" },
+          { time: "00:05 - 00:12", tag: "CRITERIA", text: "Sperm count kam az kam 15 million hona chahiye, aur active progressive motility 32% se zyada honi chahiye." },
+          { time: "00:13 - 00:17", tag: "CTA", text: "Agar aapke numbers kam hain, toh report humein WhatsApp karein, hum guide karenge!" }
+        ]
+      },
+      {
+        title: "⚡ 3. Kadoo Ke Beej (Pumpkin Seeds) (20s)",
+        tag: "Pumpkin Seeds 🎃",
+        duration: "00:18s",
+        meta: "Words: 41 | Duration: ~18s (Fits 20s video)",
+        captionSnippet: "Kadoo ke beej mardana vitality ke liye qudrat ka anmol tohfa hain...",
+        fullVoiceText: "Kadoo ke beej mardana vitality ke liye qudrat ka anmol tohfa hain. Rozana ek chamach kache beej raat ko paani mein bhigoyen aur subah chaba kar khayein. Inka natural zinc testosterone ko qudrati taur par boost karega. Ekkis din aazmaiye aur farq dekhiye!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Kadoo ke beej mardana vitality ke liye qudrat ka anmol tohfa hain." },
+          { time: "00:06 - 00:13", tag: "DIET METHOD", text: "Rozana ek chamach kache beej raat ko paani mein bhigoyen aur subah chaba kar khayein. Inka natural zinc testosterone ko qudrati taur par boost karega." },
+          { time: "00:14 - 00:18", tag: "CTA", text: "Ekkis din aazmaiye aur farq dekhiye!" }
+        ]
+      },
+      {
+        title: "⚡ 4. 72 Din Ka Qudrati Nizam (20s)",
+        tag: "72 Din Ka Cycle ⏳",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Ek naye sperm cell ko mature hone mein pure 72 din lagte hain...",
+        fullVoiceText: "Kya aap jaante hain ek naye sperm cell ko mature hone mein pure bahattar din lagte hain? Qudrat ke is nizam ko samajhiye aur jism ko teen mahine ka waqt dein. ZAYVORA ke ninety-day evidence-based protocol ke liye bio mein connect karein!",
+        blocks: [
+          { time: "00:00 - 00:06", tag: "HOOK", text: "Kya aap jaante hain ek naye sperm cell ko mature hone mein pure 72 din lagte hain?" },
+          { time: "00:07 - 00:12", tag: "BIOLOGY", text: "Qudrat ke is nizam ko samajhiye aur jism ko teen mahine ka waqt dein." },
+          { time: "00:13 - 00:17", tag: "CTA", text: "ZAYVORA ke 90-day evidence-based protocol ke liye bio mein connect karein!" }
+        ]
+      },
+      {
+        title: "⚡ 5. Couple Conception (Miyan-Biwi) (20s)",
+        tag: "Couple Concept 👫",
+        duration: "00:18s",
+        meta: "Words: 41 | Duration: ~18s (Fits 20s video)",
+        captionSnippet: "Aulad ki khwahish miyan aur biwi dono ka sanjha khwab hai...",
+        fullVoiceText: "Aulad ki khwahish miyan aur biwi dono ka sanjha khwab hai. Mard ke sperm count ke sath jab biwi ki ovulatory cycle ek sath sync hoti hai, toh natural pregnancy ke chances do-guna ho jate hain. ZAYVORA Dual Conception Kit explore karne ke liye bio dekhein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Aulad ki khwahish miyan aur biwi dono ka sanjha khwab hai." },
+          { time: "00:06 - 00:13", tag: "SYNERGY", text: "Mard ke sperm count ke sath jab biwi ki ovulatory cycle ek sath sync hoti hai, toh natural pregnancy ke chances do-guna ho jate hain." },
+          { time: "00:14 - 00:18", tag: "CTA", text: "ZAYVORA Dual Conception Kit explore karne ke liye bio dekhein!" }
+        ]
+      },
+      {
+        title: "⚡ 6. Unani Hikmat + Bio-Technology (20s)",
+        tag: "Hikmat + Tech 🚀",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Salab Panja aur Arad Khurma sadiyon se vitality ka raaz rahe hain...",
+        fullVoiceText: "Salab Panja aur Arad Khurma sadiyon se vitality ka raaz rahe hain. Jab inko modern zero-sugar stick sachet aur BioPerine ke sath liya jaye, toh yeh chaar guna zyada tezi se jazb hote hain. ZAYVORA thirty-day therapy box explore karne ke liye bio check karein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HERITAGE", text: "Salab Panja aur Arad Khurma sadiyon se vitality ka raaz rahe hain." },
+          { time: "00:06 - 00:12", tag: "INNOVATION", text: "Jab inko modern zero-sugar stick sachet aur BioPerine ke sath liya jaye, toh yeh 4 guna zyada tezi se jazb hote hain." },
+          { time: "00:13 - 00:17", tag: "CTA", text: "ZAYVORA 30-Day Therapy Box explore karne ke liye bio check karein!" }
+        ]
+      },
+      {
+        title: "⚡ 7. Fatty Liver Ka Subah Ka Nuskha (20s)",
+        tag: "Fatty Liver 🥩",
+        duration: "00:18s",
+        meta: "Words: 41 | Duration: ~18s (Fits 20s video)",
+        captionSnippet: "Khana khate hi pait phool jata hai aur liver par charbi hai?",
+        fullVoiceText: "Khana khate hi pait phool jata hai aur liver par charbi hai? Rozana subah gungune paani mein aadha neembu aur chauthai chamach haldi piyein. Yeh jigar se fat cells saaf karne mein madad karta hai. Yeh video save karein aur rozana aazmaiye!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Khana khate hi pait phool jata hai aur liver par charbi hai?" },
+          { time: "00:06 - 00:13", tag: "REMEDY", text: "Rozana subah gungune paani mein aadha neembu aur chauthai chamach haldi piyein. Yeh jigar se fat cells saaf karne mein madad karta hai." },
+          { time: "00:14 - 00:18", tag: "CTA", text: "Yeh video save karein aur rozana aazmaiye!" }
+        ]
+      },
+      {
+        title: "⚡ 8. PCOD & Egg Quality (Khawateen) (20s)",
+        tag: "PCOD & Ovulation 🌸",
+        duration: "00:18s",
+        meta: "Words: 41 | Duration: ~18s (Fits 20s video)",
+        captionSnippet: "Periods irregular hain aur anda sahi nahi ban raha?",
+        fullVoiceText: "Periods irregular hain aur anda sahi nahi ban raha? Meetha aur refined khurak kam karein, aur Shatavari wa Myo-Inositol se hormonal balance banayein. Ovulation qudrati taur par regular hogi. Apni pelvic ultrasound report free review karwane ke liye bio mein DM karein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Periods irregular hain aur anda nahi ban raha?" },
+          { time: "00:06 - 00:13", tag: "HORMONES", text: "Meetha aur refined khurak kam karein, aur Shatavari wa Myo-Inositol se hormonal balance banayein. Ovulation qudrati taur par regular hogi." },
+          { time: "00:14 - 00:18", tag: "CTA", text: "Apni pelvic ultrasound report free review karwane ke liye bio mein DM karein!" }
+        ]
+      },
+      {
+        title: "⚡ 9. Acidity Ka Qudrati Hal (20s)",
+        tag: "Acidity Se Nijaat 🌿",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Har waqt seenay mein jalan aur pait mein tezabiat rehti hai?",
+        fullVoiceText: "Har waqt seenay mein jalan aur pait mein tezabiat rehti hai? Khane ke foran baad paani peena chhoriye aur aadha chamach Saunf-Zeera chaba kar khayein. Pait ka hazma hamesha halka aur fresh rahega. Doston ke sath share karein aur follow karein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Har waqt seenay mein jalan aur pait mein tezabiat rehti hai?" },
+          { time: "00:06 - 00:12", tag: "GUT HEALTH", text: "Khane ke foran baad paani peena chhoriye aur aadha chamach Saunf-Zeera chaba kar khayein. Pait ka hazma hamesha halka aur fresh rahega." },
+          { time: "00:13 - 00:17", tag: "CTA", text: "Doston ke sath share karein aur follow karein!" }
+        ]
+      },
+      {
+        title: "⚡ 10. Uric Acid & Edi Ka Dard (20s)",
+        tag: "Uric Acid Relief 🦴",
+        duration: "00:17s",
+        meta: "Words: 40 | Duration: ~17s (Fits 20s video)",
+        captionSnippet: "Subah uthte hi zameen par pair rakhte waqt edi mein dard hota hai?",
+        fullVoiceText: "Subah uthte hi zameen par pair rakhte waqt edi mein dard hota hai? Yeh high uric acid ki alamat hai. Rozana teen litre paani piyein aur ek chamach seb ka sirka lein. Crystals naturally dissolve honge. Test report review ke liye connect karein!",
+        blocks: [
+          { time: "00:00 - 00:05", tag: "HOOK", text: "Subah uthte hi zameen par pair rakhte waqt edi mein dard hota hai? Yeh high uric acid ki alamat hai." },
+          { time: "00:06 - 00:12", tag: "ACTION", text: "Rozana teen litre paani piyein aur ek chamach seb ka sirka lein. Crystals naturally dissolve honge." },
+          { time: "00:13 - 00:17", tag: "CTA", text: "Test report review ke liye connect karein!" }
+        ]
+      }
+    ];
+
+    let currentScriptIdx = 0;
+
+    function renderScript() {
+      const s = SCRIPTS[currentScriptIdx];
+      document.getElementById('script-title').innerText = s.title;
+      document.getElementById('script-meta').innerText = s.meta;
+      document.getElementById('script-timer').innerText = s.duration;
+      document.getElementById('reel-big-tag').innerText = s.tag;
+      document.getElementById('reel-caption-box').innerText = s.captionSnippet;
+
+      let html = '';
+      s.blocks.forEach((b, i) => {
+        html += `
+          <div class="p-3.5 rounded-xl bg-gray-900/60 border border-gray-800 hover:border-amber-500/40 transition">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[10px] font-bold text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30 font-mono">${b.time}</span>
+              <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">${b.tag}</span>
+            </div>
+            <p class="text-xs text-gray-200 leading-relaxed font-medium">${b.text}</p>
+          </div>
+        `;
+      });
+      document.getElementById('teleprompter-content').innerHTML = html;
+
+      // Update Tab Styles
+      document.querySelectorAll('.script-tab').forEach((tab, i) => {
+        if (i === currentScriptIdx) {
+          tab.className = "script-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-gray-950 shadow-md";
+        } else {
+          tab.className = "script-tab px-3.5 py-2 rounded-xl text-xs font-semibold bg-gray-800 text-gray-300 hover:bg-gray-700";
+        }
+      });
+    }
+
+    function selectScript(idx) {
+      currentScriptIdx = idx;
+      renderScript();
+    }
+
+    function copyCurrentScript() {
+      const s = SCRIPTS[currentScriptIdx];
+      navigator.clipboard.writeText(s.fullVoiceText).then(() => {
+        const btn = document.getElementById('copy-btn-text');
+        btn.innerText = "Copied to Clipboard! ✓";
+        setTimeout(() => { btn.innerText = "Copy Voice Script"; }, 2000);
+      });
+    }
+
+    function playSpeechPreview() {
+      const s = SCRIPTS[currentScriptIdx];
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(s.blocks[0].text);
+        utterance.rate = 0.95;
+        utterance.pitch = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Speech synthesis not supported on this browser.");
+      }
+    }
+
+    // Initialize
+    renderScript();
+  </script>
+</body>
+</html>

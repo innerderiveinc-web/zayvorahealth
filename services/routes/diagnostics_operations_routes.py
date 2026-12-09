@@ -59,6 +59,38 @@ def handle_operations_diagnostics_get(handler: Any, path: str, query_params: Dic
         handler._send_json({"ok": True, "canonical_id": c_id, "audience": aud, "term": term})
         return True
 
+    # ── 1,593 Standard CCRUM Unani Clinical Terminology Live Search ──────
+    if path in ("/api/v1/clinical/terms", "/api/v1/terminology/search", "/api/v1/diagnoses/search"):
+        q_raw = query_params.get("q", query_params.get("query", [""]))[0].strip()
+        limit_val = min(int(query_params.get("limit", [15])[0]), 50)
+        results = []
+        if q_raw:
+            with srv.get_db() as conn:
+                cur = conn.cursor()
+                param = f"%{q_raw}%"
+                cur.execute("""
+                    SELECT uma_code, unani_term, english_equivalent, definition, source
+                    FROM unani_standard_terms
+                    WHERE unani_term LIKE ? OR english_equivalent LIKE ? OR definition LIKE ?
+                    ORDER BY 
+                        CASE 
+                            WHEN unani_term LIKE ? THEN 1
+                            WHEN english_equivalent LIKE ? THEN 2
+                            ELSE 3
+                        END
+                    LIMIT ?
+                """, (param, param, param, f"{q_raw}%", f"{q_raw}%", limit_val))
+                for r in cur.fetchall():
+                    results.append({
+                        "code": r[0],
+                        "unani": r[1],
+                        "english": r[2] or "",
+                        "definition": r[3] or "",
+                        "source": r[4] or "Standard Unani Medical Terminology (CCRUM / AYUSH)"
+                    })
+        handler._send_json({"ok": True, "query": q_raw, "count": len(results), "terms": results})
+        return True
+
 # ── Lab & Diagnostics OS (Service 2 & 5) ──────────────────────────────
     if path in ("/api/v1/diagnostics/reports", "/api/v1/labs/reports"):
         pat_id = query_params.get("patient_id", ["PAT-774901"])[0]

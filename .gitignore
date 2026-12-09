@@ -43,6 +43,7 @@ uploads/*
 
 # Confidential IP, Trade-Secret Formularies, BOMs & Patient Rx Slips
 private_vault/
+exports/
 cdmo-dossier.html
 matab-dossier.html
 dossier.html

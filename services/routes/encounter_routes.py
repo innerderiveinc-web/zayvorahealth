@@ -23,6 +23,7 @@ from datetime import datetime
 import hashlib
 import json
 import os
+import re
 import time
 from typing import Any, Dict
 import uuid
@@ -197,6 +198,257 @@ def handle_encounter_get(handler: Any, path: str, query_params: Dict[str, Any], 
         return True
 
     return False
+
+
+def build_hakeem_clinical_regimen(t, dominant_mizaj="Motadil", organ_axis="Integrative"):
+    t = (t or "").lower()
+    hasGastro = any(w in t for w in ['gas', 'nafakh', 'bloat', 'acid', 'hazm', 'pet kharab', 'pait', 'qabz', 'gerd', 'heartburn', 'dakar', 'tabkheer', 'qulanj', 'dyspep'])
+    hasMetabolic = any(w in t for w in ['overweight', 'motapa', 'wazan', 'belly', 'pait bada', 'pet bada', '89', '94', '80kg', '85kg', '90kg', 'fat', 'obese', 'obesity', 'lipid', 'cholesterol', 'fatty liver', 'jigar', 'sujan', 'puff', 'sugar', 'diabet', 'ziabetus'])
+    hasAndrology = any(w in t for w in ['timing', 'farig', 'farigh', 'surat', 'inzal', 'riqqat', 'mani', 'sex', 'tik', 'erect', 'ed', 'zof-e-bah', 'bah', 'namardi', 'sperm', 'oligo', 'azoosperm', 'mardana', 'shighra'])
+    hasNeuro = any(w in t for w in ['thakan', 'susti', 'kamzori', 'fatigue', 'letharg', 'stress', 'tensio', 'depress', 'anxi', 'insomnia', 'neend', 'sahar', 'headache', 'sar dard', 'sir dard', 'migraine', 'shaqeeqa', 'ghabrahat'])
+    hasRenal = any(w in t for w in ['peshab', 'urine', 'mutr', 'jalan', 'stone', 'pathri', 'hisat', 'kidney', 'gurda', 'blood', 'khoon', 'brown', 'hematuria', 'prostate', 'bph'])
+    hasMusculo = any(w in t for w in ['jod', 'joint', 'knee', 'ghutn', 'waja', 'mafasil', 'kamar', 'back pain', 'backache', 'lumbago', 'lumbar', 'sciatica', 'disc', 'bazu', 'shoulder', 'cervical', 'stiff', 'gout', 'niqras'])
+    hasGynec = any(w in t for w in ['pcos', 'period', 'menses', 'haiz', 'tams', 'sailan', 'likoria', 'safed pani', 'uterus', 'reham', 'bleeding', 'istihaza'])
+    hasRespiratory = any(w in t for w in ['khansi', 'cough', 'dama', 'asthma', 'zeeq', 'balgham', 'saans', 'breath', 'wheez', 'cold', 'nazla', 'zukam'])
+    hasSkin = any(w in t for w in ['skin', 'jild', 'khujli', 'rash', 'itch', 'eczema', 'psoriasis', 'quba', 'allergy', 'daag', 'baras', 'vitiligo', 'acne', 'pimple'])
+    hasCardio = any(w in t for w in ['bp', 'high bp', 'blood pressure', 'zaght', 'hypertens', 'palpitat', 'dhadkan', 'qalb'])
+
+    meds = []
+    parhez = []
+
+    if hasMetabolic:
+        meds.append({
+            'name': 'Arq Zeera + Arq Kasni + Safoof Muhazzil (عرق زیرہ + عرق کاسنی + سفوف مہزل)',
+            'form': 'Arqiat + Safoof',
+            'strength': '50ml + 50ml + 3g',
+            'frequency': 'OD (Morning Nahar 6:30 AM)',
+            'morning': '50ml + 50ml + 3g',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'In 1/2 cup warm water (خالی پیٹ نیم گرم پانی میں)',
+            'axis': 'Metabolic & Hepatic (Belly Fat Reduction)',
+            'track': 'SELF_NUSKHA',
+            'notes': 'Visceral fat burn, aromatase inhibition, restores liver insulin sensitivity'
+        })
+        parhez.append('Cheeni, bakery, cold drinks, sweets, maida aur taley hue pakwaan bilkul band.')
+    elif hasRenal and any(w in t for w in ['blood', 'khoon', 'stone', 'pathri', 'brown']):
+        meds.append({
+            'name': 'Sharbat Anjabar + Kushta Hajr-ul-Yahood (شربت انجبار + کشتہ حجر الیہود)',
+            'form': 'Sharbat + Kushta',
+            'strength': '25ml + 250mg',
+            'frequency': 'OD (Morning Nahar)',
+            'morning': '25ml + 250mg',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'In 1/2 glass lukewarm water',
+            'axis': 'Renal Lithotriptic & Styptic Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Habis-ud-Dam wa Mufattit-e-Hisat (Micro-calculi fragmentation & capillary seal)'
+        })
+        parhez.append('Tamatar, palak, chaulai, gosht aur beej wali ashya se parhez. 3-4L paani.')
+    elif hasSkin:
+        meds.append({
+            'name': 'Sharbat Unnab + Arq Shahtarra (شربت عناب + عرق شاہترہ)',
+            'form': 'Sharbat + Arq',
+            'strength': '20ml + 50ml',
+            'frequency': 'OD (Morning Nahar)',
+            'morning': '20ml + 50ml',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'Fresh water',
+            'axis': 'Dermatologic & Blood Purification Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Musaffi-e-Dam (Cools heated blood, stops pruritus & cleanses skin humors)'
+        })
+        parhez.append('Anda, machli, garam masale, gud aur baasi khane se parhez.')
+
+    if hasNeuro or hasAndrology:
+        meds.append({
+            'name': 'Hab-e-Jadwar (1 Goli) + Kushta Nuqra (60mg) (حب جدوار + کشتہ نقرہ)',
+            'form': 'Habb + Kushta',
+            'strength': '1 Goli + 60mg',
+            'frequency': 'OD (Post-Breakfast 30m)',
+            'morning': '1 Goli + 60mg',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'With lukewarm water or skimmed milk (نیم گرم پانی یا بغیر ملائی دودھ)',
+            'axis': 'Neuro-cardiac Vitality (Quwwat-e-Qalb o Asab)',
+            'track': 'QARABADEEN',
+            'notes': 'Neuro-cardiac vitality, dopaminergic drive, eradicates chronic fatigue & weakness'
+        })
+        parhez.append('Subah taza dhoop me 35 min walk karein, raat ko der se na soyein.')
+    elif hasMusculo:
+        meds.append({
+            'name': 'Habbe Asgand (حب اسگند / हब्बे असगंद)',
+            'form': 'Habb (Tablet)',
+            'strength': '2 Tabs Morning',
+            'frequency': 'OD (Post-Breakfast)',
+            'morning': '2 Tablets',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'Neem garam doodh ya paani',
+            'axis': 'Musculoskeletal Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Musakkin-e-Waja wa Muhallil-e-Warm (Reduces joint stiffness & chronic inflammatory pain)'
+        })
+        parhez.append('Chawal, dahi, thanda paani aur baasi khane se sakht parhez.')
+    elif hasCardio:
+        meds.append({
+            'name': 'Habbe Asrol / Asrafee (حب اسرول)',
+            'form': 'Habb',
+            'strength': '1 Tab Morning',
+            'frequency': 'OD (Morning)',
+            'morning': '1 Tab',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'Fresh water',
+            'axis': 'Cardiovascular Tone Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Tadeel-e-Zaght-ud-Dam (Soothes vascular tension & normalizes arterial blood pressure)'
+        })
+        parhez.append('Namak (salt) kam karein, tez mirch masale aur tanaav se bachein.')
+
+    if hasGastro or hasMetabolic:
+        meds.append({
+            'name': 'Jawarish Jalinoos (Sugar-Controlled Gastro-Tonic) (جوارش جالینوس)',
+            'form': 'Jawarish',
+            'strength': '3g Post-Lunch',
+            'frequency': 'OD (Dopahar khane baad)',
+            'morning': '—',
+            'noon': '3g',
+            'night': '—',
+            'anupan': 'With fresh water (تازہ پانی)',
+            'axis': 'Gastrointestinal & Pelvic Autonomic Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Relieves gastric bloating, gas distension, tones pelvic and bladder autonomic nerves'
+        })
+        parhez.append('Khane ke foran baad paani peena mana hai; kam se kam 45 minute baad piyein.')
+
+    if hasAndrology:
+        meds.append({
+            'name': 'Safoof Mughalliz Khas (Zero Added Sugar Formula) (سفوف مغلظ خاص)',
+            'form': 'Safoof',
+            'strength': '5g Evening (5:00 PM)',
+            'frequency': 'OD (Asr - Empty Stomach)',
+            'morning': '—',
+            'noon': '—',
+            'night': '5g (at 5:00 PM)',
+            'anupan': 'With 1/2 glass skimmed milk/water',
+            'axis': 'Neuro-Andrological (Seminal Density Axis)',
+            'track': 'SELF_NUSKHA',
+            'notes': 'Taghleez-e-Mani, desensitizes dorsal penile hypersensitivity, boosts duration & control'
+        })
+        meds.append({
+            'name': "Qurs Kushta Qala'i (1 Tab) + Hab-e-Mumsik Sur'at (1 Goli) (قرص کشتہ قلعی + حب ممسک سرعت)",
+            'form': 'Tablet + Habb',
+            'strength': '1 Tab + 1 Goli',
+            'frequency': 'OD (Bedtime 9:30 PM)',
+            'morning': '—',
+            'noon': '—',
+            'night': '1 Tab + 1 Goli (Khane ke 2 hr baad)',
+            'anupan': 'With lukewarm water (نیم گرم پانی کے ساتھ)',
+            'axis': 'Andrological Ejaculatory Control Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Quwwat-e-Mamsika (ejaculatory control reflex), firm rigidity & long lasting performance'
+        })
+        meds.append({
+            'name': 'Tila Muqawwi Khas (Local Vascular Oil Blend) (طلاء مقوی خاص)',
+            'form': 'Tila (Topical Oil)',
+            'strength': '5-6 Drops',
+            'frequency': 'OD (Bedtime Local Application)',
+            'morning': '—',
+            'noon': '—',
+            'night': '5-6 Drops (Local External Application)',
+            'anupan': 'Gentle massage on penile shaft (exclude glans)',
+            'axis': 'Cavernous Vascular & Micro-circulation Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Stimulates cavernous micro-circulation, nitric oxide release & erection firmness'
+        })
+        parhez.append('Kegel Exercise: Rozana 15 min subah/shaam pelvic floor nason ko contract & relax karein.')
+    elif hasMusculo:
+        meds.append({
+            'name': 'Majun Suranjan (معجون سرنجان / माजून सुरंजان)',
+            'form': 'Majun',
+            'strength': '5g at Bedtime',
+            'frequency': 'OD (Night)',
+            'morning': '—',
+            'noon': '—',
+            'night': '5g',
+            'anupan': 'Lukewarm water / Arq Gaozaban',
+            'axis': 'Musculoskeletal Neural Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Tanqiya-e-Mawad-e-Mafasil (Expels morbid cold humors from lumbosacral & joint cavities)'
+        })
+        meds.append({
+            'name': 'Roghan-e-Suranjan wa Babuna (روغن سرنجان و بابونہ)',
+            'form': 'Roghan (Oil)',
+            'strength': 'Hasb-e-Zaroorat',
+            'frequency': 'BD (Morning & Night)',
+            'morning': 'Local application',
+            'noon': '—',
+            'night': 'Warm gentle friction',
+            'anupan': 'External Dalk / Warm fomentation',
+            'axis': 'Musculoskeletal Local Liniment Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Musakkin-e-Waja (Rapidly penetrates fascia to relieve muscle spasm and nerve compression)'
+        })
+    elif hasSkin:
+        meds.append({
+            'name': 'Marham-e-Kafoori / Roghan Neem (مرہم کافوری)',
+            'form': 'Marham / Roghan',
+            'strength': 'Hasb-e-Zaroorat',
+            'frequency': 'BD',
+            'morning': 'Apply gently',
+            'noon': '—',
+            'night': 'Apply after wash',
+            'anupan': 'External use only',
+            'axis': 'Dermatological Barrier Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Anti-inflammatory, cools cutaneous burning & seals micro-fissures'
+        })
+
+    if not meds:
+        meds.append({
+            'name': 'Khamira Gaozaban Ambari Jawaharwala',
+            'form': 'Khamira',
+            'strength': '5g Morning',
+            'frequency': 'OD',
+            'morning': '5g',
+            'noon': '—',
+            'night': '—',
+            'anupan': 'Neem garam doodh ya paani',
+            'axis': 'Cardio-Neuro Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Vital adaptogen & constitutional strengthener'
+        })
+        meds.append({
+            'name': 'Jawarish Jalinoos',
+            'form': 'Jawarish',
+            'strength': '5g BD',
+            'frequency': 'BD',
+            'morning': '—',
+            'noon': '5g',
+            'night': '5g',
+            'anupan': 'Fresh water',
+            'axis': 'Gastro-Hepatic Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Tones visceral digestion & clears metabolic stagnation'
+        })
+        meds.append({
+            'name': 'Itrifal Ustukhuddus',
+            'form': 'Itrifal',
+            'strength': '5g at Bedtime',
+            'frequency': 'OD',
+            'morning': '—',
+            'noon': '—',
+            'night': '5g',
+            'anupan': 'Lukewarm water',
+            'axis': 'Cephalic-Digestive Axis',
+            'track': 'QARABADEEN',
+            'notes': 'Clears intracranial & gastrointestinal phlegmatic vapors'
+        })
+
+    return meds[:6], ' | '.join(parhez)
 
 
 def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any], body: Dict[str, Any]) -> bool:
@@ -816,6 +1068,22 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
             block_num = cur.lastrowid
             conn.commit()
 
+        proposed_regimen, dynamic_parhez = build_hakeem_clinical_regimen(chief_complaint, dominant_mizaj, organ_axis)
+
+        # Brain v2 Integration: Classical Citations, Badal, Herb-Drug Safety & Prognosis
+        import services.clinical_brain_v2 as brain_v2
+        for med in proposed_regimen:
+            med["classical_evidence"] = brain_v2.get_classical_evidence(med.get("name", ""))
+            badal_res = brain_v2.find_classical_badal(med.get("name", ""))
+            med["badal_alternatives"] = badal_res.get("alternatives", [])
+            med["has_badal"] = badal_res.get("has_badal", False)
+
+        wt_match = re.search(r'(\d{2,3})\s*(?:kg|kilo)', chief_complaint.lower())
+        patient_wt = float(wt_match.group(1)) if wt_match else 89.0
+
+        prognostic_twin = brain_v2.simulate_prognostic_recovery(chief_complaint, dominant_mizaj, [organ_axis], patient_wt)
+        herb_drug_audit = brain_v2.audit_herb_allopathy_safety(proposed_regimen, current_meds, chief_complaint)
+
         handler._send_json({
             "ok": True,
             "id": consult_id,
@@ -826,6 +1094,10 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
             "patientName": patient_name,
             "chief_complaint": chief_complaint,
             "organ_axis": organ_axis,
+            "proposed_regimen": proposed_regimen,
+            "dynamic_parhez": dynamic_parhez,
+            "herb_allopathy_safety": herb_drug_audit,
+            "prognostic_twin": prognostic_twin,
             "providerUsed": provider_used,
             "fallbackOccurred": fallback_occurred,
             "degradationLogs": degradation_logs,
@@ -905,6 +1177,76 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
             handler._send_json({"ok": True, "deep_rag_consult": brief})
         else:
             handler._send_error("Hakeem Sahab Deep RAG copilot engine unavailable.", status=503)
+        return True
+
+    # 12. Vision AI: Fahs-ul-Lisan (Tongue Vision Diagnostics)
+    if path in ("/api/v1/ai/vision/tongue", "/api/v1/hakeem/vision/tongue"):
+        import services.clinical_brain_v2 as brain_v2
+        img = body.get("image") or body.get("image_data") or body.get("image_base64") or body.get("description") or ""
+        features = body.get("features") or body.get("observed_features") or {}
+        analysis = brain_v2.analyze_tongue_vision(img, features)
+        handler._send_json({"ok": True, "analysis": analysis})
+        return True
+
+    # 13. Vision AI: Fahs-ul-Qarura (Urine Colorimetry & Sediments)
+    if path in ("/api/v1/ai/vision/urine", "/api/v1/hakeem/vision/urine"):
+        import services.clinical_brain_v2 as brain_v2
+        img = body.get("image") or body.get("image_data") or body.get("image_base64") or body.get("description") or ""
+        features = body.get("features") or body.get("observed_features") or {}
+        analysis = brain_v2.analyze_urine_vision(img, features)
+        handler._send_json({"ok": True, "analysis": analysis})
+        return True
+
+    # 14. Herb-Allopathy Interaction & Schedule E-1 Safety Sentinel
+    if path in ("/api/v1/ai/safety/audit", "/api/v1/hakeem/safety/audit"):
+        import services.clinical_brain_v2 as brain_v2
+        unani_meds = body.get("unani_medicines") or body.get("proposed_regimen") or []
+        allo_meds = body.get("allopathic_medications") or body.get("current_medications") or []
+        history = body.get("clinical_history") or body.get("chief_complaint") or ""
+        audit_res = brain_v2.audit_herb_allopathy_safety(unani_meds, allo_meds, history)
+        handler._send_json({"ok": True, "safety_audit": audit_res})
+        return True
+
+    # 15. Autonomous Badal-e-Adwiya Engine
+    if path in ("/api/v1/ai/badal", "/api/v1/hakeem/badal"):
+        import services.clinical_brain_v2 as brain_v2
+        med_name = body.get("medicine") or body.get("medicine_name") or body.get("dawa") or ""
+        badal_res = brain_v2.find_classical_badal(med_name)
+        handler._send_json({"ok": True, "badal_lookup": badal_res})
+        return True
+
+    # 16. Prognostic Digital Twin Recovery Simulator
+    if path in ("/api/v1/ai/prognosis", "/api/v1/hakeem/prognosis"):
+        import services.clinical_brain_v2 as brain_v2
+        cc = body.get("chief_complaint") or body.get("symptoms") or ""
+        mz = body.get("mizaj") or "Balghami"
+        ax = body.get("organ_axes") or ["Metabolic-Andrological"]
+        wt = float(body.get("weight_kg") or 89.0)
+        prog_res = brain_v2.simulate_prognostic_recovery(cc, mz, ax, wt)
+        handler._send_json({"ok": True, "prognostic_twin": prog_res})
+        return True
+
+    # 17. Ambient Voice Scribe Narrative Processor
+    if path in ("/api/v1/ai/scribe/process", "/api/v1/hakeem/scribe/process"):
+        import services.clinical_brain_v2 as brain_v2
+        transcript = body.get("transcript") or body.get("audio_text") or body.get("raw_dialogue") or ""
+        meta = body.get("patient_meta") or {}
+        scribe_res = brain_v2.process_ambient_scribe_narrative(transcript, meta)
+        if scribe_res.get("chief_complaint_distilled"):
+            regimen, parhez = build_hakeem_clinical_regimen(
+                scribe_res["chief_complaint_distilled"],
+                scribe_res["inferred_dominant_mizaj"],
+                scribe_res["primary_organ_axis"]
+            )
+            for m in regimen:
+                m["classical_evidence"] = brain_v2.get_classical_evidence(m.get("name", ""))
+                bad = brain_v2.find_classical_badal(m.get("name", ""))
+                m["badal_alternatives"] = bad.get("alternatives", [])
+                m["has_badal"] = bad.get("has_badal", False)
+            scribe_res["auto_composed_regimen"] = regimen
+            scribe_res["auto_composed_parhez"] = parhez
+
+        handler._send_json({"ok": True, "scribe_result": scribe_res})
         return True
 
     return False
