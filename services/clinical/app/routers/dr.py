@@ -3,15 +3,19 @@ ZAYVORA HEALTH™ — Disaster Recovery Router
 Provides endpoints for automated snapshot creation, backup verification, and RTO/RPO PITR health certification.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any, Optional
+from ..core.auth_dependency import CurrentUser, get_current_user
 from ..dr.backup_engine import DisasterRecoveryEngine
 
 router = APIRouter(prefix="/api/v1/dr", tags=["Disaster Recovery & PITR"])
 
 
 @router.post("/verify-snapshot", summary="Create and test-restore database snapshot")
-async def verify_snapshot(database_name: str = "zayvora_clinical"):
+async def verify_snapshot(
+    database_name: str = "zayvora_clinical",
+    current_user: CurrentUser = Depends(get_current_user),
+):
     snapshot = DisasterRecoveryEngine.create_and_verify_snapshot(database_name)
     return {
         "snapshot_id": snapshot.snapshot_id,
@@ -26,7 +30,7 @@ async def verify_snapshot(database_name: str = "zayvora_clinical"):
 
 
 @router.get("/pitr-health", summary="Verify Point-in-Time Recovery compliance (RTO < 1h, RPO < 5m)")
-async def get_pitr_health():
+async def get_pitr_health(current_user: CurrentUser = Depends(get_current_user)):
     cert = DisasterRecoveryEngine.verify_pitr_health()
     return {
         "certificate_id": cert.certificate_id,

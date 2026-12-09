@@ -4,6 +4,7 @@ import jwt
 from fastapi import Depends, HTTPException, Request
 
 from app.core.config import get_settings
+from app.core.database import set_rls_org_id
 
 
 class CurrentUser:
@@ -53,12 +54,14 @@ def get_current_user(request: Request) -> CurrentUser:
         payload = _decode_token(token)
     except Exception as exc:  # noqa: BLE001
         raise HTTPException(status_code=401, detail="Invalid or expired token") from exc
-    return CurrentUser(
+    user = CurrentUser(
         user_id=payload["sub"],
         organization_id=payload["org"],
         roles=list(payload.get("roles") or []),
         permissions=list(payload.get("permissions") or []),
     )
+    set_rls_org_id(user.organization_id)
+    return user
 
 
 def require_permission(permission_code: str):

@@ -11,8 +11,10 @@ import re
 from typing import Any, Dict, Optional
 
 try:
-    from fastapi import APIRouter, File, UploadFile, HTTPException
+    from fastapi import APIRouter, Depends, File, UploadFile, HTTPException
 except ImportError:
+    def Depends(dep):  # type: ignore
+        return dep
     class APIRouter:
         def __init__(self, *args, **kwargs): pass
         def post(self, *args, **kwargs): return lambda f: f
@@ -23,13 +25,17 @@ except ImportError:
             self.detail = detail
             super().__init__(f"{status_code}: {detail}")
 
+from app.core.auth_dependency import CurrentUser, get_current_user
 from app.core.ocr_pipeline import get_ocr_pipeline, detect_script_and_language
 
 router = APIRouter(prefix="/api/v1/zkb/ocr_vision", tags=["OCR Vision"])
 
 
 @router.post("/extract")
-async def extract_text(file: UploadFile = File(...)) -> Dict[str, Any]:
+async def extract_text(
+    file: UploadFile = File(...),
+    current_user: CurrentUser = Depends(get_current_user),
+) -> Dict[str, Any]:
     """Accepts an image file of manuscript or prescription, performs authentic image validation,
     and returns structured OCR text with detected script, language, and Unani clinical entities.
     """

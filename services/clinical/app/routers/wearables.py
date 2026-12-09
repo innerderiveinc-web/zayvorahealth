@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 import uuid
 from datetime import datetime, timezone
 from sqlalchemy.orm import Session
+from ..core.auth_dependency import CurrentUser, get_current_user
 from ..core.database import get_db
 from ..wearables.wearable_engine import (
     WearableSample,
@@ -36,7 +37,11 @@ class IngestSampleRequest(BaseModel):
 
 
 @router.post("/ingest", summary="Ingest time-series wearable sample block")
-async def ingest_wearable_sample(payload: IngestSampleRequest, db: Session = Depends(get_db)):
+async def ingest_wearable_sample(
+    payload: IngestSampleRequest,
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
     sample = WearableSample(
         sample_id=f"W-SMP-{uuid.uuid4().hex[:8].upper()}",
         patient_id=payload.patient_id,
@@ -76,7 +81,11 @@ async def ingest_wearable_sample(payload: IngestSampleRequest, db: Session = Dep
 
 
 @router.get("/patient/{patient_id}/summary", summary="Get 7-day rolling physiological baseline and anomalies")
-async def get_patient_wearable_summary(patient_id: str, db: Session = Depends(get_db)):
+async def get_patient_wearable_summary(
+    patient_id: str,
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
     summary = WearableIngestionEngine.compute_summary(patient_id, db=db)
     return {
         "patient_id": summary.patient_id,
@@ -129,7 +138,11 @@ class GoogleHealthConnectWebhookPayload(BaseModel):
 
 
 @router.post("/webhooks/apple-healthkit", summary="Direct webhook receiver for Apple HealthKit background delivery (Issue ENH-01)")
-async def apple_healthkit_webhook(payload: AppleHealthKitWebhookPayload, db: Session = Depends(get_db)):
+async def apple_healthkit_webhook(
+    payload: AppleHealthKitWebhookPayload,
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
     """
     Receives native Apple HealthKit background delivery payloads, normalizes HKQuantity types,
     and updates the patient's Unani autonomic functional reserves.
@@ -163,7 +176,11 @@ async def apple_healthkit_webhook(payload: AppleHealthKitWebhookPayload, db: Ses
 
 
 @router.post("/webhooks/google-health-connect", summary="Direct webhook receiver for Google Health Connect sync (Issue ENH-01)")
-async def google_health_connect_webhook(payload: GoogleHealthConnectWebhookPayload, db: Session = Depends(get_db)):
+async def google_health_connect_webhook(
+    payload: GoogleHealthConnectWebhookPayload,
+    db: Session = Depends(get_db),
+    current_user: CurrentUser = Depends(get_current_user),
+):
     """
     Receives Google Health Connect sync records, extracts physiological markers,
     and updates the continuous Unani health balance indices.

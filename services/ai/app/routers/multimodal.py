@@ -10,8 +10,9 @@ Provides REST endpoints for:
 from __future__ import annotations
 
 from typing import Dict, List, Optional, Any
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
+from ..core.auth_dependency import CurrentUser, get_current_user
 
 from app.multimodal.lab_report_extractor import (
     LabReportExtractor,
@@ -63,7 +64,10 @@ class PhysicalSignsRequest(BaseModel):
     response_model=LabReportExtractionResult,
     summary="Extract LOINC analytes and synthesize Unani humoral correlates",
 )
-async def extract_lab_report(payload: LabExtractionRequest) -> LabReportExtractionResult:
+async def extract_lab_report(
+    payload: LabExtractionRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+) -> LabReportExtractionResult:
     if not payload.text and not payload.measurements and not payload.document_base64:
         raise HTTPException(
             status_code=400,
@@ -96,7 +100,10 @@ async def extract_lab_report(payload: LabExtractionRequest) -> LabReportExtracti
     response_model=PhysicalSignsAnalysisResult,
     summary="Classify physical signs (tongue, skin) into Unani semiotic categories",
 )
-async def analyze_physical_signs(payload: PhysicalSignsRequest) -> PhysicalSignsAnalysisResult:
+async def analyze_physical_signs(
+    payload: PhysicalSignsRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+) -> PhysicalSignsAnalysisResult:
     if not payload.tongue_notes and not payload.skin_notes and not payload.pulse_notes and not payload.image_base64:
         raise HTTPException(
             status_code=400,

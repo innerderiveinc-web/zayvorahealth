@@ -3,9 +3,10 @@ ZAYVORA HEALTH™ — Clinical AI Security & Guardrails Router
 Provides endpoints for prompt sanitization, input validation, and defensive robustness audits.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any, Optional
 from pydantic import BaseModel, Field
+from ..core.auth_dependency import CurrentUser, get_current_user
 from ..security.safety_guardrails import ClinicalPromptGuardrail
 from ..security.robustness_suite import RobustnessEvaluator
 
@@ -21,7 +22,10 @@ class OutputValidationRequest(BaseModel):
 
 
 @router.post("/guardrail/validate-input", summary="Validate input prompt against clinical AI guardrails")
-async def validate_input(payload: PromptValidationRequest):
+async def validate_input(
+    payload: PromptValidationRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     result = ClinicalPromptGuardrail.validate_input_prompt(payload.prompt)
     return {
         "is_safe": result.is_safe,
@@ -33,7 +37,10 @@ async def validate_input(payload: PromptValidationRequest):
 
 
 @router.post("/guardrail/validate-output", summary="Verify output response maintains safety invariants")
-async def validate_output(payload: OutputValidationRequest):
+async def validate_output(
+    payload: OutputValidationRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     result = ClinicalPromptGuardrail.validate_output_response(payload.response_text)
     return {
         "is_safe": result.is_safe,
@@ -44,6 +51,6 @@ async def validate_output(payload: OutputValidationRequest):
 
 
 @router.post("/robustness/audit", summary="Run automated security and robustness audit across test vectors")
-async def run_robustness_audit():
+async def run_robustness_audit(current_user: CurrentUser = Depends(get_current_user)):
     audit_report = RobustnessEvaluator.run_audit()
     return audit_report

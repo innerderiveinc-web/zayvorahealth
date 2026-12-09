@@ -3,9 +3,10 @@ ZAYVORA HEALTH™ — Clinical AI Evaluation Lab Router
 Exposes endpoints for running Hakeem Sahab benchmarks and inspection of gold-standard cases.
 """
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import Dict, Any, List, Optional
 from pydantic import BaseModel, Field
+from ..core.auth_dependency import CurrentUser, get_current_user
 from ..evaluation.benchmark_cases import GOLD_STANDARD_BENCHMARK_CASES
 from ..evaluation.eval_engine import EvaluationEngine
 
@@ -24,7 +25,10 @@ class SuiteEvalRequest(BaseModel):
 
 
 @router.get("/cases", summary="List gold-standard classical Unani benchmark cases")
-async def list_benchmark_cases(category: Optional[str] = None):
+async def list_benchmark_cases(
+    category: Optional[str] = None,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     cases = GOLD_STANDARD_BENCHMARK_CASES
     if category:
         cases = [c for c in cases if category.lower() in c.category.lower()]
@@ -53,7 +57,10 @@ async def list_benchmark_cases(category: Optional[str] = None):
 
 
 @router.get("/cases/{case_id}", summary="Get specific benchmark case by ID")
-async def get_benchmark_case(case_id: str):
+async def get_benchmark_case(
+    case_id: str,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     case = next((c for c in GOLD_STANDARD_BENCHMARK_CASES if c.case_id == case_id), None)
     if not case:
         raise HTTPException(status_code=404, detail=f"Benchmark case '{case_id}' not found.")
@@ -76,7 +83,10 @@ async def get_benchmark_case(case_id: str):
 
 
 @router.post("/evaluate-case", summary="Evaluate a candidate clinical response against a benchmark case")
-async def evaluate_single_case(payload: SingleCaseEvalRequest):
+async def evaluate_single_case(
+    payload: SingleCaseEvalRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     case = next((c for c in GOLD_STANDARD_BENCHMARK_CASES if c.case_id == payload.case_id), None)
     if not case:
         raise HTTPException(status_code=404, detail=f"Benchmark case '{payload.case_id}' not found.")
@@ -121,6 +131,9 @@ async def evaluate_single_case(payload: SingleCaseEvalRequest):
 
 
 @router.post("/evaluate-suite", summary="Evaluate a candidate response suite across all benchmark cases")
-async def evaluate_suite(payload: SuiteEvalRequest):
+async def evaluate_suite(
+    payload: SuiteEvalRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     results = EvaluationEngine.evaluate_suite(payload.responses_by_case_id)
     return results

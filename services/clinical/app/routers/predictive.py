@@ -3,9 +3,10 @@ ZAYVORA HEALTH™ — Predictive Health & Relapse Forecaster Router
 Provides endpoints for calculating Intikas-e-Marad relapse risk and retrieving proactive alerts.
 """
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from typing import Dict, Any, Optional, List
 from pydantic import BaseModel, Field
+from ..core.auth_dependency import CurrentUser, get_current_user
 from ..predictive.relapse_forecaster import (
     PredictiveAssessmentInput,
     RelapseForecasterEngine,
@@ -28,7 +29,10 @@ class EvaluateRelapseRequest(BaseModel):
 
 
 @router.post("/evaluate-relapse", summary="Calculate real-time relapse and deterioration risk")
-async def evaluate_relapse(payload: EvaluateRelapseRequest):
+async def evaluate_relapse(
+    payload: EvaluateRelapseRequest,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     input_data = PredictiveAssessmentInput(
         patient_id=payload.patient_id,
         primary_unani_diagnosis=payload.primary_unani_diagnosis,
@@ -58,7 +62,10 @@ async def evaluate_relapse(payload: EvaluateRelapseRequest):
 
 
 @router.get("/patient/{patient_id}/alerts", summary="Get active proactive clinical alerts for patient")
-async def get_patient_alerts(patient_id: str):
+async def get_patient_alerts(
+    patient_id: str,
+    current_user: CurrentUser = Depends(get_current_user),
+):
     alerts = RelapseForecasterEngine.get_patient_alerts(patient_id)
     return [
         {
