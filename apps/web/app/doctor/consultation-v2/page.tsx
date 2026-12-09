@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { VIVIDCommandShell } from "@/components/VIVIDCommandShell";
 import {
   ConsultationV2Session,
   NarrativeLanguage,
@@ -148,6 +149,7 @@ export default function ConsultationDeskV2Page() {
   };
 
   return (
+    <VIVIDCommandShell title="Consultation Desk V2">
     <main className="min-h-screen bg-[#0A0F1D] text-slate-100 p-6 md:p-8 space-y-6">
       <header className="border-b border-slate-800 pb-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
         <div>
@@ -383,5 +385,6 @@ export default function ConsultationDeskV2Page() {
         </>
       )}
     </main>
+    </VIVIDCommandShell>
   );
 }

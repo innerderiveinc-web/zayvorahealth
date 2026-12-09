@@ -90,16 +90,16 @@ export default function ZayvoraHealthHomepage() {
             
             {/* Left Column: Heading & Core Clinical Access */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E8F5E9] border border-[#C8E6C9] text-xs font-semibold text-[#1B4332]">
-                <HealthcareIcon name="shield-check" className="w-4 h-4 text-[#2D6A4F]" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#153C30] border border-[#C7A66A]/50 text-xs font-semibold text-[#D4E98A]">
+                <HealthcareIcon name="shield-check" className="w-4 h-4 text-[#D4E98A]" />
                 <span>{HOMEPAGE_CONTENT.hero.eyebrow}</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl lg:text-5xl font-extrabold text-[#0F172A] tracking-tight leading-[1.15]">
+              <h1 className="font-display text-3xl sm:text-5xl lg:text-5xl font-bold text-[#153C30] tracking-tight leading-[1.15]">
                 {HOMEPAGE_CONTENT.hero.heading}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#475569] leading-relaxed max-w-2xl font-normal">
+              <p className="text-base sm:text-lg text-[#37434D] leading-relaxed max-w-2xl font-normal">
                 {HOMEPAGE_CONTENT.hero.subheading}
               </p>
 
@@ -107,51 +107,70 @@ export default function ZayvoraHealthHomepage() {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
                   href={HOMEPAGE_CONTENT.hero.primaryCta.href}
-                  className="px-6 py-3.5 rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white font-semibold text-sm shadow-sm hover:shadow transition duration-150 flex items-center gap-2"
+                  className="px-6 py-3.5 rounded-xl bg-[#153C30] hover:bg-[#07865E] text-white font-semibold text-sm shadow-sm hover:shadow transition duration-150 flex items-center gap-2"
                 >
-                  <HealthcareIcon name="calendar" className="w-4 h-4 text-[#A7F3D0]" />
+                  <HealthcareIcon name="calendar" className="w-4 h-4 text-[#D4E98A]" />
                   <span>{HOMEPAGE_CONTENT.hero.primaryCta.label}</span>
                 </Link>
 
                 <Link
                   href={HOMEPAGE_CONTENT.hero.secondaryCta.href}
-                  className="px-5 py-3.5 rounded-xl bg-white hover:bg-[#F8FAFC] text-[#1B4332] font-semibold text-sm border border-[#CBD5E1] transition shadow-sm"
+                  className="px-5 py-3.5 rounded-xl bg-white hover:bg-[#F6F1E7] text-[#153C30] font-semibold text-sm border border-[#DCD4C0] transition shadow-sm"
                 >
                   {HOMEPAGE_CONTENT.hero.secondaryCta.label}
                 </Link>
 
                 <Link
                   href={HOMEPAGE_CONTENT.hero.patientCta.href}
-                  className="px-4 py-3.5 rounded-xl text-[#334155] hover:text-[#1B4332] font-semibold text-sm flex items-center gap-1.5 transition"
+                  className="px-4 py-3.5 rounded-xl text-[#29342F] hover:text-[#07865E] font-semibold text-sm flex items-center gap-1.5 transition"
                 >
-                  <HealthcareIcon name="lock" className="w-4 h-4 text-[#2D6A4F]" />
+                  <HealthcareIcon name="lock" className="w-4 h-4 text-[#07865E]" />
                   <span>{HOMEPAGE_CONTENT.hero.patientCta.label}</span>
                 </Link>
               </div>
 
+              {/* Quick Ecosystem Access */}
+              <div className="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+                <Link href="/products" className="rounded-lg bg-white border border-[#DCD4C0] px-3 py-1.5 text-[#153C30] hover:border-[#07865E] transition">
+                  32 Formulations Store →
+                </Link>
+                <Link href="/quality/batch-verify" className="rounded-lg bg-white border border-[#DCD4C0] px-3 py-1.5 text-[#153C30] hover:border-[#07865E] transition">
+                  Batch QR Traceability →
+                </Link>
+                <Link href="/research/pharmacopoeia" className="rounded-lg bg-white border border-[#DCD4C0] px-3 py-1.5 text-[#153C30] hover:border-[#07865E] transition">
+                  Unani Pharmacopoeia →
+                </Link>
+              </div>
+
               {/* Clinical Trust & Emergency Guidance */}
-              <div className="pt-4 border-t border-[#E2E8F0] max-w-xl space-y-2">
-                <p className="text-xs text-[#64748B] leading-relaxed flex items-start gap-2">
-                  <HealthcareIcon name="shield-check" className="w-4 h-4 text-[#2D6A4F] shrink-0 mt-0.5" />
+              <div className="pt-4 border-t border-[#DCD4C0] max-w-xl space-y-2">
+                <p className="text-xs text-[#4A5952] leading-relaxed flex items-start gap-2">
+                  <HealthcareIcon name="shield-check" className="w-4 h-4 text-[#07865E] shrink-0 mt-0.5" />
                   <span>{HOMEPAGE_CONTENT.hero.trustStatement}</span>
                 </p>
               </div>
             </div>
 
-            {/* Right Column: Restrained Institutional Visual Card */}
+            {/* Right Column: ZAYVORA VIVID Botanical Editorial Card */}
             <div className="lg:col-span-5">
-              <div className="rounded-3xl bg-white border border-[#E2E8F0] p-6 shadow-xl space-y-5">
-                <div className="flex items-center justify-between border-b border-[#F1F5F9] pb-4">
+              <div className="rounded-3xl bg-white border border-[#DCD4C0] overflow-hidden shadow-xl">
+                <img
+                  src="/assets/vivid/botanical_hero.jpg"
+                  alt="ZAYVORA Classical Unani Botanical Editorial Still-Life"
+                  className="w-full h-48 object-cover"
+                />
+                <div className="p-6 space-y-5">
+                <div className="flex items-center justify-between border-b border-[#E8E1D1] pb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-11 h-11 rounded-2xl bg-[#E8F5E9] flex items-center justify-center text-[#1B4332]">
+                    <div className="w-11 h-11 rounded-2xl bg-[#F6F1E7] border border-[#DCD4C0] flex items-center justify-center text-[#153C30]">
                       <HealthcareIcon name="stethoscope" className="w-6 h-6" />
                     </div>
                     <div>
-                      <h3 className="text-sm font-bold text-[#0F172A]">Individualized Consultation</h3>
-                      <p className="text-xs text-[#64748B]">ZAYVORA Matab™ Clinical Model</p>
+                      <h3 className="text-sm font-bold text-[#153C30]">Individualized Consultation</h3>
+                      <p className="text-xs text-[#4A5952]">ZAYVORA Matab™ Clinical Model</p>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F5E9] text-[#1B4332]">
+                  <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#153C30] text-[#D4E98A]">
                     NCISM Governed
                   </span>
                 </div>
@@ -188,11 +207,12 @@ export default function ZayvoraHealthHomepage() {
                 <div className="pt-2">
                   <Link
                     href="/book"
-                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#1B4332] hover:bg-[#2D6A4F] text-white text-xs font-semibold transition"
+                    className="w-full flex items-center justify-center gap-2 py-3 rounded-xl bg-[#153C30] hover:bg-[#07865E] text-white text-xs font-semibold transition"
                   >
                     <span>Schedule Clinical Consultation</span>
                     <HealthcareIcon name="arrow-right" className="w-3.5 h-3.5" />
                   </Link>
+                </div>
                 </div>
               </div>
             </div>

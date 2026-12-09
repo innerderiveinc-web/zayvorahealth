@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { VIVIDCommandShell } from "@/components/VIVIDCommandShell";
 import {
   MizajTemperamentItem,
   OrganAxisVersionsResponse,
@@ -70,6 +71,7 @@ export default function ClinicalIntelligenceHubPage() {
   const mizajCompletenessPct = Math.round((observedMizajParams / 48) * 100);
 
   return (
+    <VIVIDCommandShell title="Clinical Intelligence Hub">
     <main className="min-h-screen bg-[#0A0F1D] text-slate-100 p-6 md:p-8 space-y-6">
       <header className="border-b border-slate-800 pb-4">
         <p className="text-xs uppercase tracking-widest text-[#079E9A] font-semibold">
@@ -242,5 +244,6 @@ export default function ClinicalIntelligenceHubPage() {
         </div>
       </section>
     </main>
+    </VIVIDCommandShell>
   );
 }

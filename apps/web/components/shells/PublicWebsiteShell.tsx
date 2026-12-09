@@ -7,7 +7,7 @@ import { CookieConsentBanner } from "@/components/CookieConsentBanner";
 
 export function PublicWebsiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-[#FAFAF7] text-[#0F172A] antialiased selection:bg-[#2D6A4F] selection:text-white">
+    <div className="min-h-screen flex flex-col bg-[#F6F1E7] text-[#29342F] antialiased selection:bg-[#153C30] selection:text-[#F6F1E7]">
       <PublicHeader />
       <main className="flex-1">
         {children}
