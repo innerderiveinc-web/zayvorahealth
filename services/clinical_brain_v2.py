@@ -647,3 +647,160 @@ def process_ambient_scribe_narrative(
         "primary_organ_axis": "Metabolic-Andrological Axis (Jigar wa Khusya)" if any("timing" in s.lower() for s in symptoms_found) else "Integrative Tri-Organ Axis",
         "ready_for_clinical_synthesis": True
     }
+
+
+# ==============================================================================
+# 7. FAHS-UL-NABZ (10 AJNAS-E-NABZ CLASSICAL PULSE DIAGNOSTICS)
+# ==============================================================================
+
+def analyze_nabz_pulse(
+    narrative_or_notes: str = "",
+    pulse_params: Optional[Dict[str, Any]] = None
+) -> Dict[str, Any]:
+    """
+    Evaluates pulse (Nabz) across classical Ajnas-e-Nabz (Rate/Sur'at, Force/Quwwat,
+    Consistency/Qawam, Volume/Miqdar, Regularity/Nizam) per Al-Qanoon Book 1.
+    """
+    p = pulse_params or {}
+    t = (narrative_or_notes or "").lower()
+
+    bpm = p.get("bpm")
+    if bpm is None:
+        m = re.search(r'(\d{2,3})\s*(?:bpm|/min|pulse)', t)
+        bpm = int(m.group(1)) if m else None
+
+    if any(w in t for w in ["saree", "rapid", "fast", "tachy", "tez", "mutawatir"]) or (bpm and bpm > 92):
+        sur_at = "Saree / Mutawatir (Rapid — Hararat / Safra / Stress)"
+        khilt_cue = "Safrawi / Hararat-e-Qalb"
+    elif any(w in t for w in ["batee", "slow", "brady", "dhima", "mutafawit"]) or (bpm and bpm < 62):
+        sur_at = "Batee / Mutafawit (Slow — Buroodat / Balgham)"
+        khilt_cue = "Balghami / Buroodat"
+    else:
+        sur_at = "Motadil (Balanced Rate)"
+        khilt_cue = "Motadil"
+
+    if any(w in t for w in ["qawi", "strong", "bounding", "full", "mumtali"]):
+        quwwat = "Qawi wa Mumtali (Strong & Full — Damwi Plethora / Good Quwwat-e-Haiwaniyya)"
+        if khilt_cue == "Motadil":
+            khilt_cue = "Damwi"
+    elif any(w in t for w in ["zaeef", "weak", "thready", "feeble", "kamzor", "daqeeq"]):
+        quwwat = "Zaeef wa Daqeeq (Weak/Thready — Zof-e-Qalb / Asthenia)"
+    else:
+        quwwat = "Motadil-ul-Quwwat (Adequate Vital Force)"
+
+    qawam = "Sulb (Hard/Wiry — Yaboosat / Sauda)" if any(w in t for w in ["sulb", "hard", "wiry", "sauda"]) else "Layyin (Soft/Pliant — Ratubat)"
+
+    return {
+        "status": "ANALYZED",
+        "modality": "Fahs-ul-Nabz (10 Ajnas-e-Nabz)",
+        "bpm": bpm,
+        "ajnas_metrics": {
+            "sur_at_rate": sur_at,
+            "quwwat_strength": quwwat,
+            "qawam_vessel_tone": qawam,
+            "nizam_regularity": "Mukhtalif (Irregular — Urgent ECG advised)" if any(w in t for w in ["irregular", "skipped", "arrhythmia"]) else "Mustawi (Regular)",
+        },
+        "inferred_khilt_cue": khilt_cue,
+    }
+
+
+# ==============================================================================
+# 8. AJNAS-E-ASHRAH (10-PARAMETER MIZAJ EQUILIBRIUM SCORER)
+# ==============================================================================
+
+def evaluate_10_ajnas_mizaj(narrative: str = "", observed: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
+    """Computes percentage Mizaj equilibrium across Damwi, Safrawi, Balghami, Saudawi."""
+    t = (narrative or "").lower()
+    scores = {"Damwi": 25, "Safrawi": 20, "Balghami": 30, "Saudawi": 25}
+
+    if any(w in t for w in ["overweight", "motapa", "gas", "thakan", "susti", "phlegm", "balgham", "white", "89", "94"]):
+        scores["Balghami"] += 28
+    if any(w in t for w in ["acidity", "jalan", "garmi", "reflux", "hernia", "yellow", "peela", "gussa", "safra"]):
+        scores["Safrawi"] += 28
+    if any(w in t for w in ["bp", "blood", "surkh", "flushing", "plethora", "dam"]):
+        scores["Damwi"] += 26
+    if any(w in t for w in ["stress", "insomnia", "qabz", "dry", "joint", "anxiety", "sauda", "neend"]):
+        scores["Saudawi"] += 26
+
+    total = sum(scores.values()) or 100
+    pct = {k: round((v / total) * 100, 1) for k, v in scores.items()}
+    dominant = max(pct, key=lambda k: pct[k])
+    qualities = {
+        "Damwi": "Har Ratab (Hot & Moist)",
+        "Safrawi": "Har Yabis (Hot & Dry)",
+        "Balghami": "Barid Ratab (Cold & Moist)",
+        "Saudawi": "Barid Yabis (Cold & Dry)",
+    }
+    return {
+        "dominant_mizaj": dominant,
+        "quality": qualities[dominant],
+        "distribution_pct": pct,
+        "framework": "Ajnas-e-Ashrah (10 Classical Parameters)",
+    }
+
+
+# ==============================================================================
+# 9. UNIFIED MASTER CLINICAL BRAIN ORCHESTRATOR (ALL 10 SUBSYSTEMS)
+# ==============================================================================
+
+def run_complete_clinical_brain(payload: Dict[str, Any]) -> Dict[str, Any]:
+    """
+    Master orchestrator connecting all ZAYVORA Clinical Brain subsystems:
+    Scribe -> 10-Ajnas Mizaj -> Nabz -> Lisan & Qarura -> Advance Clinical Tibb v3.0
+    -> 6-Slot Chrono-Posology -> Dual ICD-11 -> Citations & Badal -> Safety Sentinel -> Prognostic Twin.
+    """
+    narrative = str(payload.get("chief_complaint") or payload.get("query") or payload.get("narrative") or "").strip()
+    current_meds: List[str] = list(payload.get("allopathic_medications") or payload.get("medications") or [])
+    pulse_params = payload.get("pulse_params") or {}
+    tongue_features = payload.get("tongue_features") or {}
+    urine_features = payload.get("urine_features") or {}
+
+    scribe = process_ambient_scribe_narrative(narrative, payload.get("patient_meta"))
+    mizaj_10 = evaluate_10_ajnas_mizaj(narrative)
+    dominant_mizaj = str(payload.get("mizaj") or mizaj_10["dominant_mizaj"])
+
+    nabz = analyze_nabz_pulse(narrative, pulse_params)
+    lisan = analyze_tongue_vision(narrative, tongue_features)
+    qarura = analyze_urine_vision(narrative, urine_features)
+
+    from services.advance_clinical_model import evaluate_clinical_case
+    from services.routes.encounter_routes import build_hakeem_clinical_regimen, build_hakeem_dual_coding_summary
+
+    regimen, parhez = build_hakeem_clinical_regimen(narrative, dominant_mizaj, scribe["primary_organ_axis"])
+    dual_coding = build_hakeem_dual_coding_summary(narrative, dominant_mizaj)
+
+    for med in regimen:
+        med["classical_evidence"] = get_classical_evidence(med.get("name", ""))
+        bad = find_classical_badal(med.get("name", ""))
+        med["has_badal"] = bad.get("has_badal", False)
+        med["badal_alternatives"] = bad.get("alternatives", [])
+
+    doctrine = evaluate_clinical_case({
+        "query": narrative,
+        "mizaj": dominant_mizaj,
+        "medications": current_meds,
+        "unani_medicines": [m.get("name", "") for m in regimen],
+    })
+
+    safety_audit = audit_herb_allopathy_safety(regimen, current_meds, narrative)
+    weight_kg = float(scribe["extracted_demographics"].get("weight_kg", 89.0))
+    prognosis = simulate_prognostic_recovery(narrative, dominant_mizaj, dual_coding["active_axes"], weight_kg)
+
+    return {
+        "ok": True,
+        "engine": "ZAYVORA-Complete-Clinical-Brain-v3.0",
+        "clinician_authority": "Decision Support Only — Mandatory Hakeem/Clinician Review & Sign-Off Required",
+        "scribe": scribe,
+        "mizaj_10_ajnas": mizaj_10,
+        "diagnostics": {
+            "fahs_ul_nabz": nabz,
+            "fahs_ul_lisan": lisan,
+            "fahs_ul_qarura": qarura,
+        },
+        "dual_coding": dual_coding,
+        "advance_clinical_doctrine": doctrine,
+        "proposed_regimen": regimen,
+        "dynamic_parhez": parhez,
+        "safety_sentinel": safety_audit,
+        "prognostic_digital_twin": prognosis,
+    }

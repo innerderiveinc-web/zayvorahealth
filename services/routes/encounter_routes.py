@@ -1300,4 +1300,11 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
         handler._send_json(res)
         return True
 
+    # 19. Complete Unified Clinical Brain v3.0 (All 10 Subsystems)
+    if path in ("/api/v1/clinical/brain/analyze", "/api/v1/hakeem/brain/analyze"):
+        import services.clinical_brain_v2 as brain_v2
+        res = brain_v2.run_complete_clinical_brain(body)
+        handler._send_json(res)
+        return True
+
     return False
