@@ -3749,10 +3749,23 @@
 
       if (res.ok) {
         const aiData = await res.json();
-        if (aiData && aiData.ok && aiData.sections) {
+        if (aiData && aiData.ok) {
           liveAiSuccess = true;
-          if (aiData.chief_complaint) {
+          if (aiData.diag_summary && aiData.diag_summary.unani) {
+            detectedDiag = aiData.diag_summary.unani;
+          } else if (aiData.chief_complaint) {
             detectedDiag = aiData.chief_complaint;
+          }
+          if (aiData.proposed_regimen && Array.isArray(aiData.proposed_regimen) && aiData.proposed_regimen.length > 0 && state && state.prescriptions && state.prescriptions[0]) {
+            state.prescriptions[0].medicines = aiData.proposed_regimen;
+            window._zayvoraLiveRegimenLoaded = true;
+          }
+          if (aiData.dynamic_parhez) {
+            const pInput = document.getElementById('fast-parhez-text');
+            if (pInput) pInput.value = aiData.dynamic_parhez;
+          }
+          if (aiData.advance_clinical_doctrine) {
+            window.lastAdvanceClinicalDoctrine = aiData.advance_clinical_doctrine;
           }
         }
       }

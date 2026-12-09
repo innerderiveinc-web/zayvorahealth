@@ -451,6 +451,38 @@ def build_hakeem_clinical_regimen(t, dominant_mizaj="Motadil", organ_axis="Integ
     return meds[:6], ' | '.join(parhez)
 
 
+def build_hakeem_dual_coding_summary(t: str, dominant_mizaj: str = "Motadil") -> Dict[str, Any]:
+    """Synthesizes classical Unani diagnosis, active 10-organ axes, and WHO ICD-11 dual codes."""
+    low = (t or "").lower()
+    axis_rules = [
+        ("Gastrointestinal", ['gas', 'nafakh', 'bloat', 'acid', 'hazm', 'pet kharab', 'pait', 'qabz', 'gerd', 'heartburn', 'dakar', 'tabkheer', 'qulanj', 'dyspep'], "DB30", "Su-e-Hazm wa Nafakh-e-Shikam (سوء ہضم)"),
+        ("Metabolic/Adipose", ['overweight', 'motapa', 'wazan', 'belly', 'pait bada', 'pet bada', '89', '94', '80kg', '85kg', '90kg', 'fat', 'obese', 'obesity', 'lipid', 'cholesterol', 'fatty liver', 'jigar', 'sujan', 'puff', 'sugar', 'diabet', 'ziabetus'], "5B81", "Sumn-e-Mufrit wa Shahm-e-Batan (سمن مفرط)"),
+        ("Andrological", ['timing', 'farig', 'farigh', 'surat', 'inzal', 'riqqat', 'mani', 'sex', 'tik', 'erect', 'ed', 'zof-e-bah', 'bah', 'namardi', 'sperm', 'oligo', 'azoosperm', 'mardana', 'shighra'], "HA20", "Sur'at-e-Inzal wa Riqqat-e-Mani (سرعة الانزال)"),
+        ("Neuro-Psychiatric", ['thakan', 'susti', 'kamzori', 'fatigue', 'letharg', 'stress', 'tensio', 'depress', 'anxi', 'insomnia', 'neend', 'sahar', 'headache', 'sar dard', 'sir dard', 'migraine', 'shaqeeqa', 'ghabrahat'], "MG22", "Su-e-Mizaj Barid Sawdawi / Zof-e-Asab (ضعف اعصاب)"),
+        ("Renal/Urinary", ['peshab', 'urine', 'mutr', 'jalan', 'stone', 'pathri', 'hisat', 'kidney', 'gurda', 'blood', 'khoon', 'brown', 'hematuria', 'prostate', 'bph'], "GB40.0 / GC08", "Hisat-e-Kulliya wa Baul-ud-Dam (حصاة الكلية)"),
+        ("Musculoskeletal", ['jod', 'joint', 'knee', 'ghutn', 'waja', 'mafasil', 'kamar', 'back pain', 'backache', 'lumbago', 'lumbar', 'sciatica', 'disc', 'bazu', 'shoulder', 'cervical', 'stiff', 'gout', 'niqras'], "FA00.0 / FA20", "Waja-ul-Mafasil Barid Balghami (وجع المفاصل)"),
+        ("Gynecological", ['pcos', 'period', 'menses', 'haiz', 'tams', 'sailan', 'likoria', 'safed pani', 'uterus', 'reham', 'bleeding', 'istihaza'], "GA34", "Ehtebas-e-Tams / Sailan-ur-Reham"),
+        ("Respiratory", ['khansi', 'cough', 'dama', 'asthma', 'zeeq', 'balgham', 'saans', 'breath', 'wheez', 'cold', 'nazla', 'zukam'], "CA23", "Zeeq-un-Nafas wa Nazla"),
+        ("Dermatological", ['skin', 'jild', 'khujli', 'rash', 'itch', 'eczema', 'psoriasis', 'quba', 'allergy', 'daag', 'baras', 'vitiligo', 'acne', 'pimple'], "EA80", "Fasad-ud-Dam wa Amraz-e-Jild"),
+        ("Cardiovascular", ['bp', 'high bp', 'blood pressure', 'zaght', 'hypertens', 'palpitat', 'dhadkan', 'qalb'], "BA00", "Zaght-ud-Dam Qawi / Zof-e-Qalb"),
+    ]
+    active_axes: List[str] = []
+    icd_codes: List[str] = []
+    unani_labels: List[str] = []
+    for axis_name, keywords, icd, unani_lbl in axis_rules:
+        if any(w in low for w in keywords):
+            active_axes.append(axis_name)
+            icd_codes.append(icd)
+            unani_labels.append(unani_lbl)
+
+    return {
+        "unani": unani_labels[0] if unani_labels else f"Su-e-Mizaj {dominant_mizaj} Shikami (کثیر الجہتی سوء مزاج)",
+        "unani_multi_axis": unani_labels,
+        "icd11": " / ".join(icd_codes[:3]) if icd_codes else "DB30 / FA00",
+        "active_axes": active_axes,
+    }
+
+
 def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any], body: Dict[str, Any]) -> bool:
     """Dispatches POST requests for encounters, sign-offs, and Hakeem AI consultations."""
     import services.live_api_server as srv
@@ -1069,6 +1101,16 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
             conn.commit()
 
         proposed_regimen, dynamic_parhez = build_hakeem_clinical_regimen(chief_complaint, dominant_mizaj, organ_axis)
+        diag_summary = build_hakeem_dual_coding_summary(chief_complaint, dominant_mizaj)
+
+        # Advance Clinical AI Doctrine v3.0 + Brain v2 Integration
+        from services.advance_clinical_model import evaluate_clinical_case
+        advance_doctrine = evaluate_clinical_case({
+            "query": chief_complaint,
+            "mizaj": dominant_mizaj,
+            "medications": current_meds,
+            "unani_medicines": [m.get("name", "") for m in proposed_regimen],
+        })
 
         # Brain v2 Integration: Classical Citations, Badal, Herb-Drug Safety & Prognosis
         import services.clinical_brain_v2 as brain_v2
@@ -1094,6 +1136,8 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
             "patientName": patient_name,
             "chief_complaint": chief_complaint,
             "organ_axis": organ_axis,
+            "diag_summary": diag_summary,
+            "advance_clinical_doctrine": advance_doctrine,
             "proposed_regimen": proposed_regimen,
             "dynamic_parhez": dynamic_parhez,
             "herb_allopathy_safety": herb_drug_audit,
