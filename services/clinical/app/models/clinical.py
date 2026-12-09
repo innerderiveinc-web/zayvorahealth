@@ -222,3 +222,38 @@ class QSURADispatchRecord(Base):
     delivery_status: Mapped[str] = mapped_column(String(20), nullable=False, default="DELIVERED")
     dispatched_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
     regulatory_compliance: Mapped[str] = mapped_column(String(100), default="DISHA / HIPAA / TRAI DLT Compliant")
+
+
+class ConsultationSession(Base):
+    """Persistent Consultation Desk V2 session (Blueprint §9.3 & §22)."""
+
+    __tablename__ = "consultation_sessions"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    organization_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    patient_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    created_by_user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    original_narrative: Mapped[str] = mapped_column(Text, nullable=False)
+    narrative_language: Mapped[str] = mapped_column(String(24), nullable=False, default="en")
+    structured_intake: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    perspectives: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    safety_review: Mapped[dict] = mapped_column(JSON, nullable=False, default=dict)
+    prescription_state: Mapped[str] = mapped_column(String(40), nullable=False, default="NONE")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
+
+
+class ConsultationEvent(Base):
+    """Append-only audit event for Consultation Desk V2 transitions."""
+
+    __tablename__ = "consultation_events"
+
+    id: Mapped[uuid.UUID] = _uuid_pk()
+    organization_id: Mapped[str] = mapped_column(String(64), nullable=False, index=True)
+    consultation_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("consultation_sessions.id"), nullable=False, index=True
+    )
+    action: Mapped[str] = mapped_column(String(80), nullable=False)
+    actor_user_id: Mapped[str] = mapped_column(String(64), nullable=False)
+    actor_roles: Mapped[list] = mapped_column(JSON, nullable=False, default=list)
+    detail: Mapped[str] = mapped_column(Text, nullable=False, default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=_now)
