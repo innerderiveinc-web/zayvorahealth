@@ -20,10 +20,11 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch("http://localhost:8088/api/v1/auth/login", {
+      const authBase = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8085";
+      const response = await fetch(`${authBase}/api/v1/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: email, password: password }),
+        body: JSON.stringify({ email, username: email, password }),
       });
 
       if (!response.ok) {
