@@ -1249,4 +1249,11 @@ def handle_encounter_post(handler: Any, path: str, query_params: Dict[str, Any],
         handler._send_json({"ok": True, "scribe_result": scribe_res})
         return True
 
+    # 18. Advance Clinical AI Model v3.0 (Consultation Desk — Hakeem Dr. Irfan Ashraf Doctrine)
+    if path in ("/api/v1/clinical/advance-evaluate", "/api/v1/hakeem/advance-evaluate"):
+        from services.advance_clinical_model import evaluate_clinical_case
+        res = evaluate_clinical_case(body)
+        handler._send_json(res)
+        return True
+
     return False
