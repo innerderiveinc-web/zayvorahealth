@@ -29,7 +29,7 @@ export default function LoginPage() {
 
       if (!response.ok) {
         const errBody = await response.json().catch(() => ({}));
-        throw new Error(errBody.detail || errBody.message || "Invalid credentials.");
+        throw new Error(errBody.detail || errBody.message || errBody.error || "Invalid credentials.");
       }
 
       const data = await response.json();
@@ -88,15 +88,16 @@ export default function LoginPage() {
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
                 <label className="block text-xs font-semibold text-[#CBD5E1] mb-1">
-                  Email Address
+                  Email Address or Username
                 </label>
                 <input
-                  type="email"
+                  type="text"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full px-4 py-2.5 rounded-xl bg-[#0A0F1D] border border-[#334155] text-white text-sm focus:outline-none focus:border-[#0D9488]"
-                  placeholder="name@zayvorahealth"
+                  placeholder="dr.irfan@zayvorahealth.com"
                 />
               </div>
 
