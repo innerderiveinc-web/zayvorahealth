@@ -148,6 +148,12 @@ def _serialize(db: Session, rec: ConsultationSession) -> dict[str, Any]:
         "perspectives": rec.perspectives,
         "safety_review": rec.safety_review,
         "prescription_state": rec.prescription_state,
+        "intelligence_snapshot": {
+            "organ_axis_version": "v4.0-12axis",
+            "safety_firewall_version": "v2.0",
+            "rx_signing_algorithm": "HMAC-SHA256",
+            "dpdp_consent_scope": ["clinical_care"],
+        },
         "audit_events": [
             {
                 "timestamp_utc": ev.created_at.isoformat() if ev.created_at else "",

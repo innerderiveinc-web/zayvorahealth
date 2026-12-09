@@ -63,6 +63,7 @@ const PUBLIC_PATHS = [
   "/conditions",
   "/products",
   "/research",
+  "/quality",
   "/knowledge-centre",
   "/doctors",
   "/clinics",
