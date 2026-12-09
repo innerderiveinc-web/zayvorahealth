@@ -56,8 +56,11 @@ export default function AdminOrganizationsPage() {
   useEffect(() => {
     async function fetchOrgs() {
       try {
-        const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000";
-        const res = await fetch(`${gateway}/api/v1/organizations`);
+        const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "";
+        const token = typeof window !== "undefined" ? localStorage.getItem("zayvora_token") : null;
+        const res = await fetch(`${gateway}/api/v1/organizations`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {
@@ -93,12 +96,13 @@ export default function AdminOrganizationsPage() {
     e.preventDefault();
     setLoading(true);
     try {
-      const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000";
+      const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "";
+      const token = typeof window !== "undefined" ? localStorage.getItem("zayvora_token") : null;
       const res = await fetch(`${gateway}/api/v1/organizations`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "X-Bootstrap-Token": "test-bootstrap-token",
+          ...(token ? { Authorization: `Bearer ${token}` } : {}),
         },
         body: JSON.stringify(formData),
       });

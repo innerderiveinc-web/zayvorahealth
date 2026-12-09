@@ -343,6 +343,31 @@ def handle_governance_protocols_get(handler: Any, path: str, query_params: Dict[
 
 
     
+    # ── Taxonomy v2 Endpoints (Knowledge Service Parity) ─────────────────
+    if path in (
+        "/api/v1/organ-axes",
+        "/api/v1/organ-axes/versions",
+        "/api/v1/mizaj-temperaments",
+        "/api/v1/evidence-levels",
+        "/api/v1/knowledge-worlds",
+    ):
+        from services.knowledge.app.core.taxonomy import (
+            EVIDENCE_LEVELS,
+            KNOWLEDGE_WORLDS,
+            MIZAJ_TEMPERAMENTS,
+            ORGAN_AXES,
+            ORGAN_AXIS_MODELS,
+        )
+        mapping = {
+            "/api/v1/organ-axes": ORGAN_AXES,
+            "/api/v1/organ-axes/versions": ORGAN_AXIS_MODELS,
+            "/api/v1/mizaj-temperaments": MIZAJ_TEMPERAMENTS,
+            "/api/v1/evidence-levels": EVIDENCE_LEVELS,
+            "/api/v1/knowledge-worlds": KNOWLEDGE_WORLDS,
+        }
+        handler._send_json(mapping[path])
+        return True
+
     # ── Canonical 12 Organ Axes Directory ────────────────────────────────
     if path in ("/api/v1/clinical/axes", "/api/v1/clinical/organ-axes"):
         with srv.get_db() as conn:

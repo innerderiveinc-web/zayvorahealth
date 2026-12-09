@@ -1,6 +1,20 @@
 import type { NextConfig } from "next";
 
+const BACKEND_ORIGIN = process.env.ZAYVORA_BACKEND_URL || "http://localhost:8085";
+
 const nextConfig: NextConfig = {
+  async rewrites() {
+    return [
+      {
+        source: "/api/:path*",
+        destination: `${BACKEND_ORIGIN}/api/:path*`,
+      },
+      {
+        source: "/health",
+        destination: `${BACKEND_ORIGIN}/health`,
+      },
+    ];
+  },
   async redirects() {
     return [
       // Core Public Redirects

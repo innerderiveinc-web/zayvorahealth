@@ -65,8 +65,11 @@ export default function UsersPage() {
   useEffect(() => {
     async function loadUsers() {
       try {
-        const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "http://localhost:8000";
-        const res = await fetch(`${gateway}/api/v1/auth/users`);
+        const gateway = process.env.NEXT_PUBLIC_GATEWAY_URL || "";
+        const token = typeof window !== "undefined" ? localStorage.getItem("zayvora_token") : null;
+        const res = await fetch(`${gateway}/api/v1/auth/users`, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
         if (res.ok) {
           const data = await res.json();
           if (Array.isArray(data) && data.length > 0) {

@@ -56,12 +56,98 @@ def handle_auth_get(handler: Any, path: str, query_params: Dict[str, Any], auth_
         })
         return True
 
+    # List Authorized Users (Admin Governance Console)
+    if path == "/api/v1/auth/users":
+        if not auth_ctx:
+            handler._send_error("Authentication required.", status=401, code="UNAUTHORIZED")
+            return True
+        if auth_ctx.get("role") not in ("SUPER_ADMIN", "ADMIN", "CLINIC_ADMIN"):
+            handler._send_error("Forbidden: Administrative privilege required.", status=403, code="FORBIDDEN")
+            return True
+        with srv.get_db() as conn:
+            cur = conn.cursor()
+            cur.execute(
+                """
+                SELECT u.id, u.email, u.full_name, u.role, u.facility_id, u.is_active, u.created_at, f.code AS facility_code
+                FROM users u
+                LEFT JOIN facilities f ON f.id = u.facility_id
+                ORDER BY u.created_at DESC
+                """
+            )
+            users_list = [
+                {
+                    "id": r["id"],
+                    "email": r["email"],
+                    "full_name": r["full_name"],
+                    "role": r["role"],
+                    "facility_id": r["facility_id"],
+                    "organization_slug": (r["facility_code"] or "zayvora-central").lower(),
+                    "is_active": bool(r["is_active"]),
+                    "created_at": r["created_at"],
+                }
+                for r in cur.fetchall()
+            ]
+        handler._send_json(users_list)
+        return True
+
+    # List Organizations / Facilities (Admin Governance Console)
+    if path == "/api/v1/organizations":
+        if not auth_ctx:
+            handler._send_error("Authentication required.", status=401, code="UNAUTHORIZED")
+            return True
+        with srv.get_db() as conn:
+            cur = conn.cursor()
+            cur.execute("SELECT id, name, code, facility_type, is_active, created_at FROM facilities ORDER BY created_at DESC")
+            orgs_list = [
+                {
+                    "id": r["id"],
+                    "name": r["name"],
+                    "slug": (r["code"] or r["id"]).lower(),
+                    "tier": r["facility_type"] or "CLINIC",
+                    "is_active": bool(r["is_active"]),
+                    "created_at": r["created_at"],
+                }
+                for r in cur.fetchall()
+            ]
+        handler._send_json(orgs_list)
+        return True
+
     return False
 
 
 def handle_auth_post(handler: Any, path: str, query_params: Dict[str, Any], auth_ctx: Dict[str, Any], body: Dict[str, Any]) -> bool:
     """Dispatches POST requests for authentication, signup, login, OTP, and session rotation."""
     import services.live_api_server as srv
+
+    # Create Organization / Facility (Admin Governance Console)
+    if path == "/api/v1/organizations":
+        if not auth_ctx:
+            handler._send_error("Authentication required.", status=401, code="UNAUTHORIZED")
+            return True
+        if auth_ctx.get("role") not in ("SUPER_ADMIN", "ADMIN", "CLINIC_ADMIN"):
+            handler._send_error("Forbidden: Administrative privilege required.", status=403, code="FORBIDDEN")
+            return True
+        name = (body.get("name") or "").strip()
+        slug = (body.get("slug") or name.lower().replace(" ", "-")).strip().upper()
+        tier = (body.get("tier") or "CLINIC").strip().upper()
+        if not name:
+            handler._send_error("Organization name is required.", status=400, code="NAME_REQUIRED")
+            return True
+        fac_id = f"FAC-{uuid.uuid4().hex[:6].upper()}"
+        with srv.get_db() as conn:
+            conn.cursor().execute(
+                "INSERT INTO facilities (id, name, code, facility_type, is_active) VALUES (?, ?, ?, ?, 1)",
+                (fac_id, name, slug, tier),
+            )
+            conn.commit()
+        handler._send_json({
+            "id": fac_id,
+            "name": name,
+            "slug": slug.lower(),
+            "tier": tier,
+            "created_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
+        }, status=201)
+        return True
 
     # Registration / Signup
     if path in ("/api/v1/auth/register", "/api/v1/auth/signup"):
