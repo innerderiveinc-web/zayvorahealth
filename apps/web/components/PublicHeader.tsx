@@ -407,7 +407,6 @@ export function PublicHeader() {
               </button>
             </div>
 
-            <div className="p-6 space-y-6">
             <div className="p-6 space-y-5">
               <div className="border-b border-slate-200 pb-3">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-800 block">Clinician &amp; Operational Authentication</span>
