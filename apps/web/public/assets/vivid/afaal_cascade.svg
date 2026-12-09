@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-label="ZAYVORA Afaal Four-Stage Therapeutic Cascade">
+  <rect width="640" height="240" rx="20" fill="#153C30"/>
+  <g font-family="sans-serif" text-anchor="middle">
+    <rect x="28" y="64" width="128" height="112" rx="14" fill="#0F2D24" stroke="#A8C5AC" stroke-width="1.5"/>
+    <text x="92" y="112" fill="#D4E98A" font-size="14" font-weight="700">1. TANQIYA</text>
+    <text x="92" y="134" fill="#F6F1E7" font-size="11">Elimination</text>
+
+    <rect x="180" y="64" width="128" height="112" rx="14" fill="#0F2D24" stroke="#079E9A" stroke-width="1.5"/>
+    <text x="244" y="112" fill="#D4E98A" font-size="14" font-weight="700">2. TAHLEEL</text>
+    <text x="244" y="134" fill="#F6F1E7" font-size="11">Resolution</text>
+
+    <rect x="332" y="64" width="128" height="112" rx="14" fill="#0F2D24" stroke="#07865E" stroke-width="1.5"/>
+    <text x="396" y="112" fill="#D4E98A" font-size="14" font-weight="700">3. TAQWIYAAT</text>
+    <text x="396" y="134" fill="#F6F1E7" font-size="11">Tonification</text>
+
+    <rect x="484" y="64" width="128" height="112" rx="14" fill="#0F2D24" stroke="#C7A66A" stroke-width="1.5"/>
+    <text x="548" y="112" fill="#D4E98A" font-size="14" font-weight="700">4. HIFZ</text>
+    <text x="548" y="134" fill="#F6F1E7" font-size="11">Preservation</text>
+  </g>
+</svg>
