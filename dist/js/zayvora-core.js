@@ -23316,9 +23316,11 @@ https://zayvora.health/rx/RX-2026-0441-Hamza-Farooqi.pdf`;
       if (!modal) return;
       if (show) {
         modal.classList.remove('hidden');
+        modal.style.display = 'flex';
         toggleForgotPasswordView(false);
       } else {
         modal.classList.add('hidden');
+        modal.style.display = 'none';
         if (!state.currentUser && state.role !== 'website' && state.role !== 'herbals') {
           switchRole('website', true);
         }
